@@ -128,12 +128,31 @@
   {"match": "御覧|ごらん", "set": {"e": "ご覧", "alt": ["御覧"], "m": "(honorific) look, see; try (~てごらん)"}},
   {"match": "引受る|ひきうける", "set": {"e": "引き受ける", "alt": ["引受ける"]}},
   {"match": "タイア|タイア", "set": {"e": "タイヤ", "r": "タイヤ", "m": "tyre, tire"}},
-  {"match": "レクリェーション|レクリェーション", "set": {"e": "レクリエーション", "r": "レクリエーション"}}
+  {"match": "レクリェーション|レクリェーション", "set": {"e": "レクリエーション", "r": "レクリエーション"}},
+  {"match": "全然|ぜんぜん", "set": {"lv": 5, "m": "(not) at all (with a negative)"}}
  ],
  "add": [
   {"e": "日本語", "r": "にほんご", "m": "Japanese (language)", "lv": 5},
   {"e": "東京", "r": "とうきょう", "m": "Tokyo", "lv": 5},
-  {"e": "すみません", "r": "すみません", "m": "excuse me; I'm sorry", "lv": 5}
+  {"e": "すみません", "r": "すみません", "m": "excuse me; I'm sorry", "lv": 5},
+  {"e": "どういたしまして", "r": "どういたしまして", "m": "you're welcome, don't mention it", "lv": 5},
+  {"e": "パート", "r": "パート", "m": "part-time job; part-timer", "lv": 4},
+  {"e": "いただく", "r": "いただく", "m": "to receive (humble); to eat, to drink (humble)", "lv": 4, "alt": ["頂く"]},
+  {"e": "ご覧になる", "r": "ごらんになる", "m": "to see, to look (honorific)", "lv": 4, "alt": ["御覧になる"]},
+  {"e": "構う", "r": "かまう", "m": "to mind, to care about; to look after", "lv": 4},
+  {"e": "回る", "r": "まわる", "m": "to go around, to turn, to revolve", "lv": 4},
+  {"e": "回す", "r": "まわす", "m": "to turn (something), to spin; to pass around", "lv": 4},
+  {"e": "スーパー", "r": "スーパー", "m": "supermarket", "lv": 4},
+  {"e": "よろしく", "r": "よろしく", "m": "best regards; please (treat me well)", "lv": 4},
+  {"e": "失礼しました", "r": "しつれいしました", "m": "excuse me (for what I did); I'm sorry", "lv": 4},
+  {"e": "しまった", "r": "しまった", "m": "oh no!, damn it!", "lv": 3},
+  {"e": "丸ごと", "r": "まるごと", "m": "whole, in its entirety", "lv": 2},
+  {"e": "おしまい", "r": "おしまい", "m": "the end; closing time", "lv": 2},
+  {"e": "かび", "r": "かび", "m": "mould, mildew", "lv": 2},
+  {"e": "じゅうたん", "r": "じゅうたん", "m": "carpet, rug", "lv": 2},
+  {"e": "しわ", "r": "しわ", "m": "wrinkle, crease", "lv": 2},
+  {"e": "第一", "r": "だいいち", "m": "first; above all", "lv": 2},
+  {"e": "ミリ", "r": "ミリ", "m": "millimetre; milli-", "lv": 2}
  ],
  "kana": [
   "所為|せい", "唯|たった", "可愛そう|かわいそう", "お洒落|おしゃれ", "掻く|かく", "咥える|くわえる", "胡椒|こしょう", "鼠|ねずみ",

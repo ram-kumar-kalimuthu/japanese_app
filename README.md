@@ -9,13 +9,14 @@ There is one table per kind of thing, and every module reads from it:
 
 | Table | Built from | Used by |
 |---|---|---|
-| `app/data/vocab.json` | JLPT word lists + `content/vocab-fixes.json` | flashcards, all games, dictionary, word pop-ups, sentence tokens |
+| `app/data/vocab.json` | JLPT word lists + `content/vocab-fixes.json` (+ `content/extra-words.tsv`) | flashcards, all games, dictionary, word pop-ups, sentence tokens |
 | `app/data/kanji.json` | KANJIDIC2 (JLPT N5–N2 kanji) | kanji grid, kanji cards, furigana "auto" mode |
-| `app/data/n5.json` | `content/n5/*.txt` | grammar, drills, Particle Pop, Sentence Builder, reading, listening, speaking |
+| `app/data/n5.json` … `n2.json` | `content/n5/*.txt` … `content/n2/*.txt` | grammar, drills, Particle/Grammar Pop, Sentence Builder, reading, listening, speaking |
 
 * Sentences are written in a token notation (`{食べる:食べ}ます`). The build resolves every token to a
   vocab entry and derives the furigana from that entry's reading, so a word can't be read one way in a
   flashcard and another way in a story. Kanji outside a token fails the build.
+* Grammar titles, patterns, notes and drill choices use the same notation, so their kanji are checked too.
 * Grammar examples are not written in the grammar file: every sentence tagged with a grammar id becomes
   that point's example, so the lesson and its drill show the same sentences.
 * Progress is one record per item (`S.items[wordId]`). Flashcards, games, reading questions and
@@ -34,13 +35,34 @@ node tests/smoke.mjs               # optional: headless play-through of every mo
 The source word and kanji lists are vendored in `sources/` so a build is reproducible offline.
 `tools/fetch_sources.py` refreshes them from upstream.
 
-`build-report.txt` lists every warning: words whose kanji are above the word's level, kanji outside the
-N5–N2 set (always shown with furigana) and every hand-set reading (`[四人|よにん]`) for review.
+`build-report.txt` lists every error and warning, every hand-set reading (`[四人|よにん]`), the extra words
+and kanji outside the N5–N2 set that content uses (always shown with furigana), and words whose kanji are
+above the word's level.
 
-## Adding a level (N4 next)
-1. Create `content/n4/grammar.txt`, `sentences.txt`, `stories.txt` in the same format as N5.
-2. In `tools/build.py`, call `build_level(4)` and write `n4.json`; in `app/js/core.js` load it into `D.lv[4]`.
-3. Run the build until it reports 0 errors. Words above the content's level are warnings.
+## Writing content
+Each level is a folder `content/n<level>/` with `grammar.txt`, `sentences.txt` and `stories.txt`; the build
+and the app pick up any level that has one. The notation is described at the top of `content/n5/sentences.txt`:
+
+| Write | Means |
+|---|---|
+| `{食べる:食べ}ます` | the word 食べる, written 食べ here; the reading comes from the word table |
+| `{事:こと}` | a kanji word written in kana |
+| `{何@なに}` | one of a word's listed readings |
+| `[四時\|よじ]` | a hand-set reading (number + counter); every one is listed in the report |
+| `((は))`, `((に{対する:対し}て))` | what a drill blanks out; it must be one of the grammar point's `choices` |
+
+* A sentence's first grammar tag is the point it teaches (and that a blank tests) and must be at the
+  sentence's level; more tags may point at any level. `see:` in a grammar point links related points at any
+  level. Links to points that aren't written yet are reported and left out, so levels can be written in any order.
+* Grammar, sentence and story ids are unique across all levels.
+* Words the content needs but the lists lack go in `content/extra-words.tsv` (shown as "Extra", not in any deck).
+
+## Fixing the word list
+`content/vocab-fixes.json` holds every correction to the community list, applied in order: `drop`, `set`,
+`add`, `kana` (normally written in kana; the kanji spelling is kept), `merge` (one word listed twice) and
+`prefer` (default reading of an expression with several). Entries name a word by its source-list key.
+Word ids come from that key, so a fix never orphans saved progress; when ids do change, `meta.idmap` tells the
+app where saved progress moves. `python3 -I tools/audit_vocab.py 3 2` lists entries worth a human look.
 
 ## Sources and licences
 * Vocabulary: [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT), from

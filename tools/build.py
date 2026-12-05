@@ -90,6 +90,19 @@ for mg in fixes.get('merge', []):  # the same word listed twice: keep one entry,
     for k in ('m', 'lv'):
         if k in mg: t[k] = mg[k]
     merged.append((d, t))
+# Words that content needs but the N5–N2 lists don't have (names, everyday words the lists missed).
+# They are kept out of the level decks but have entries, readings and examples like any other word.
+EXTRA = os.path.join(ROOT, 'content/extra-words.tsv')
+if os.path.exists(EXTRA):
+    for i, raw in enumerate(open(EXTRA, encoding='utf-8'), 1):
+        s_ = raw.rstrip('\n')
+        if not s_.strip() or s_.startswith('#'): continue
+        parts = s_.split('\t')
+        if len(parts) != 3: err(f'extra-words.tsv:{i}: expected expression<TAB>reading<TAB>meaning'); continue
+        k = f'{parts[0]}|{parts[1]}'
+        if k in vocab or any(v['e'] == parts[0] and v['r'] == parts[1] for v in vocab.values()):
+            err(f'extra-words.tsv:{i}: {k} is already in the word list'); continue
+        vocab[k] = dict(e=parts[0], r=parts[1], m=parts[2], lv=1, alt=[], ralt=[], src=k, x=1)
 V = []
 seen_ids, seen_er = {}, {}
 for v in vocab.values():
@@ -137,14 +150,15 @@ for ch, d in kd.items():
         K[ch] = dict(c=ch, lv=d['jlpt_new'], s=d['strokes'], m=d['meanings'] or [],
                      on=d['readings_on'] or [], kun=d['readings_kun'] or [], f=d.get('freq'))
 def klv(ch): return K[ch]['lv'] if ch in K else 1
+vnotes = []  # informational, listed at the end of the report
 
 for v in V:
     ks = [c for c in v['e'] if KRE.match(c)]
     if any(c not in K for c in ks):
         v['xk'] = 1  # contains a kanji outside the N5–N2 set: always shown with furigana
     v['klv'] = min([klv(c) for c in ks], default=6)
-    if ks and v['klv'] < v['lv']:
-        warn(f'vocab level: {v["e"]} is N{v["lv"]} but uses N{v["klv"]} kanji (shown with furigana in auto mode)')
+    if ks and v['klv'] < v['lv'] and not v.get('x'):
+        vnotes.append(f'{v["e"]} is N{v["lv"]} but uses N{v["klv"]} kanji (shown with furigana in auto mode)')
 
 for ch, k in K.items():
     ex = [v for v in V if ch in v['e'] and not v.get('affix')] or [v for v in V if ch in v['e']]  # counters like 冊 only appear in ～冊
@@ -156,6 +170,8 @@ for ch, k in K.items():
 TOK = re.compile(r'\{([^{}]*)\}|\[([^\[\]|]+)\|([^\[\]]+)\]|\(\(([^()]*)\)\)')
 IRREG = {'来る'}
 free_ruby = collections.Counter()
+outside = collections.Counter()     # kanji outside the N5–N2 set used in content (always shown with furigana)
+extra_used = collections.Counter()  # words from content/extra-words.tsv used in content
 
 def pick(expr, rd, level, where):
     cands = by_expr.get(expr) or by_expr.get('～' + expr) or by_expr.get(expr + '～') or []
@@ -221,14 +237,19 @@ def word_token(body, level, where):
             if has_kanji(tail): err(f'{where}: "{surf}" adds kanji to {e}'); return None
             reading = stem_r + tail
     if not is_kana(reading): err(f'{where}: derived reading {reading!r} is not kana'); return None
-    if v['lv'] < level: warn(f'{where}: uses {v["e"]} (N{v["lv"]}) in N{level} content')
+    if v.get('x'): extra_used[v['e']] += 1
+    elif v['lv'] < level: warn(f'{where}: uses {v["e"]} (N{v["lv"]}) in N{level} content')
     for c in surf:
-        if KRE.match(c) and c not in K: warn(f'{where}: kanji {c} in {surf} is outside the N5–N2 kanji set')
+        if KRE.match(c) and c not in K: outside[c] += 1
     tok = {'w': v['id'], 'p': split_ruby(surf, reading)}
     if v['e'] in AMBIG or e in AMBIG: tok['a'] = 1
     return tok
 
-def parse_line(text, level, where):
+
+def is_tok(x): return isinstance(x, dict)
+def parts_of(toks): return [p for x in toks for p in ([[x, None]] if isinstance(x, str) else x['p'])]
+
+def parse_line(text, level, where, in_blank=False):
     toks, pos = [], 0
     for m in TOK.finditer(text):
         plain = text[pos:m.start()]
@@ -242,13 +263,17 @@ def parse_line(text, level, where):
             s, r = m.group(2), m.group(3)
             if not is_kana(r): err(f'{where}: free ruby reading {r!r} is not kana')
             for c in s:
-                if KRE.match(c) and c not in K: warn(f'{where}: kanji {c} in [{s}] is outside the N5–N2 kanji set')
+                if KRE.match(c) and c not in K: outside[c] += 1
             free_ruby[f'{s}|{r}'] += 1
             toks.append({'p': [[s, r]], 'f': 1})
         else:
             b = m.group(4)
-            if not b or has_kanji(b): err(f'{where}: bad blank (({b}))'); continue
-            toks.append({'b': b, 'p': [[b, None]]})
+            if in_blank or not b.strip(): err(f'{where}: bad blank (({b}))'); continue
+            # a blank may hold words: ((に{対する:対し}て)) is checked like the rest of the line
+            inner = parse_line(b, level, where, in_blank=True)
+            tok = {'b': surface_of(inner), 'p': parts_of(inner)}
+            if any(is_tok(x) for x in inner): tok['t'] = inner
+            toks.append(tok)
     tail = text[pos:]
     if tail: toks.append(tail)
     for t in toks:
@@ -257,59 +282,81 @@ def parse_line(text, level, where):
             if re.search(r'[{}\[\]]|\(\(|\)\)', t): err(f'{where}: stray markup in "{t}"')
     return toks
 
-def reading_of(toks): return ''.join(t if isinstance(t, str) else ''.join(r or s for s, r in t['p']) for t in toks)
 def surface_of(toks): return ''.join(t if isinstance(t, str) else ''.join(s for s, _ in t['p']) for t in toks)
-def tts_of(toks):  # surface, except words whose kanji have several readings: speak our reading so audio matches the furigana
-    return ''.join(t if isinstance(t, str) else ''.join((r or s) if (t.get('a') or t.get('f')) else s for s, r in t['p']) for t in toks)
-def line(toks, en):
-    return {'t': toks, 'en': en, 'tts': tts_of(toks), 'rd': reading_of(toks), 'jp': surface_of(toks)}
+def tts_tok(t):  # surface, except words whose kanji have several readings: speak our reading so audio matches the furigana
+    if isinstance(t, str): return t
+    if 't' in t: return tts_of(t['t'])
+    return ''.join((r or s) if (t.get('a') or t.get('f')) else s for s, r in t['p'])
+def tts_of(toks): return ''.join(tts_tok(t) for t in toks)
+def line(toks, en): return {'t': toks, 'en': en, 'tts': tts_of(toks), 'jp': surface_of(toks)}
+def words_in(toks):
+    for t in toks:
+        if is_tok(t):
+            if 'w' in t: yield t['w']
+            if 't' in t: yield from words_in(t['t'])
+def blanks_in(toks): return [t for t in toks if is_tok(t) and 'b' in t]
 
+GFIELDS = ('title', 'meaning', 'form', 'note', 'choices', 'see')
 def build_level(n):
     base = os.path.join(ROOT, f'content/n{n}')
-    # grammar
+    # grammar: "== id" then key: value lines; title, form, note and choices use the token notation
     G, cur = [], None
     for i, raw in enumerate(open(f'{base}/grammar.txt', encoding='utf-8'), 1):
         s = raw.rstrip('\n')
         if s.startswith('#') or not s.strip(): continue
+        where = f'n{n}/grammar.txt:{i}'
         if s.startswith('== '):
             cur = {'id': s[3:].strip(), 'lv': n}; G.append(cur); continue
-        k, _, val = s.partition(':')
-        if cur is None or not _: err(f'grammar.txt:{i}: unexpected line'); continue
-        val = val.strip()
-        cur[k.strip()] = [x.strip() for x in val.split(',') if x.strip()] if k.strip() == 'choices' else val
-    gids = {g['id'] for g in G}
-    if len(gids) != len(G): err('grammar: duplicate ids')
-    # sentences
-    S = []
+        k, sep, val = s.partition(':')
+        k, val = k.strip(), val.strip()
+        if cur is None or not sep or k not in GFIELDS: err(f'{where}: unexpected line'); continue
+        if k in cur: err(f'{where}: {k} given twice'); continue
+        where = f'grammar {cur["id"]} {k}'
+        if k == 'meaning': cur[k] = val
+        elif k == 'see': cur[k] = [x.strip() for x in val.split(',') if x.strip()]
+        elif k == 'choices':
+            ch = [parse_line(x.strip(), n, where) for x in val.split(',') if x.strip()]
+            cur['choices'] = [surface_of(t) for t in ch]
+            if any(is_tok(x) for t in ch for x in t): cur['ch'] = ch
+            if len(set(cur['choices'])) != len(ch): err(f'{where}: repeated choice')
+        elif k == 'title':
+            t = parse_line(val, n, where); cur['title'] = surface_of(t)
+            if any(is_tok(x) for x in t): cur['ti'] = t
+        else: cur[k] = parse_line(val, n, where)
+    for g in G:
+        for k in ('title', 'meaning', 'form', 'note'):
+            if k not in g: err(f'grammar {g["id"]}: missing {k}')
+    gmap = {g['id']: g for g in G}
+    if len(gmap) != len(G): err(f'N{n} grammar: duplicate ids')
+    # sentences: id | grammar ids (first one is this level's point the sentence teaches) | Japanese | English
+    SS = []
     for i, raw in enumerate(open(f'{base}/sentences.txt', encoding='utf-8'), 1):
         s = raw.strip()
         if not s or s.startswith('#'): continue
         parts = [x.strip() for x in s.split(' | ')]
-        if len(parts) != 4: err(f'sentences.txt:{i}: expected 4 fields'); continue
+        if len(parts) != 4: err(f'n{n}/sentences.txt:{i}: expected 4 fields'); continue
         sid, gs, jp, en = parts
         where = f'sentence {sid}'
-        toks = parse_line(jp, n, where)
-        g = [x for x in gs.split(',') if x]
-        for x in g:
-            if x not in gids: err(f'{where}: unknown grammar id {x}')
-        S.append(dict(id=sid, g=g, lv=n, **line(toks, en)))
-    if len({x['id'] for x in S}) != len(S): err('sentences: duplicate ids')
+        g = [x.strip() for x in gs.split(',') if x.strip()]
+        if not g or g[0] not in gmap: err(f'{where}: its first grammar tag must be an N{n} point (got {gs!r})'); continue
+        SS.append(dict(id=sid, g=g, lv=n, **line(parse_line(jp, n, where), en)))
+    for x in SS:
+        gp, bl = gmap[x['g'][0]], blanks_in(x['t'])
+        if bl and not gp.get('choices'): err(f'sentence {x["id"]}: has a blank but grammar {gp["id"]} has no choices')
+        for t in bl:
+            if gp.get('choices') and t['b'] not in gp['choices']:
+                err(f'sentence {x["id"]}: blank (({t["b"]})) is not among {gp["id"]} choices {gp["choices"]}')
     for gp in G:
-        ex = [x for x in S if gp['id'] in x['g']]
-        gp['ex'] = [x['id'] for x in ex]
-        if len(ex) < 2: warn(f'grammar {gp["id"]}: only {len(ex)} example sentence(s)')
-        for x in ex:
-            for t in x['t']:
-                if isinstance(t, dict) and 'b' in t and gp.get('choices') and t['b'] not in gp['choices']:
-                    err(f'sentence {x["id"]}: blank (({t["b"]})) is not among {gp["id"]} choices {gp["choices"]}')
-            if any(isinstance(t, dict) and 'b' in t for t in x['t']) and not gp.get('choices'):
-                err(f'sentence {x["id"]}: has a blank but grammar {gp["id"]} has no choices')
-    # stories
+        gp['ex'] = [x['id'] for x in SS if gp['id'] in x['g']]
+        if len(gp['ex']) < 2: warn(f'grammar {gp["id"]}: only {len(gp["ex"])} example sentence(s)')
+        if gp.get('choices') and not any(blanks_in(x['t']) for x in SS if x['g'][0] == gp['id']):
+            warn(f'grammar {gp["id"]}: has choices but no sentence with a blank to drill')
+    # stories: reading passages and listening dialogues
     ST, cur = [], None
     for i, raw in enumerate(open(f'{base}/stories.txt', encoding='utf-8'), 1):
         s = raw.rstrip('\n')
         if s.startswith('#') or not s.strip(): continue
-        where = f'stories.txt:{i}'
+        where = f'n{n}/stories.txt:{i}'
         if s.startswith('== '):
             cur = {'id': s[3:].strip(), 'lv': n, 'lines': [], 'qs': []}; ST.append(cur); continue
         if cur is None: err(f'{where}: line before any block'); continue
@@ -331,19 +378,46 @@ def build_level(n):
             if len(parts) != 2: err(f'{where}: line needs Japanese | English'); continue
             ln = line(parse_line(parts[0], n, where), parts[1])
             if tag != '-': ln['sp'] = tag[0]
+            if blanks_in(ln['t']): err(f'{where}: blanks belong in sentences.txt, not in stories')
             cur['lines'].append(ln)
     for st in ST:
         if st.get('kind') not in ('reading', 'listening'): err(f'story {st["id"]}: kind must be reading or listening')
         if not st['qs']: warn(f'story {st["id"]}: no questions')
-    return dict(level=n, grammar=G, sentences=S, stories=ST)
+    return dict(level=n, grammar=G, sentences=SS, stories=ST)
 
-L5 = build_level(5)
+LV = {n: build_level(n) for n in (5, 4, 3, 2) if os.path.isdir(os.path.join(ROOT, f'content/n{n}'))}
 
-# words actually used in content -> marks for "seen in sentences" links
+# ids are global: a link, a saved score or an example list can point at any level
+ALLG = {}
+for c in LV.values():
+    for g in c['grammar']:
+        if g['id'] in ALLG: err(f'grammar id {g["id"]} is used at N{ALLG[g["id"]]["lv"]} and N{g["lv"]}')
+        ALLG[g['id']] = g
+for kind in ('sentences', 'stories'):
+    seen = {}
+    for c in LV.values():
+        for x in c[kind]:
+            if x['id'] in seen: err(f'{kind[:-1]} id {x["id"]} is used at N{seen[x["id"]]} and N{c["level"]}')
+            seen[x['id']] = c['level']
+# links to grammar at other levels may point at points not written yet: report them and leave them out
+for c in LV.values():
+    for g in c['grammar']:
+        if 'see' in g:
+            miss = [x for x in g['see'] if x not in ALLG]
+            for x in miss: warn(f'grammar {g["id"]}: see {x} is not written yet')
+            g['see'] = [x for x in g['see'] if x in ALLG and x != g['id']]
+            if not g['see']: del g['see']
+    for x in c['sentences']:
+        for t in x['g'][1:]:
+            if t not in ALLG: warn(f'sentence {x["id"]}: grammar tag {t} is not written yet')
+        x['g'] = [t for t in x['g'] if t in ALLG]
+
+# a word's example sentences: its own level first, then the nearest levels
 used = collections.defaultdict(list)
-for s in L5['sentences']:
-    for t in s['t']:
-        if isinstance(t, dict) and 'w' in t and s['id'] not in used[t['w']]: used[t['w']].append(s['id'])
+for c in LV.values():
+    for x in c['sentences']:
+        for w in words_in(x['t']):
+            if x['id'] not in used[w]: used[w].append(x)
 
 # ---------------------------------------------------------------- write
 out = os.path.join(ROOT, 'app/data'); os.makedirs(out, exist_ok=True)
@@ -355,20 +429,26 @@ for v in sorted(V, key=rank):
     o = {k: v[k] for k in ('id', 'e', 'r', 'm', 'lv', 'g')}
     for k in ('alt', 'ralt'):
         if v.get(k): o[k] = v[k]
-    for k in ('suru', 'affix', 'verb', 'xk'):
+    for k in ('suru', 'affix', 'verb', 'xk', 'x'):
         if v.get(k): o[k] = 1
-    if used.get(v['id']): o['ex'] = used[v['id']][:6]
+    if used.get(v['id']):
+        o['ex'] = [x['id'] for x in sorted(used[v['id']], key=lambda x: (abs(x['lv'] - v['lv']) if v['lv'] > 1 else 0, -x['lv']))[:6]]
     VO.append(o)
+sizes = {}
 def dump(name, obj):
-    with open(os.path.join(out, name), 'w', encoding='utf-8') as f:
-        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+    txt = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(out, name), 'w', encoding='utf-8') as f: f.write(txt)
+    sizes[name] = len(txt.encode('utf-8'))
 dump('vocab.json', VO)
 dump('kanji.json', sorted(K.values(), key=lambda k: (-k['lv'], k['f'] or 9999)))
-dump('n5.json', L5)
+for n, c in LV.items(): dump(f'n{n}.json', c)
+for n in (5, 4, 3, 2):  # a level whose content was removed must not leave a stale file behind
+    if n not in LV and os.path.exists(os.path.join(out, f'n{n}.json')): os.remove(os.path.join(out, f'n{n}.json'))
 counts = collections.Counter(v['lv'] for v in V); kcounts = collections.Counter(k['lv'] for k in K.values())
 meta = dict(
-    vocab={f'N{l}': counts[l] for l in (5, 4, 3, 2)}, kanji={f'N{l}': kcounts[l] for l in (5, 4, 3, 2)},
-    content={'N5': dict(grammar=len(L5['grammar']), sentences=len(L5['sentences']), stories=len(L5['stories']))},
+    vocab={**{f'N{l}': counts[l] for l in (5, 4, 3, 2)}, 'extra': counts[1]}, kanji={f'N{l}': kcounts[l] for l in (5, 4, 3, 2)},
+    content={f'N{n}': dict(grammar=len(c['grammar']), sentences=len(c['sentences']), stories=len(c['stories'])) for n, c in LV.items()},
+    files=sizes,
     checks=dict(errors=len(errors), warnings=len(warns), free_ruby=sum(free_ruby.values())),
     idmap=IDMAP,
     licenses=[
@@ -379,6 +459,9 @@ dump('meta.json', meta)
 with open(os.path.join(ROOT, 'build-report.txt'), 'w', encoding='utf-8') as f:
     f.write(f'ERRORS ({len(errors)})\n' + '\n'.join(errors) + f'\n\nWARNINGS ({len(warns)})\n' + '\n'.join(warns))
     f.write('\n\nFREE RUBY (reading not derived from vocab; review by hand)\n' + '\n'.join(f'{k} x{c}' for k, c in free_ruby.most_common()))
+    f.write('\n\nEXTRA WORDS USED (content/extra-words.tsv)\n' + '  '.join(f'{k} x{c}' for k, c in extra_used.most_common()))
+    f.write('\n\nKANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)\n' + '  '.join(f'{k} x{c}' for k, c in outside.most_common()))
+    f.write(f'\n\nVOCAB NOTES ({len(vnotes)})\n' + '\n'.join(vnotes) + '\n')
 print(json.dumps(meta['vocab']), json.dumps(meta['kanji']), json.dumps(meta['content']), f'errors={len(errors)} warnings={len(warns)}')
 for e in errors[:80]: print('ERROR', e)
 sys.exit(1 if errors else 0)

@@ -27,7 +27,7 @@ choices: か,ね,よ,の
 title: AのB
 meaning: B of A, A's B
 form: Noun の Noun
-note: の links two nouns. The first noun describes or owns the second: 私の本 = my book, 日本語の本 = a Japanese-language book.
+note: の links two nouns. The first noun describes or owns the second: {私}の{本} = my book, {日本語}の{本} = a Japanese-language book.
 choices: の,は,が,を
 
 == mo
@@ -48,7 +48,7 @@ choices:
 title: この・その・あの・どの + Noun
 meaning: this / that / that over there / which + noun
 form: この・その・あの・どの + Noun
-note: Unlike これ, この must be followed by a noun: この本, not この alone.
+note: Unlike これ, この must be followed by a noun: この{本}, not この alone.
 choices:
 
 == koko-soko
@@ -69,20 +69,20 @@ choices: に,で,を,へ
 title: Noun を Verb
 meaning: marks the direct object
 form: Noun を Verb
-note: を is read "o". It also marks a place you move through: 公園を散歩します, 交差点を曲がります.
+note: を is read "o". It also marks a place you move through: {公園}を{散歩}します, {交差点}を{曲がる:曲がり}ます.
 choices: を,が,に,で
 
 == ni-time
 title: Time に
 meaning: at / on (a specific time)
 form: Time + に + Verb
-note: Use に with clock times, dates and days of the week. Do not use it with 今日, 明日, 毎日, 今 and similar relative words.
+note: Use に with clock times, dates and days of the week. Do not use it with {今日}, {明日}, {毎日}, {今} and similar relative words.
 choices: に,で,を,へ
 
 == ni-he
-title: Place に／へ 行きます
+title: Place に／へ {行く:行き}ます
 meaning: to (a destination)
-form: Place に / へ + 行きます・来ます・帰ります
+form: Place に / へ + {行く:行き}ます・{来る:来:き}ます・{帰る:帰り}ます
 note: へ is read "e" and stresses direction; に stresses arrival. With movement verbs both are fine.
 choices: へ,に,で,を
 
@@ -90,14 +90,14 @@ choices: へ,に,で,を
 title: Place で Verb
 meaning: at / in (where an action happens)
 form: Place で + action verb
-note: Compare 図書館に本があります (exists at) with 図書館で勉強します (an action at).
+note: Compare {図書館}に{本}があります (exists at) with {図書館}で{勉強}します (an action at).
 choices: で,に,を,へ
 
 == de-means
 title: Means で
 meaning: by, with, in (tool, transport, language)
 form: Noun で + Verb
-note: 電車で = by train, はしで = with chopsticks, 日本語で = in Japanese.
+note: {電車}で = by train, はしで = with chopsticks, {日本語}で = in Japanese.
 choices: で,に,を,と
 
 == to
@@ -125,7 +125,7 @@ choices:
 title: ～ません
 meaning: polite negative
 form: Verb stem + ません
-note: Often paired with あまり (not much) or 全然 (not at all).
+note: Often paired with あまり (not much) or {全然} (not at all).
 choices:
 
 == mashita
@@ -145,15 +145,15 @@ choices:
 == i-adj
 title: い adjectives
 meaning: describing words ending in い
-form: 高いです / 高くないです / 高かったです / 高い + Noun
+form: {高い}です / {高い:高く}ないです / {高い:高かった}です / {高い} + Noun
 note: Drop the final い: くない (not), かった (was), くなかった (was not). いい is irregular: よくない, よかった.
 choices:
 
 == na-adj
 title: な adjectives
 meaning: describing words that take な before a noun
-form: 静かです / 静かじゃありません / 静かでした / 静かな + Noun
-note: な adjectives conjugate like nouns. きれい and 嫌い end in い but are な adjectives.
+form: {静か}です / {静か}じゃありません / {静か}でした / {静か}な + Noun
+note: な adjectives conjugate like nouns. きれい and {嫌い} end in い but are な adjectives.
 choices:
 
 == tai
@@ -167,14 +167,14 @@ choices:
 title: ～てください
 meaning: please do ~
 form: Verb て form + ください
-note: て form groups: 待つ→待って, 読む→読んで, 書く→書いて, 食べる→食べて, する→して, 来る→来て.
+note: て form groups: {待つ}→{待つ:待って}, {読む}→{読む:読んで}, {書く}→{書く:書いて}, {食べる}→{食べる:食べて}, する→して, {来る}→{来る:来:き}て.
 choices:
 
 == te-imasu
 title: ～ています
 meaning: is ~ing / ongoing state
 form: Verb て form + います
-note: Also used for states: 住んでいます (live), 勤めています (work for), 眼鏡をかけています (wear glasses).
+note: Also used for states: {住む:住んで}います (live), {勤める:勤め}ています (work for), {眼鏡}をかけています (wear glasses).
 choices:
 
 == kara-because
@@ -199,31 +199,31 @@ note: が joins two clauses; でも starts a new sentence.
 choices: が,から,と,も
 
 == ga-suki
-title: Noun が 好き／嫌い／上手／下手
+title: Noun が {好き}／{嫌い}／{上手}／{下手}
 meaning: like / dislike / good at / bad at
-form: Person は Noun が 好きです
+form: Person は Noun が {好き}です
 note: The thing you like takes が, not を.
 choices: が,を,に,で
 
 == hoshii
-title: Noun が 欲しい
+title: Noun が {欲しい}
 meaning: want (a thing)
-form: Noun が 欲しいです
-note: 欲しい is for things; for actions use ～たい. It conjugates as an い adjective.
+form: Noun が {欲しい}です
+note: {欲しい} is for things; for actions use ～たい. It conjugates as an い adjective.
 choices: が,を,に,で
 
 == mae-ato
-title: ～前に／～後で
+title: ～{前}に／～{後}で
 meaning: before ~ / after ~
-form: Verb (dictionary) 前に; Verb た form 後で; Noun の 前に / 後で
-note: The verb before 前に is always in dictionary form, even about the past.
+form: Verb (dictionary) {前}に; Verb た form {後}で; Noun の {前}に / {後}で
+note: The verb before {前}に is always in dictionary form, even about the past.
 choices:
 
 == naide
 title: ～ないでください
 meaning: please don't ~
 form: Verb ない form + でください
-note: ない form: 吸う→吸わない, 撮る→撮らない, 忘れる→忘れない.
+note: ない form: {吸う}→{吸う:吸わ}ない, {撮る}→{撮る:撮ら}ない, {忘れる}→{忘れる:忘れ}ない.
 choices:
 
 == temo-ii
@@ -241,24 +241,24 @@ note: Strong prohibition, typical of rules and signs.
 choices:
 
 == yori-hou
-title: AはBより～／Aの方が～
+title: AはBより～／Aの{方}が～
 meaning: A is more ~ than B
-form: A は B より Adj / A の方が Adj / AとBとどちらが Adj ですか
-note: Answer a どちら question with ～の方が.
+form: A は B より Adj / A の{方}が Adj / AとBとどちらが Adj ですか
+note: Answer a どちら question with ～の{方}が.
 choices: より,から,まで,と
 
 == ichiban
-title: ～で一番
+title: ～で{一番}
 meaning: the most ~ in a group
-form: Group で / の中で + 一番 + Adj
-note: Ask with 何が・だれが・どこが 一番 ～ですか.
+form: Group で / の{中}で + {一番} + Adj
+note: Ask with {何@なに}が・だれが・どこが {一番} ～ですか.
 choices: で,に,を,と
 
 == ni-iku
-title: Verb stem + に行きます
+title: Verb stem + に{行く:行き}ます
 meaning: go (somewhere) to do ~
-form: Place へ + Verb stem + に + 行きます・来ます
-note: The purpose takes the ます stem: 買い, 遊び, 返し.
+form: Place へ + Verb stem + に + {行く:行き}ます・{来る:来:き}ます
+note: The purpose takes the ます stem: {買う:買い}, {遊ぶ:遊び}, {返す:返し}.
 choices: に,で,へ,を
 
 == yo-ne
@@ -286,5 +286,5 @@ choices: だけ,も,から,まで
 title: Counters
 meaning: counting things and people
 form: Noun を Number + Counter + Verb
-note: つ for general things, 人 for people (一人, 二人, 三人), 枚 for flat things, 本 for long things. Watch the sound changes: 一本 いっぽん, 三本 さんぼん.
+note: つ for general things, {～人} for people ({一人}, {二人}, [三人|さんにん]), {～枚} for flat things, {～本} for long things. Watch the sound changes: いっぽん ([一本|いっぽん]), さんぼん ([三本|さんぼん]).
 choices:

@@ -32,7 +32,7 @@ export function viewGames(arg) {
   if (f) return f();
   view().innerHTML = `<section class="band"><h1>Games · N${S.settings.level}</h1>
     <p class="mute">Games use the same words as your flashcards. A right answer on a card that's due counts as its review; a miss on a known word brings it back tomorrow.</p>
-    <div class="grid" style="margin-top:14px">${G.map(([k, n, d, ic]) => `<a class="gamecard" href="#games-${k}">${ic}<div><b>${n}</b><span class="small mute">${d}</span>${S.items['best:' + k + ':' + S.settings.level] ? `<div class="small" style="margin-top:4px">Best: <b>${S.items['best:' + k + ':' + S.settings.level].v}</b></div>` : ''}</div></a>`).join('')}</div></section>`;
+    <div class="grid" style="margin-top:14px">${G.map(([k, n, d, ic]) => (k === 'particle' && S.settings.level <= 3 ? [k, 'Grammar Pop', 'Pick the missing grammar form in real sentences.', ic] : [k, n, d, ic])).map(([k, n, d, ic]) => `<a class="gamecard" href="#games-${k}">${ic}<div><b>${n}</b><span class="small mute">${d}</span>${S.items['best:' + k + ':' + S.settings.level] ? `<div class="small" style="margin-top:4px">Best: <b>${S.items['best:' + k + ':' + S.settings.level].v}</b></div>` : ''}</div></a>`).join('')}</div></section>`;
 }
 
 // ------------------------------------------------------------------ Word Match
@@ -117,24 +117,26 @@ export function particleRound(list, onEnd, title = 'Particle Pop') {
     if (!ok_()) return;
     if (i >= list.length) return onEnd(right, list.length);
     const s = list[i]; const blanks = s.t.filter(t => typeof t === 'object' && t.b); const bi = Math.floor(Math.random() * blanks.length);
-    const ans = blanks[bi].b; const g = D.grammar.get(s.g[0]);
-    const choices = shuffle([...new Set([ans, ...shuffle((g.choices || []).filter(c => c !== ans)).slice(0, 3)])]);
+    const ans = blanks[bi].b; const g = D.grammar.get(s.g[0]); const opts = g.choices || [];
+    const choices = shuffle([...new Set([ans, ...shuffle(opts.filter(c => c !== ans)).slice(0, 3)])]);
+    const show = c => { const k = opts.indexOf(c); return g.ch && k >= 0 ? tokensHTML(g.ch[k], { plain: true }) : esc(c); }; // longer forms carry furigana
     view().innerHTML = `<section class="band stage"><div class="progressline"><span>${esc(title)} ${i + 1} / ${list.length}</span><div class="meter"><i style="width:${i / list.length * 100}%"></i></div><span>${right} ✓</span></div>
       <div class="card" style="cursor:default;min-height:220px"><div class="sent jp">${tokensHTML(s.t, { blankAt: bi, plain: true })}</div><div class="en">${esc(s.en)}</div></div>
-      <div class="opts">${choices.map(c => `<button class="opt jp" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></section>`;
+      <div class="opts">${choices.map(c => `<button class="opt jp" data-c="${esc(c)}">${show(c)}</button>`).join('')}</div></section>`;
     $$('.opt').forEach(b => b.onclick = () => {
       const ok = b.dataset.c === ans; if (ok) right++; else b.classList.add('wrong');
       $$('.opt').forEach(x => { x.disabled = true; if (x.dataset.c === ans) x.classList.add('right'); });
-      const bl = $('[data-blank]'); if (bl) bl.textContent = ans;
+      const bl = $('[data-blank]'); if (bl) bl.innerHTML = blanks[bi].t ? tokensHTML(blanks[bi].t, { plain: true }) : esc(ans);
       const gr = S.gram[s.g[0]] || (S.gram[s.g[0]] = { n: 0, c: 0 }); gr.n++; if (ok) gr.c++; gr.t = Date.now(); addXP(ok ? 2 : 0); save();
       tts.speak(s.tts); i++; setTimeout(ask, ok ? 1500 : 2400);
     });
   };
   ask();
 }
+const popName = () => S.settings.level <= 3 ? 'Grammar Pop' : 'Particle Pop';
 function particle() {
   const list = sample(sentences().filter(s => s.t.some(t => typeof t === 'object' && t.b) && D.grammar.get(s.g[0])?.choices?.length), 10);
-  particleRound(list, (r, n) => { best('particle', r); result('Particle Pop', `${r} / ${n}`, 'Each sentence also counts toward its grammar point.', r >= 9 ? 3 : r >= 6 ? 2 : 1, particle); });
+  particleRound(list, (r, n) => { best('particle', r); result(popName(), `${r} / ${n}`, 'Each sentence also counts toward its grammar point.', r >= 9 ? 3 : r >= 6 ? 2 : 1, particle); }, popName());
 }
 
 // ------------------------------------------------------------------ Sentence Builder
@@ -180,6 +182,7 @@ export function buildRound(list, onEnd, title = 'Sentence Builder') {
   ask();
 }
 function build() {
-  const list = sample(sentences().filter(s => { const n = chipsOf(s).length; return n >= 3 && n <= 8; }), 8);
+  const max = S.settings.level <= 3 ? 9 : 8;
+  const list = sample(sentences().filter(s => { const n = chipsOf(s).length; return n >= 3 && n <= max; }), 8);
   buildRound(list, (r, n) => { best('build', r); result('Sentence Builder', `${r} / ${n}`, 'Perfect sentences count every word in them as a correct review.', r >= 7 ? 3 : r >= 5 ? 2 : 1, build); });
 }
