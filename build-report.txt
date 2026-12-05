@@ -1,7 +1,7 @@
 ERRORS (0)
 
 
-WARNINGS (63)
+WARNINGS (65)
 vocab: skipped unusable source row '十' / '(〜を) とお'
 vocab: skipped unusable source row 'パート (タイム)' / 'パート (タイム)'
 vocab: skipped unusable source row '～(て) しまう' / '～(て) しまう'
@@ -65,6 +65,8 @@ grammar te-bakari: see ta-bakari is not written yet
 grammar rashii-typical: see rashii is not written yet
 grammar tte: see to-iu is not written yet
 grammar to-iu-koto-da: see sou-da-hearsay is not written yet
+grammar ni-kanshite: see ni-tsuite is not written yet
+grammar ni-yoru-to: see sou-da-hearsay is not written yet
 
 FREE RUBY (reading not derived from vocab; review by hand)
 大阪|おおさか x3
@@ -99,9 +101,9 @@ EXTRA WORDS USED (content/extra-words.tsv)
 
 
 KANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)
-傘 x10  嫌 x7  邪 x7  暑 x6  泣 x6  授 x5  暖 x5  撮 x4  嘘 x4  誰 x4  阪 x3  鍵 x3  故 x3  眼 x2  鏡 x2  暇 x2  誕 x2  隣 x2  呂 x2  嬉 x2  佐 x2  藤 x2  玄 x2  士 x2  壊 x2  鉛 x1  価 x1  々 x1  携 x1  節 x1  桜 x1  匂 x1  司 x1  脱 x1  句 x1  魔 x1  謝 x1  訳 x1  結 x1
+傘 x10  嫌 x7  邪 x7  暑 x6  泣 x6  授 x5  暖 x5  故 x5  撮 x4  嘘 x4  誰 x4  阪 x3  鍵 x3  価 x3  描 x3  結 x3  眼 x2  鏡 x2  暇 x2  誕 x2  鉛 x2  隣 x2  呂 x2  嬉 x2  佐 x2  藤 x2  環 x2  健 x2  康 x2  玄 x2  士 x2  壊 x2  褒 x1  狭 x1  趣 x1  頑 x1  張 x1  々 x1  携 x1  節 x1  桜 x1  匂 x1  司 x1  脱 x1  句 x1  魔 x1  謝 x1  訳 x1  舎 x1  賃 x1
 
-VOCAB NOTES (2056)
+VOCAB NOTES (2055)
 会う is N5 but uses N4 kanji (shown with furigana in auto mode)
 青 is N5 but uses N4 kanji (shown with furigana in auto mode)
 青い is N5 but uses N4 kanji (shown with furigana in auto mode)
@@ -1744,7 +1746,6 @@ VOCAB NOTES (2056)
 版 is N3 but uses N2 kanji (shown with furigana in auto mode)
 碑 is N3 but uses N1 kanji (shown with furigana in auto mode)
 票 is N3 but uses N1 kanji (shown with furigana in auto mode)
-振り is N3 but uses N1 kanji (shown with furigana in auto mode)
 保護 is N3 but uses N1 kanji (shown with furigana in auto mode)
 保障 is N3 but uses N1 kanji (shown with furigana in auto mode)
 補償 is N3 but uses N1 kanji (shown with furigana in auto mode)

@@ -598,3 +598,154 @@ meaning: I wonder ~ (mostly women's speech)
 form: Plain form (だ dropped) + かしら
 note: Means the same as かな but sounds soft, and is used mostly by women. ～てくれないかしら is a gentle request.
 choices: かしら, わけだ, ことだ, ものか
+
+# ---- relations and other patterns
+== ni-totte
+title: ～にとって
+meaning: for ~, to ~ (from someone's point of view)
+form: Noun + にとって · Noun + にとっての + Noun
+note: Says whose point of view a judgement comes from, so the sentence ends in an evaluation such as {大切}, {難しい} or {問題}だ: {子供}にとって{大切}なこと. It can't carry an action or an attitude toward someone: ✗{学生}にとって{親切}だ → {学生}に{対する:対し}て{親切}だ.
+choices: にとって, に{対する:対し}て, について, によって
+see: ni-taishite, toshite
+
+== ni-taishite
+title: ～に{対する:対し}て／～に{対する}
+meaning: toward ~, to ~ (the target of an action or feeling); whereas ~
+form: Noun + に{対する:対し}て · Noun + に{対する} + Noun · Plain form + の + に{対する:対し}て
+note: (1) The person or thing an action, attitude or feeling is aimed at: {客}に{対する:対し}て{失礼}だ, {質問}に{対する:対し}て{答える}. (2) A contrast between two things: {兄}は{明るい}のに{対する:対し}て、{弟}は{静か}だ. Before a noun it becomes に{対する}: {親}に{対する}{気持ち}. にとって gives a point of view; に{対する:対し}て gives a target.
+choices: に{対する:対し}て, にとって, について, によって
+see: ni-totte, ni-kanshite, ni-mukatte
+
+== ni-kanshite
+title: ～に{関する:関し}て／～に{関する}
+meaning: about ~, concerning ~ (formal)
+form: Noun + に{関する:関し}て · Noun + に{関する} + Noun
+note: A formal について, common in news, notices and reports: {事故}に{関する:関し}て{調べる:調べ}る. Before a noun it becomes に{関する}: {環境}に{関する}{本}. The verb after に{関する:関し}て is about speaking, thinking or investigating; in conversation について is more natural.
+choices: に{関する:関し}て, に{関する}, にとって, に{比べる:比べ}て
+see: ni-tsuite, ni-taishite
+
+== ni-yotte
+title: ～によって／～による
+meaning: by ~ (who did it, or how); because of ~; depending on ~
+form: Noun + によって · Noun + による + Noun
+note: (1) Who did it, in a passive about creating, discovering or inventing: この{絵}は{有名}な{画家}によって{描く@えがく:描か}れた. For an everyday passive use に: {先生}に{褒める:褒め}られた. (2) How it was done: {話す:話し}{合う:合い}によって{決める:決め}る. (3) The cause, in formal writing: {台風}による{被害}. (4) It varies with: {人}によって{意見}が{違う}.
+choices: によって, による, にとって, に{対する:対し}て
+see: ni-yoru-to
+
+== ni-yoru-to
+title: ～によると／～によれば
+meaning: according to ~
+form: Noun + によると · Noun + によれば
+note: Names where the information came from, and the sentence usually ends in hearsay, ～そうだ, ～らしい or ～ということだ: {新聞}によると、{物価}が{上がる}そうだ. Don't use によって for this: によって is "by" or "depending on".
+choices: によると, によって, に{対する:対し}て, にとって
+see: ni-yotte, sou-da-hearsay, to-iu-koto-da
+
+== ni-kurabete
+title: ～に{比べる:比べ}て
+meaning: compared with ~
+form: Noun + に{比べる:比べ}て · Verb dictionary + の + に{比べる:比べ}て
+note: Sets up a comparison, and the second half says how something differs: {去年}に{比べる:比べ}て{今年}は{雨}が{多い}. ～より says the same thing more plainly; に{比べる:比べ}て sounds a little more formal and is common in writing.
+choices: に{比べる:比べ}て, に{加える:加え}て, にとって, によって
+see: ni-kuwaete, yori-hou
+
+== ni-kuwaete
+title: ～に{加える:加え}て
+meaning: in addition to ~, on top of ~
+form: Noun + に{加える:加え}て · Plain form + の + に{加える:加え}て
+note: Adds one more thing of the same kind, and the second half often has も: {雨}に{加える:加え}て{風}も{強い:強く}なった. It is a more formal ～だけでなく.
+choices: に{加える:加え}て, に{比べる:比べ}て, にとって, によって
+see: ni-kurabete, bakari-de-naku
+
+== kawari-ni
+title: ～{代わり}に
+meaning: instead of ~; in exchange for ~
+form: Noun の + {代わり}に · Plain form + {代わり}に
+note: (1) In place of someone or something: {父}の{代わり}に{私}が{行く:行き}ます. (2) In return for: {英語}を{教える}{代わり}に{日本語}を{教える:教え}てもらう. (3) A plus that makes up for a minus: この{部屋}は{狭い}{代わり}に{安い}.
+choices: {代わり}に, ついでに, くせに, とたんに
+see: tsuide-ni
+
+== toshite
+title: ～として
+meaning: as ~ (in the role of ~)
+form: Noun + として · Noun + としては · Noun + としての + Noun
+note: The role, status or kind something is treated as: {医者}として{働く}, {趣味}として{絵}を{描く@えがく}. としては gives a personal position: {私}としては{反対}です. Don't confuse it with にとって, which says whose point of view an evaluation comes from.
+choices: として, にとって, によって, に{対する:対し}て
+see: ni-totte
+
+== ni-mukatte
+title: ～に{向かう:向かっ}て
+meaning: toward ~, facing ~; (saying something) to someone's face
+form: Noun + に{向かう:向かっ}て
+note: (1) Moving or facing toward a place: {駅}に{向かう:向かっ}て{歩く:歩い}た. (2) Speaking straight at a person, often rudely: {親}に{向かう:向かっ}てそんなことを{言う}な. (3) Working toward a goal: {試験}に{向かう:向かっ}て{頑張る}.
+choices: に{向かう:向かっ}て, にとって, に{比べる:比べ}て, によって
+see: ni-taishite, muke
+
+== muke
+title: ～{～向け}
+meaning: for ~, aimed at ~ (made with a group in mind)
+form: Noun + {～向け}の + Noun · Noun + {～向け}に + Verb · Noun + {～向け}だ
+note: Says who something was made for: {子供}{～向け}の{番組}, {外国人}{～向け}に{書く:書か}れた{本}. {～向き} says what something happens to suit, whether or not it was made for it.
+choices: {～向け}, だらけ, がち, {～気味}
+see: muki
+
+== muki
+title: ～{～向き}
+meaning: suitable for ~; facing ~
+form: Noun + {～向き}の + Noun · Noun + {～向き}だ
+note: (1) What something suits, whether or not it was made for it: この{山}は{子供}{～向き}だ. (2) The direction something faces: {南}{～向き}の{部屋}. Compare {～向け}, which says who something was made for.
+choices: {～向き}, だらけ, がち, {～気味}
+see: muke
+
+== toori-ni
+title: ～{～通り@とおり}に／～{～通り@どおり}に
+meaning: just as ~, the way ~ (following something exactly)
+form: Verb dictionary / た + {～通り@とおり}に · Noun の + {～通り@とおり}に · Noun + {～通り@どおり}に
+note: Doing something exactly as told, shown or planned: {地図}の{～通り@とおり}に, {言う:言わ}れた{～通り@とおり}に. Straight after a noun it is read どおり: {予定}{～通り@どおり}, {思う:思い}{～通り@どおり}. Without に it can describe a noun: {予定}{～通り@どおり}の{結果}.
+choices: {～通り@とおり}に, ついでに, くせに, {代わり}に
+see: mama
+
+== igai
+title: ～{以外}
+meaning: other than ~, except ~
+form: Noun + {以外} · Noun + {以外}の + Noun · Verb dictionary + {以外}に
+note: Leaves one thing out: {日曜日}{以外}は{毎日}{働く:働い}ている. With a negative it means "only": {待つ}{以外}に{方法}がない (there's nothing to do but wait). {以外}の{人} means everyone else.
+choices: {以外}, だけ, しか, ばかり
+see: shika-nai
+
+== ai
+title: ～{合う}
+meaning: (do) to each other, (do) together
+form: Verb ます stem + {合う}
+note: Turns an action into a shared one: {話す:話し}{合う} (talk it over), {助ける:助け}{合う} (help each other), {知る:知り}{合う} (get to know each other). It conjugates like {合う}: {話す:話し}{合う:合っ}た, {助ける:助け}{合う:合い}ましょう.
+choices: {合う:合っ}, {出す:出し}, {切る:切っ}, {上げる:上げ}
+see: dasu, kiru
+
+== furi-wo-suru
+title: ～ふりをする
+meaning: to pretend to ~, to act as if ~
+form: Verb plain + ふりをする · い-adj + ふりをする · な-adj な + ふりをする · Noun の + ふりをする
+note: Acting as if something were true when it isn't: {寝る:寝}ているふりをする, {知る:知ら}ないふりをする (pretend not to know), {学生}のふりをする.
+choices: ふり, まま, ばかり, ところ
+
+== tsuide-ni
+title: ～ついでに
+meaning: while ~, on the way (taking the chance to do something else too)
+form: Verb dictionary / た + ついでに · Noun の + ついでに
+note: While you do one thing, you take the chance to do another: {買い物}のついでに{郵便局}に{寄る:寄っ}た. The first action is the main purpose; the second is a bonus.
+choices: ついでに, {代わり}に, くせに, うちに
+see: kawari-ni
+
+== mono-da
+title: ～ものだ
+meaning: you're supposed to ~; used to ~ (looking back); how ~! (feeling)
+form: Verb dictionary / ない + ものだ · Verb た + ものだ · Adjective + ものだ
+note: (1) What people are supposed to do, as common sense: {人}の{話}は{最後}まで{聞く}ものだ. ことだ gives advice to one person; ものだ states a rule for everyone. (2) With た, a past habit remembered fondly: よくこの{川}で{泳ぐ:泳い}だものだ. (3) A feeling about how things are: {時間}が{経つ}のは{早い}ものだ.
+choices: ものだ, ことだ, わけだ, はずだ
+see: koto-da, wake-da
+
+== no-wa-da
+title: ～のは～だ
+meaning: it's ... that ~ (putting the key part last)
+form: Plain form (な-adj な) + のは + focus + だ
+note: Moves the important part to the end: {私}が{生まれる:生まれ}たのは{東京}だ (Tokyo is where I was born), {一番}{大切}なのは{健康}だ. The focus can be a person, a place, a time or a reason (～のは～からだ).
+choices: のは, のを, のに, ので

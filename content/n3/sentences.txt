@@ -230,3 +230,60 @@ n3-225 | kke | {明日}って{休み}でしたっけ。 | Is tomorrow a day off,
 n3-226 | ka-shira | {明日}は{晴れる}((かしら))。 | I wonder if it'll be sunny tomorrow.
 n3-227 | ka-shira | この{服}、{私}に{似合う}((かしら))。 | I wonder if these clothes suit me.
 n3-228 | ka-shira | ちょっと{手伝う:手伝っ}てくれないかしら。 | Could you give me a hand, I wonder?
+n3-229 | ni-totte | {私}((にとって))、{家族}は{何@なに}より{大切}です。 | To me, family matters more than anything.
+n3-230 | ni-totte | この{仕事}は{私}((にとって)){初めて}の{経験}だ。 | This job is a first for me.
+n3-231 | ni-totte | お{年寄り}((にとって))、この{階段}は{危ない}。 | These stairs are dangerous for elderly people.
+n3-232 | ni-taishite | {先生}は{学生}((に{対する:対し}て))いつも{親切}だ。 | The teacher is always kind to the students.
+n3-233 | ni-taishite | {兄}が{明るい}の((に{対する:対し}て))、{弟}は{静か}だ。 | My older brother is cheerful, whereas my younger brother is quiet.
+n3-234 | ni-taishite | {親}に{対する}{気持ち}を{手紙}に{書く:書い}た。 | I put my feelings for my parents into a letter.
+n3-235 | ni-kanshite | {事故}の{原因}((に{関する:関し}て))、{警察}が{調べる:調べ}ている。 | The police are looking into the cause of the accident.
+n3-236 | ni-kanshite | {環境}((に{関する})){本}を{借りる:借り}た。 | I borrowed a book about the environment.
+n3-237 | ni-kanshite | この{件}((に{関する:関し}て))は、{後}で{説明}します。 | I'll explain this matter later.
+n3-238 | ni-yotte | この{絵}は{有名}な{画家}((によって)){描く@えがく:描か}れた。 | This picture was painted by a famous artist.
+n3-239 | ni-yotte | {人}((によって)){意見}が{違う}。 | Opinions differ from person to person.
+n3-240 | ni-yotte | これは{先週}の{台風}((による)){被害}だ。 | This is damage from last week's typhoon.
+n3-241 | ni-yoru-to | {新聞}((によると))、{来年}から{電車}の{料金}が{上がる}そうだ。 | According to the paper, train fares are going up next year.
+n3-242 | ni-yoru-to | {友達}の{話}((によると))、あの{店}は{来月}{閉まる}らしい。 | According to my friend, that shop is closing next month.
+n3-243 | ni-yoru-to | {医者}の{話}によれば、{父}の{病気}はすぐ{治る}らしい。 | According to the doctor, my father will get better soon.
+n3-244 | ni-kurabete | {去年}((に{比べる:比べ}て))、{今年}の{夏}は{涼しい}。 | This summer is cool compared with last year.
+n3-245 | ni-kurabete | {兄}((に{比べる:比べ}て))、{弟}はよく{勉強}する。 | Compared with his older brother, the younger one studies hard.
+n3-246 | ni-kurabete | {都会}((に{比べる:比べ}て))、{田舎}は{物価}が{安い}。 | Compared with the city, things are cheaper in the countryside.
+n3-247 | ni-kuwaete | {雨}((に{加える:加え}て))、{風}も{強い:強く}なってきた。 | On top of the rain, the wind has picked up too.
+n3-248 | ni-kuwaete | {彼女}は{英語}((に{加える:加え}て))、{中国}{～語}も{話す:話せ}る。 | On top of English, she can speak Chinese as well.
+n3-249 | ni-kuwaete | この{仕事}は{給料}が{安い}の((に{加える:加え}て))、{休み}も{少ない}。 | This job pays badly, and on top of that there are few days off.
+n3-250 | kawari-ni | {父}の(({代わり}に))、{私}が{会議}に{出る:出}ます。 | I'll attend the meeting in place of my father.
+n3-251 | kawari-ni | この{部屋}は{駅}から{遠い}(({代わり}に))、{家賃}が{安い}。 | This flat is far from the station, but in return the rent is cheap.
+n3-252 | kawari-ni | ペンの(({代わり}に))、{鉛筆}で{書く:書い}てもいいですか。 | May I write in pencil instead of pen?
+n3-253 | toshite | {兄}は{医者}((として)){病院}で{働く:働い}ている。 | My brother works at a hospital as a doctor.
+n3-254 | toshite | {去年}、{留学生}((として)){日本}に{来る:来:き}ました。 | I came to Japan last year as an international student.
+n3-255 | toshite | {私}としては、その{計画}に{反対}です。 | Personally, I'm against that plan.
+n3-256 | ni-mukatte | {飛行機}は{今}、{東京}((に{向かう:向かっ}て)){飛ぶ:飛ん}でいる。 | The plane is now flying toward Tokyo.
+n3-257 | ni-mukatte | {親}((に{向かう:向かっ}て))そんなことを{言う:言っ}てはいけない。 | You mustn't say things like that to your parents' faces.
+n3-258 | ni-mukatte | {夢}((に{向かう:向かっ}て))、{毎日}{練習}している。 | I practise every day, working toward my dream.
+n3-259 | muke | これは{子供}(({～向け}))の{番組}だ。 | This is a programme made for children.
+n3-260 | muke | この{本}は{外国人}(({～向け}))に{書く:書か}れている。 | This book is written for foreigners.
+n3-261 | muke | {若い}{人}(({～向け}))の{雑誌}がよく{売れる:売れ}ている。 | Magazines aimed at young people are selling well.
+n3-262 | muki | {南}(({～向き}))の{部屋}は{明るい}。 | South-facing rooms are bright.
+n3-263 | muki | この{山}は{低い}ので、{子供}(({～向き}))だ。 | This mountain is low, so it suits children.
+n3-264 | muki | この{仕事}は{人}と{話す}のが{好き}な{人}{～向き}だ。 | This job suits people who like talking to others.
+n3-265 | toori-ni | {地図}の(({～通り@とおり}に)){行く:行っ}たら、すぐ{駅}に{着く:着い}た。 | I followed the map and reached the station right away.
+n3-266 | toori-ni | {先生}に{言う:言わ}れた(({～通り@とおり}に))、{毎日}{練習}した。 | I practised every day, just as my teacher told me to.
+n3-267 | toori-ni | {会議}は{予定}{～通り@どおり}に{始まる:始まっ}た。 | The meeting started on schedule.
+n3-268 | igai | {日曜日}(({以外}))は、{毎日}{店}を{開ける:開け}ています。 | We open the shop every day except Sunday.
+n3-269 | igai | {彼}(({以外}))の{人}は{全員}{来る:来:き}た。 | Everyone except him came.
+n3-270 | igai | {待つ}(({以外}))に{方法}がない。 | There's nothing to do but wait.
+n3-271 | ai | {大学}で{知る:知り}(({合う:合っ}))た{人}と{結婚}した。 | I married someone I got to know at university.
+n3-272 | ai | {家族}で{話す:話し}(({合う:合っ}))て、{引っ越す}ことに{決める:決め}た。 | The family talked it over and decided to move.
+n3-273 | ai | {困る:困っ}たときは、{助ける:助け}{合う:合い}ましょう。 | When times are hard, let's help each other.
+n3-274 | furi-wo-suru | {母}が{来る:来:き}たので、{寝る:寝}ている((ふり))をした。 | My mother came in, so I pretended to be asleep.
+n3-275 | furi-wo-suru | {彼}は{本当}は{知る:知っ}ているのに、{知る:知ら}ない((ふり))をしている。 | He actually knows, but he's pretending not to.
+n3-276 | furi-wo-suru | {聞こえる:聞こえ}ない((ふり))をしないで、{返事}をしなさい。 | Stop pretending you can't hear me, and answer.
+n3-277 | tsuide-ni | {買い物}の((ついでに))、{郵便局}に{寄る:寄っ}た。 | I stopped by the post office while I was out shopping.
+n3-278 | tsuide-ni | {散歩}する((ついでに))、{手紙}を{出す:出し}てきます。 | I'll post a letter while I'm out for a walk.
+n3-279 | tsuide-ni | {東京}へ{行く:行っ}た((ついでに))、{大学}の{友達}に{会う:会っ}てきた。 | While I was in Tokyo, I took the chance to see a university friend.
+n3-280 | mono-da | {子供}のころは、よくこの{川}で{泳ぐ:泳い}だ((ものだ))。 | When I was a child, I used to swim in this river a lot.
+n3-281 | mono-da | {時間}が{経つ}のは{早い}((ものだ))。 | It's amazing how fast time goes by.
+n3-282 | mono-da | {人}の{話}は{最後}まで{聞く}ものだ。 | You're supposed to hear people out.
+n3-283 | no-wa-da | {私}が{生まれる:生まれ}た((のは)){東京}です。 | Tokyo is where I was born.
+n3-284 | no-wa-da | {一番}{大切}な((のは)){健康}だ。 | What matters most is your health.
+n3-285 | no-wa-da | {昨日}{休む:休ん}だ((のは))、{熱}があったからだ。 | The reason I was off yesterday is that I had a fever.
