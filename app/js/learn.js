@@ -1,7 +1,9 @@
-import { alive, D, S, $, $$, esc, content, tts, stt, tokensHTML, playBtn, toast, sample, shuffle, scoreSpeech, practice, save, addXP } from './core.js';
+import { alive, D, S, $, $$, esc, content, tts, stt, tokensHTML, playBtn, toast, sample, shuffle, scoreSpeech, practice, save, addXP, lvPill } from './core.js';
 import { particleRound, buildRound, chipsOf } from './games.js';
 
 const view = () => $('#view');
+// a story linked from another level still opens (ids are unique across levels)
+const findStory = (id, kind) => Object.values(D.lv).flatMap(c => c.stories).find(s => s.id === id && s.kind === kind);
 function lvContent() { const lv = S.settings.level; const c = content(lv); return { c: c || content(5), real: !!c, lv }; }
 const fallbackNote = (real, lv, what) => real ? '' : `<p class="note">N${lv} ${what} are not written yet, so this shows N5. Words and kanji for N${lv} are complete in Flashcards, Games and the Dictionary.</p>`;
 const line = (ln, i) => `<div class="ln"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${playBtn(`data-say="${i}"`)}<div><div class="sent jp">${ln.sp ? `<span class="sp ${ln.sp}">${ln.sp}</span>` : ''}${tokensHTML(ln.t)}</div><div class="en">${esc(ln.en)}</div></div></div></div>`;
@@ -12,33 +14,37 @@ function enToggle(root) {
 }
 
 // ------------------------------------------------------------------ grammar
+export const gTitle = g => tokensHTML(g.ti || [g.title], { plain: true });
 export function viewGrammar(arg) {
   const { c, real, lv } = lvContent();
   const [id, mode] = (arg || '').split('--');
   if (id && D.grammar.get(id)) {
     const g = D.grammar.get(id); const ex = g.ex.map(x => D.sent.get(x));
     if (mode === 'drill') return drill(g, ex);
-    const gi = c.grammar.findIndex(x => x.id === id); const prev = c.grammar[gi - 1], next = c.grammar[gi + 1];
+    const own = content(g.lv).grammar; // a point linked from another level keeps its own level's order
+    const gi = own.findIndex(x => x.id === id); const prev = own[gi - 1], next = own[gi + 1];
     const st = S.gram[id];
+    const see = (g.see || []).map(x => D.grammar.get(x)).filter(Boolean);
     view().innerHTML = `<section class="band" id="gv"><a class="btn small" href="#grammar">← All grammar</a>
-      <div class="spread" style="margin-top:14px"><h1 class="jp">${esc(g.title)}</h1><span class="pill">${st ? `drilled ${st.n}× · ${Math.round(st.c / st.n * 100)}%` : 'not drilled yet'}</span></div>
+      <div class="spread" style="margin-top:14px"><h1 class="jp">${gTitle(g)}</h1><span class="row">${lvPill(g.lv)}<span class="pill">${st ? `drilled ${st.n}× · ${Math.round(st.c / st.n * 100)}%` : 'not drilled yet'}</span></span></div>
       <p style="font-size:20px">${esc(g.meaning)}</p>
-      <div class="panel"><div class="small mute">Pattern</div><div class="jp" style="font-size:20px">${esc(g.form)}</div><p style="margin:10px 0 0">${esc(g.note)}</p></div>
+      <div class="panel"><div class="small mute">Pattern</div><div class="jp" style="font-size:20px">${tokensHTML(g.form)}</div><p style="margin:10px 0 0">${tokensHTML(g.note)}</p>
+      ${see.length ? `<div class="row" style="margin-top:12px"><span class="small mute">Compare</span>${see.map(x => `<a class="btn small" href="#grammar-${x.id}"><span class="jp">${gTitle(x)}</span>${x.lv !== g.lv ? ` <span class="small mute">N${x.lv}</span>` : ''}</a>`).join('')}</div>` : ''}</div>
       <div class="spread" style="margin-top:22px"><h2>Examples</h2><div class="row"><button class="btn small" id="entog"></button><a class="btn go" href="#grammar-${g.id}--drill">Drill this point</a></div></div>
       <div class="story">${ex.map(line).join('')}</div>
-      <div class="spread" style="margin-top:20px">${prev ? `<a class="btn" href="#grammar-${prev.id}">← <span class="jp">${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a class="btn" href="#grammar-${next.id}"><span class="jp">${esc(next.title)}</span> →</a>` : ''}</div></section>`;
+      <div class="spread" style="margin-top:20px">${prev ? `<a class="btn" href="#grammar-${prev.id}">← <span class="jp">${gTitle(prev)}</span></a>` : '<span></span>'}${next ? `<a class="btn" href="#grammar-${next.id}"><span class="jp">${gTitle(next)}</span> →</a>` : ''}</div></section>`;
     $$('[data-say]').forEach(b => b.onclick = () => tts.speak(ex[+b.dataset.say].tts));
     enToggle($('#gv'));
     return;
   }
   view().innerHTML = `<section class="band"><h1>Grammar · N${real ? lv : 5}</h1>${fallbackNote(real, lv, 'grammar lessons')}
     <p class="mute">${c.grammar.length} points in a sensible order. Each one's examples are the same sentences the games and drills use.</p>
-    <div class="list">${c.grammar.map((g, i) => { const st = S.gram[g.id]; return `<a href="#grammar-${g.id}"><span class="mute" style="width:2em">${i + 1}</span><span class="grow"><b class="jp">${esc(g.title)}</b><br><span class="small mute">${esc(g.meaning)}</span></span>${st ? `<span class="pill">${Math.round(st.c / st.n * 100)}%</span>` : ''}</a>`; }).join('')}</div></section>`;
+    <div class="list">${c.grammar.map((g, i) => { const st = S.gram[g.id]; return `<a href="#grammar-${g.id}"><span class="mute" style="width:2em">${i + 1}</span><span class="grow"><b class="jp">${gTitle(g)}</b><br><span class="small mute">${esc(g.meaning)}</span></span>${st ? `<span class="pill">${Math.round(st.c / st.n * 100)}%</span>` : ''}</a>`; }).join('')}</div></section>`;
 }
 function drill(g, ex) {
   const back = `#grammar-${g.id}`;
-  const end = (r, n) => { view().innerHTML = `<section class="band result"><h1 class="jp">${esc(g.title)}</h1><div class="big">${r} / ${n}</div><p>${r === n ? 'Clean sweep.' : 'Read the examples again, then retry.'}</p><div class="row" style="justify-content:center"><a class="btn go" href="${back}--drill" id="re">Again</a><a class="btn" href="${back}">Back to lesson</a></div></section>`; $('#re').onclick = e => { e.preventDefault(); drill(g, ex); }; };
-  const blanks = ex.filter(s => s.t.some(t => typeof t === 'object' && t.b));
+  const end = (r, n) => { view().innerHTML = `<section class="band result"><h1 class="jp">${gTitle(g)}</h1><div class="big">${r} / ${n}</div><p>${r === n ? 'Clean sweep.' : 'Read the examples again, then retry.'}</p><div class="row" style="justify-content:center"><a class="btn go" href="${back}--drill" id="re">Again</a><a class="btn" href="${back}">Back to lesson</a></div></section>`; $('#re').onclick = e => { e.preventDefault(); drill(g, ex); }; };
+  const blanks = ex.filter(s => s.g[0] === g.id && s.t.some(t => typeof t === 'object' && t.b)); // a blank always tests the point a sentence is filed under
   if (g.choices?.length && blanks.length) return particleRound(shuffle([...blanks, ...blanks]).slice(0, Math.min(6, blanks.length * 2)), end, g.title);
   buildRound(shuffle(ex.filter(s => chipsOf(s).length >= 2)), end, g.title);
 }
@@ -68,7 +74,7 @@ function questions(st, root, after) {
   });
 }
 export function viewReading(arg) {
-  const { c } = lvContent(); const st = c.stories.find(s => s.id === arg && s.kind === 'reading');
+  const st = findStory(arg, 'reading');
   if (!st) return storyList('reading', 'Reading', 'Short passages. Tap any word for its entry; furigana follows your setting.');
   view().innerHTML = `<section class="band story" id="rv"><a class="btn small" href="#reading">← All readings</a>
     <div class="spread" style="margin-top:14px"><div><h1 class="jp">${tokensHTML(st.title)}</h1><p class="mute">${esc(st.en)}</p></div><div class="row"><button class="btn small" id="entog"></button><button class="btn small" id="all">Read aloud</button></div></div>
@@ -82,7 +88,7 @@ export function viewReading(arg) {
 // ------------------------------------------------------------------ listening
 export function viewListening(arg) {
   if (arg === 'quick') return quick();
-  const { c } = lvContent(); const st = c.stories.find(s => s.id === arg && s.kind === 'listening');
+  const st = findStory(arg, 'listening');
   if (!st) return storyList('listening', 'Listening', 'Listen first, answer, then read the script. Two voices play the two speakers where your device has them.');
   let stop = false;
   view().innerHTML = `<section class="band story" id="lv"><a class="btn small" href="#listening">← All dialogues</a>
@@ -122,7 +128,7 @@ function quick() {
 // ------------------------------------------------------------------ speaking
 export function viewSpeaking() {
   const { c, real, lv } = lvContent();
-  const list = sample(c.sentences.filter(s => s.jp.length <= 22), 8); let i = 0, total = 0;
+  const list = sample(c.sentences.filter(s => s.jp.length <= (lv <= 3 ? 30 : 24)), 8); let i = 0, total = 0;
   const canMic = stt.kind !== 'none' || !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const ask = () => {
     if (i >= list.length) { view().innerHTML = `<section class="band result"><h1>Speaking</h1><div class="big">${Math.round(total / list.length * 100)}%</div><p>average match over ${list.length} sentences</p><div class="row" style="justify-content:center"><button class="btn go" id="re">New set</button><a class="btn" href="#home">Home</a></div></section>`; $('#re').onclick = viewSpeaking; return; }

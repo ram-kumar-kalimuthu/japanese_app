@@ -45,7 +45,7 @@ s035 | wo | {昨日}{映画}((を)){見る:見}ました。 | I watched a movie 
 s036 | wo | {手紙}((を)){書く:書き}ます。 | I write a letter.
 s037 | ni-time | {六}{～時}((に)){起きる:起き}ます。 | I get up at six o'clock.
 s038 | ni-time | {日曜日}((に)){友達}と{会う:会い}ます。 | I meet a friend on Sunday.
-s039 | ni-time | {授業}は{九}{～時}((に)){始まる:始まり}ます。 | Class starts at nine o'clock.
+s039 | ni-time | {授業}は{九@く}{～時}((に)){始まる:始まり}ます。 | Class starts at nine o'clock.
 s040 | ni-he | {明日}{学校}((へ)){行く:行き}ます。 | I will go to school tomorrow.
 s041 | ni-he | {毎日}{会社}((に)){行く:行き}ます。 | I go to the office every day.
 s042 | ni-he | {何@なん}{～時}にうち((へ)){帰る:帰り}ますか。 | What time will you go home?
@@ -98,7 +98,7 @@ s088 | te-imasu | {私}は{東京}に{住む:住ん}でいます。 | I live in 
 s089 | kara-because | {暑い}((から)){窓}を{開ける:開け}ます。 | It's hot, so I'll open the window.
 s090 | kara-because | {頭}が{痛い}((から)){学校}を{休む:休み}ました。 | My head hurt, so I stayed home from school.
 s091 | kara-because | {時間}がありません((から))、タクシーで{行く:行き}ましょう。 | We don't have time, so let's go by taxi.
-s092 | kara-made | {銀行}は{九}{～時}((から)){三}{～時}((まで))です。 | The bank is open from nine to three.
+s092 | kara-made | {銀行}は{九@く}{～時}((から)){三}{～時}((まで))です。 | The bank is open from nine to three.
 s093 | kara-made | {駅}((から)){学校}((まで)){歩く:歩き}ます。 | I walk from the station to school.
 s094 | kara-made | {月曜日}((から)){金曜日}((まで)){働く:働き}ます。 | I work from Monday to Friday.
 s095 | ga-but | この{店}は{安い}です((が))、おいしくないです。 | This shop is cheap, but the food isn't good.

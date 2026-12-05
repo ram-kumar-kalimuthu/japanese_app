@@ -1,0 +1,4 @@
+{
+ "_note": "Kanji whose JLPT level is missing from the source data although the old JLPT lists had them (an extraction gap in kanji-data). Old level 4 -> N5; very common old level 2 kanji -> N3; the rest of old level 2 -> N2.",
+ "level": {"分": 5, "身": 3, "的": 3, "無": 3, "可": 3, "畑": 2, "坊": 2}
+}

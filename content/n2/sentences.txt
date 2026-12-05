@@ -1,0 +1,325 @@
+# N2 example sentences: id | grammar tags (first = the point it teaches) | Japanese | English. Same rules as n3/sentences.txt.
+n2-001 | ue-de | {両親}とよく{相談}した(({上}で))、{留学}を{決める:決め}た。 | I decided to study abroad after talking it over carefully with my parents.
+n2-002 | ue-de | {日本}で{働く}(({上}で)){大切}なのは、{時間}を{守る}ことだ。 | What matters when working in Japan is being on time.
+n2-003 | ue-de | {契約}の{内容}を{確認}した(({上}で))、サインしてください。 | Please check what the contract says before you sign it.
+n2-004 | sue-ni | {何@なん}{～度}も{話す:話し}{合う:合っ}た(({末@すえ}に))、やっと{結論}が{出る:出}た。 | After talking it over again and again, we finally reached a conclusion.
+n2-005 | sue-ni | {三}{～年}{悩む:悩ん}だ(({末@すえ}に))、{会社}を{辞める:辞め}た。 | After agonising over it for three years, I quit the company.
+n2-006 | sue-ni | {苦労}の{末@すえ}、{新しい}{薬}が{完成}した。 | After years of hard work, the new medicine was finished.
+n2-007 | ka-to-omou-to | {空@そら}が{暗い:暗く}なった((かと{思う}と))、{激しい}{雨}が{降る:降り}{出す:出し}た。 | No sooner had the sky gone dark than heavy rain began to fall.
+n2-008 | ka-to-omou-to | {赤ちゃん}は{泣く:泣い}た((かと{思う}と))、もう{笑う:笑っ}ている。 | The baby was crying a moment ago, and now it's already laughing.
+n2-009 | ka-to-omou-to | {弟}は{帰る:帰っ}てきたかと{思う:思っ}たら、また{出かける:出かけ}ていった。 | My little brother had only just come home when he went straight back out.
+n2-010 | ka-nai-ka-no-uchi-ni | {授業}の{終わり}のベルが{鳴る}か{鳴る:鳴ら}ない((かのうちに))、{学生}たちは{教室}を{出る:出}ていった。 | The students were out of the classroom almost before the end-of-class bell had rung.
+n2-011 | ka-nai-ka-no-uchi-ni | {横}になるかならない((かのうちに))、{寝る:寝}てしまった。 | I fell asleep almost the moment I lay down.
+n2-012 | ka-nai-ka-no-uchi-ni | {電車}のドアが{閉まる}か{閉まる:閉まら}ないかのうちに、{電車}は{走る:走り}{出す:出し}た。 | The train pulled away almost before the doors had closed.
+n2-013 | shidai | {結果}が{分かる:分かり}(({次第}))、ご{連絡}します。 | I'll get in touch as soon as I know the results.
+n2-014 | shidai | {準備}ができ(({次第}))、{出発}しましょう。 | Let's set off as soon as we're ready.
+n2-015 | shidai | {品物}が{届く:届き}{次第}、お{送る:送り}いたします。 | We will send it to you as soon as the goods arrive.
+n2-016 | shidai-de | {明日}の{試合}は、{天気}(({次第}で)){中止}になるかもしれない。 | Depending on the weather, tomorrow's match may be called off.
+n2-017 | shidai-de | {同じ}{仕事}でも、やり{方@かた}(({次第}で)){結果}は{変わる}。 | Even with the same job, the result depends on how you do it.
+n2-018 | shidai-de | {合格}できるかどうかは、{君}の{努力}{次第}だ。 | Whether you pass depends on how hard you work.
+n2-019 | ni-saishite | {会員}になる((に{際}して))、{名前}と{住所}を{書く:書い}てください。 | When you become a member, please write your name and address.
+n2-020 | ni-saishite | {契約}((に{際}して))、{必ず}{書類}を{確認}してください。 | When you sign a contract, be sure to check the documents.
+n2-021 | ni-saishite | {開会}に{際}して、{一言}ご{挨拶}を{申し上げる:申し上げ}ます。 | As we open this meeting, I would like to say a few words.
+n2-022 | ni-atatte | {会社}を{始める}((にあたって))、{家族}に{相談}した。 | Before starting the company, I talked it over with my family.
+n2-023 | ni-atatte | {新しい}{店}を{開く@ひらく}((にあたって))、{地域}の{人}たちに{挨拶}をして{回る:回っ}た。 | Before opening the new shop, I went round introducing myself to people in the area.
+n2-024 | ni-atatte | {試験}を{受ける}にあたり、{次}の{点}に{注意}してください。 | When taking the exam, please note the following points.
+n2-025 | sai-ni | {電車}を{降りる}(({際}に))、{足元}に{気をつける:気をつけ}てください。 | Please watch your step when getting off the train.
+n2-026 | sai-ni | {図書館}を{利用}する(({際}に))は、カードが{必要}です。 | You need a card when you use the library.
+n2-027 | sai-ni | {先日}{東京}に{来る:来:き}た{際}に、{昔}の{友達}に{会う:会い}ました。 | When I came to Tokyo the other day, I met an old friend.
+n2-028 | te-hajimete | {病気}になって(({初めて}))、{健康}の{大切}さが{分かる:分かっ}た。 | It was only when I got ill that I understood how important health is.
+n2-029 | te-hajimete | {一人}で{暮らす:暮らし}て(({初めて}))、{親}のありがたさに{気付く:気付い}た。 | It was only when I lived alone that I realised how much I owed my parents.
+n2-030 | te-hajimete | {実際}に{使う:使っ}てみて{初めて}、その{便利}さが{分かる}ものだ。 | You only see how handy it is once you actually use it.
+n2-031 | te-kara-to-iu-mono | {子供}が{生まれる:生まれ}て((からというもの))、{生活}がすっかり{変わる:変わっ}た。 | Ever since our child was born, our life has completely changed.
+n2-032 | te-kara-to-iu-mono | {犬}を{飼う:飼い}{始める:始め}て((からというもの))、{毎朝}{散歩}するようになった。 | Ever since I got a dog, I've been going for a walk every morning.
+n2-033 | te-kara-to-iu-mono | {彼}は{恋人}ができてからというもの、{毎日}{楽しい}そうだ。 | Ever since he started going out with someone, he seems to enjoy every day.
+n2-034 | tsutsu-aru | この{町}の{人口}は{減る:減り}((つつある))。 | The population of this town is shrinking.
+n2-035 | tsutsu-aru | {地球}の{気温}は{少し}ずつ{上がる:上がり}((つつある))。 | The earth's temperature is gradually rising.
+n2-036 | tsutsu-aru | {日本}の{社会}は{大きい:大きく}{変わる:変わり}つつある。 | Japanese society is changing a great deal.
+n2-037 | ippou-da | {最近}、{野菜}の{値段}は{上がる}(({一方}だ))。 | Lately vegetable prices just keep going up.
+n2-038 | ippou-da | {練習}しないと、{日本語}は{下手}になる(({一方}だ))。 | If you don't practise, your Japanese will only get worse.
+n2-039 | ippou-da | {仕事}が{増える}{一方}で、{休む}{時間}がない。 | My work keeps growing, and I have no time to rest.
+n2-040 | bakari-da | {父}の{病気}は{悪い:悪く}なる((ばかりだ))。 | My father's illness just keeps getting worse.
+n2-041 | bakari-da | {雨}は{強い:強く}なる((ばかりだ))。 | The rain just keeps getting heavier.
+n2-042 | bakari-da | {話す:話し}{合う:合っ}ても、{二人}の{関係}は{悪い:悪く}なるばかりだった。 | Even after they talked, things between the two of them only got worse.
+n2-043 | ni-tsuke | この{歌}を{聞く}((につけ))、{子供}のころを{思い出す}。 | Whenever I hear this song, I remember my childhood.
+n2-044 | ni-tsuke | {彼女}の{活躍}を{見る}((につけ))、{自分}も{頑張る:頑張ろ}うと{思う}。 | Whenever I see how well she's doing, I want to try harder myself.
+n2-045 | ni-tsuke | {母}は{何@なに}かにつけて、{私}のことを{心配}してくれる。 | My mother worries about me at every opportunity.
+n2-046 | ni-tomonatte | {経済}の{発展}((に{伴う:伴っ}て))、{環境}{問題}が{増える:増え}た。 | Environmental problems grew along with the economy.
+n2-047 | ni-tomonatte | {台風}の{接近}((に{伴う:伴っ}て))、{風}が{強い:強く}なってきた。 | As the typhoon approaches, the wind is getting stronger.
+n2-048 | ni-tomonatte | {工事}に{伴う}{騒音}について、ご{理解}をお{願い}します。 | We ask for your understanding about the noise from the building work.
+n2-049 | to-tomo-ni | {友人}((とともに))、{新しい}{会社}を{作る:作っ}た。 | I set up a new company together with a friend.
+n2-050 | to-tomo-ni | {年@とし}をとる((とともに))、{体}が{弱い:弱く}なってきた。 | As I've got older, my body has been getting weaker.
+n2-051 | to-tomo-ni | {卒業}とともに、{国}へ{帰る}ことにした。 | I've decided to go back to my country as soon as I graduate.
+n2-052 | ni-oujite | {能力}((に{応じる:応じ}て))、{給料}が{決まる}。 | Pay is set according to ability.
+n2-053 | ni-oujite | {季節}((に{応じる:応じ}て))、メニューを{変える:変え}ている。 | We change the menu to suit the season.
+n2-054 | ni-oujite | {予算}に{応じる:応じ}たプランをご{紹介}します。 | We'll suggest a plan to suit your budget.
+n2-055 | ni-hanshite | {予想}((に{反する:反し}て))、{試験}はとても{易しい:易しかっ}た。 | Contrary to what I expected, the exam was very easy.
+n2-056 | ni-hanshite | {親}の{期待}((に{反する:反し}て))、{兄}は{大学}をやめてしまった。 | Against his parents' hopes, my brother dropped out of university.
+n2-057 | ni-hanshite | {規則}に{反する}ことをしてはいけない。 | You must not do anything that breaks the rules.
+n2-058 | ni-motozuite | この{映画}は{事実}((に{基づく:基づい}て)){作る:作ら}れた。 | This film is based on true events.
+n2-059 | ni-motozuite | {法律}((に{基づく:基づい}て))、{正しい}{判断}をしなければならない。 | We must make the right decision in accordance with the law.
+n2-060 | ni-motozuite | {経験}に{基づく}アドバイスは{役に立つ}。 | Advice based on experience is useful.
+n2-061 | wo-moto-ni | この{小説}は、{作者}{自身}の{経験}((をもとに)){書く:書か}れた。 | This novel was written from the author's own experience.
+n2-062 | wo-moto-ni | {写真}((をもとに))、{絵}を{描く@えがく:描い}た。 | I painted a picture from a photograph.
+n2-063 | wo-moto-ni | {日本}の{昔}の{話}をもとにしたアニメが{人気}だ。 | An anime based on an old Japanese tale is popular.
+n2-064 | wo-chuushin-ni | この{店}は{若い}{女性}((を{中心}に)){人気}がある。 | This shop is popular, mainly with young women.
+n2-065 | wo-chuushin-ni | {駅}((を{中心}に))、{新しい}{町}が{作る:作ら}れた。 | A new town was built around the station.
+n2-066 | wo-chuushin-ni | {明日}は{関東}を{中心}に{強い}{雨}が{降る}でしょう。 | Tomorrow there will be heavy rain, mainly in the Kanto region.
+n2-067 | wo-tooshite | {彼}とは、{友人}((を{通す:通し}て)){知る:知り}{合う:合っ}た。 | I got to know him through a friend.
+n2-068 | wo-tooshite | ボランティア{活動}((を{通す:通し}て))、{多い:多く}のことを{学ぶ:学ん}だ。 | I learned a lot through volunteer work.
+n2-069 | wo-tooshite | この{島}は{一}{～年}を{通じる:通じ}て{暖かい}。 | This island is warm all year round.
+n2-070 | wo-megutte | {新しい}{空港}の{建設}((をめぐって))、{住民}の{意見}が{分かれる:分かれ}ている。 | Residents are divided over the building of the new airport.
+n2-071 | wo-megutte | {一人}の{女性}((をめぐって))、{二人}の{男}が{争う:争っ}た。 | Two men fought over one woman.
+n2-072 | wo-megutte | {環境}{問題}をめぐる{議論}が{続く:続い}ている。 | The debate over environmental issues goes on.
+n2-073 | ni-oite | {次}の{会議}は{東京}((において)){行う:行わ}れる。 | The next meeting will be held in Tokyo.
+n2-074 | ni-oite | {日本}の{歴史}((において))、この{戦争}は{大きな}{意味}を{持つ}。 | This war is highly significant in Japanese history.
+n2-075 | ni-oite | {現代}の{社会}における{問題}について{考える:考え}る。 | We think about the problems of modern society.
+n2-076 | ni-watatte | {彼}は{十}{～年}((にわたって))、この{病気}の{研究}を{続ける:続け}た。 | He spent ten whole years researching this disease.
+n2-077 | ni-watatte | {会議}は{五}{～時間}((にわたって)){続く:続い}た。 | The meeting went on for five hours.
+n2-078 | ni-watatte | {全国}にわたる{調査}が{行う:行わ}れた。 | A nationwide survey was carried out.
+n2-079 | wo-kikkake-ni | {留学}((をきっかけに))、{日本}の{文化}に{興味}を{持つ:持っ}た。 | Studying abroad got me interested in Japanese culture.
+n2-080 | wo-kikkake-ni | {病気}((をきっかけに))、{父}はたばこをやめた。 | Falling ill made my father give up smoking.
+n2-081 | wo-kikkake-ni | {結婚}をきっかけに、{田舎}に{引っ越す:引っ越し}た。 | We moved to the countryside when we got married.
+n2-082 | ni-kawatte | {入院}{～中@ちゅう}の{社長}((に{代わる:代わっ}て))、{部長}が{挨拶}した。 | The department head gave the speech in place of the president, who is in hospital.
+n2-083 | ni-kawatte | {最近}は{人}((に{代わる:代わっ}て))、ロボットが{働く:働い}ている{工場@こうじょう}もある。 | These days some factories have robots working in place of people.
+n2-084 | ni-kawatte | {石油}に{代わる}エネルギーが{必要}だ。 | We need a source of energy to replace oil.
+n2-085 | ni-kotaete | ファンの{声}((に{応える:応え}て))、{歌手}はもう{一度}{歌う:歌っ}た。 | In answer to the fans' calls, the singer sang once more.
+n2-086 | ni-kotaete | {親}の{期待}((に{応える:応え}て))、{弟}は{医者}になった。 | Living up to our parents' hopes, my brother became a doctor.
+n2-087 | ni-kotaete | {客}の{声}に{応える:応え}て、{店}は{営業}{時間}を{延ばす:延ばし}た。 | In response to customers' requests, the shop extended its opening hours.
+n2-088 | ni-sotte | {川}((に{沿う:沿っ}て))、{桜}の{木}が{並ぶ:並ん}でいる。 | Cherry trees line the river.
+n2-089 | ni-sotte | {会議}で{決まる:決まっ}た{計画}((に{沿う:沿っ}て))、{仕事}を{進める}。 | We carry out the work in line with the plan agreed at the meeting.
+n2-090 | ni-sotte | {客}の{希望}に{沿う:沿っ}たプランを{用意}します。 | We'll prepare a plan that matches your wishes.
+n2-091 | ni-mukete | {来月}の{試合}((に{向ける:向け}て))、{毎日}{練習}している。 | We're practising every day for next month's match.
+n2-092 | ni-mukete | {二つ}の{国}は、{問題}の{解決}((に{向ける:向け}て)){話す:話し}{合う:合い}を{始める:始め}た。 | The two countries began talks aimed at solving the problem.
+n2-093 | ni-mukete | {世界}に{向ける:向け}て、{日本}の{文化}を{紹介}する。 | We introduce Japanese culture to the world.
+n2-094 | wo-komete | {母}は{心}((を{込める:込め}て)){お弁当}を{作る:作っ}てくれた。 | My mother made my packed lunch with love.
+n2-095 | wo-komete | {感謝}の{気持ち}((を{込める:込め}て))、{先生}に{手紙}を{書く:書い}た。 | I wrote my teacher a letter full of gratitude.
+n2-096 | wo-komete | {平和}への{願い}を{込める:込め}て、{歌}を{歌う:歌っ}た。 | We sang a song carrying our wish for peace.
+n2-097 | wo-hajime | {両親}((をはじめ))、{多い:多く}の{人}が{応援}してくれた。 | My parents, and many others besides, supported me.
+n2-098 | wo-hajime | この{町}には、お{寺}((をはじめ))、{古い}{建物}が{多い}。 | This town has many old buildings, temples above all.
+n2-099 | wo-hajime | {東京}をはじめとする{大きな}{都市}では、{家賃}が{高い}。 | Rents are high in big cities, Tokyo above all.
+n2-100 | no-moto-de | {有名}な{先生}の{指導}((のもとで))、ピアノを{習う:習っ}た。 | I learned the piano under a famous teacher.
+n2-101 | no-moto-de | {青い}{空@そら}((のもとで))、{試合}が{行う:行わ}れた。 | The match was played under a blue sky.
+n2-102 | no-moto-de | {彼}は{高校}を{卒業}して、{親}のもとを{離れる:離れ}た。 | After finishing high school, he left his parents' home.
+n2-103 | ni-kakete-wa | {料理}((にかけては))、{母}は{誰}にも{負ける:負け}ない。 | When it comes to cooking, nobody beats my mother.
+n2-104 | ni-kakete-wa | {足}の{速い:速さ}((にかけては))、{彼}がクラスで{一番}だ。 | When it comes to running fast, he's the best in the class.
+n2-105 | ni-kakete-wa | {数学}にかけては、{兄}にかなう{人}はいない。 | When it comes to maths, nobody can match my brother.
+n2-106 | ni-kakawarazu | このクラスは{年齢}((にかかわらず))、{誰}でも{参加}できます。 | Anyone can join this class, whatever their age.
+n2-107 | ni-kakawarazu | {行く}か{行く:行か}ないか((にかかわらず))、{金曜日}までに{連絡}してください。 | Whether or not you're going, please let us know by Friday.
+n2-108 | ni-kakawarazu | {性別}や{年齢}にかかわらず、{誰}でも{応援}できる。 | Anyone can join in the cheering, whatever their sex or age.
+n2-109 | ni-mo-kakawarazu | {雨}((にもかかわらず))、{大勢}の{人}が{集まる:集まっ}た。 | Despite the rain, a large crowd gathered.
+n2-110 | ni-mo-kakawarazu | {彼}は{熱}がある((にもかかわらず))、{会社}に{来る:来:き}た。 | He came to work even though he had a fever.
+n2-111 | ni-mo-kakawarazu | {何@なん}{～度}も{注意}したにもかかわらず、{彼}はまた{同じ}{間違い}をした。 | Despite being warned again and again, he made the same mistake.
+n2-112 | wo-towazu | この{歌手}は{年齢}((を{問う:問わ}ず)){人気}がある。 | This singer is popular with people of all ages.
+n2-113 | wo-towazu | この{仕事}は{経験}((を{問う:問わ}ず))、{誰}でもできます。 | Anyone can do this job, with or without experience.
+n2-114 | wo-towazu | この{店}は{季節}を{問う:問わ}ず、{客}が{多い}。 | This shop is busy whatever the season.
+n2-115 | wa-tomokaku | この{店}は、{味}((はともかく)){値段}が{安い}。 | Whatever you think of the taste, this place is cheap.
+n2-116 | wa-tomokaku | {結果}((はともかく))、{最後}までよく{頑張る:頑張っ}た。 | Whatever the result, you did well to keep going to the end.
+n2-117 | wa-tomokaku | {冗談}はともかく、{本当}のことを{教える:教え}てください。 | Joking aside, please tell me the truth.
+n2-118 | wa-betsu-to-shite | {日曜日}((は{別}として))、{毎日}{仕事}で{忙しい}。 | Apart from Sundays, I'm busy with work every day.
+n2-119 | wa-betsu-to-shite | {好き}かどうか((は{別}として))、{彼}の{歌}は{上手}だ。 | Whether or not you like him, he sings well.
+n2-120 | wa-betsu-to-shite | {医者}は{別}として、{普通}の{人}には{難しい}{話}だ。 | Doctors aside, it's a hard subject for ordinary people.
+n2-121 | ni-kagitte | {傘}を{持つ:持っ}ていない{日@ひ}((に{限る:限っ}て))、{雨}が{降る}。 | It always rains on the one day I don't have an umbrella.
+n2-122 | ni-kagitte | {急ぐ:急い}でいる{時}((に{限る:限っ}て))、{電車}が{遅れる:遅れ}る。 | The train is always late just when I'm in a hurry.
+n2-123 | ni-kagitte | うちの{子}に{限る:限っ}て、そんなことをするはずがない。 | My child, of all people, would never do such a thing.
+n2-124 | ni-kagirazu | このゲームは{子供}((に{限る:限ら}ず))、{大人}も{楽しむ:楽しめ}る。 | Adults can enjoy this game as well as children.
+n2-125 | ni-kagirazu | {日本}((に{限る:限ら}ず))、{多い:多く}の{国}で{子供}の{数@かず}が{減る:減っ}ている。 | Not just in Japan but in many countries, the number of children is falling.
+n2-126 | ni-kagirazu | {彼}は{勉強}に{限る:限ら}ず、スポーツも{得意}だ。 | He's good not only at studying but at sport as well.
+n2-127 | nomi-narazu | {環境}{問題}は{日本}((のみならず))、{世界}{全体}の{問題}でもある。 | Environmental problems are not just Japan's problem but the whole world's.
+n2-128 | nomi-narazu | {彼}は{歌}((のみならず))、ダンスも{上手}だ。 | He's not only a good singer but a good dancer too.
+n2-129 | nomi-narazu | この{薬}は{大人}のみならず、{子供}にも{使う:使え}る。 | This medicine can be used by children as well as adults.
+n2-130 | ue-ni | この{店}は{安い}(({上}に))、{料理}もおいしい。 | This restaurant is cheap, and the food is good too.
+n2-131 | ue-ni | {道}に{迷う:迷っ}た(({上}に))、{雨}まで{降る:降っ}てきた。 | I got lost, and on top of that it started to rain.
+n2-132 | ue-ni | {彼女}は{頭}がいい{上}に、{性格}もいい。 | She's clever, and she's a lovely person too.
+n2-133 | bakari-ka | {彼}は{謝る:謝ら}ない((ばかりか))、{文句}まで{言う:言っ}た。 | Not only did he not apologise, he even complained.
+n2-134 | bakari-ka | {風}((ばかりか))、{雨}まで{強い:強く}なってきた。 | Not only the wind but even the rain has got stronger.
+n2-135 | bakari-ka | この{本}は{子供}ばかりか、{大人}にも{人気}がある。 | This book is popular not only with children but with adults too.
+n2-136 | wa-mochiron | この{歌}は{日本}((はもちろん))、{海外}でも{人気}がある。 | This song is popular in Japan, of course, and abroad as well.
+n2-137 | wa-mochiron | {土曜日}や{日曜日}((はもちろん))、{平日}も{客}が{多い}。 | The place is busy at weekends, of course, and on weekdays too.
+n2-138 | wa-mochiron | {弟}は{漢字}はもちろん、ひらがなもまだ{書く:書け}ない。 | My little brother can't even write hiragana yet, let alone kanji.
+n2-139 | kara-koso | {君}のことを{思う}((からこそ))、{厳しい}ことを{言う}のだ。 | I'm being hard on you precisely because I care about you.
+n2-140 | kara-koso | {毎日}{練習}した((からこそ))、{試合}に{勝つ:勝て}たのだ。 | It was precisely because we practised every day that we won.
+n2-141 | kara-koso | {大切}な{友達}だからこそ、{本当}のことを{言う:言っ}た。 | I told her the truth precisely because she's a dear friend.
+n2-142 | dake-ni | {期待}していた((だけに))、{負ける:負け}たときは{残念}だった。 | I'd had such high hopes that losing was all the more disappointing.
+n2-143 | dake-ni | {初めて}の{試合}だった((だけに))、とても{緊張}した。 | It was my first match, so I was all the more nervous.
+n2-144 | dake-ni | {彼}は{若い}だけに、{覚える}のが{速い}。 | He's young, so of course he picks things up quickly.
+n2-145 | dake-atte | {十}{～年}も{日本}に{住む:住ん}でいる((だけあって))、{彼}の{日本語}は{上手}だ。 | As you'd expect from someone who's lived in Japan for ten years, his Japanese is good.
+n2-146 | dake-atte | さすがプロ((だけあって))、{料理}がとてもおいしい。 | The food is excellent, as you'd expect from a professional.
+n2-147 | dake-atte | この{靴}は{高い}だけのことはある。{全然}{疲れる:疲れ}ない。 | These shoes are worth what they cost. My feet don't get tired at all.
+n2-148 | ijou-wa | {約束}した(({以上}は))、{守る}べきだ。 | Now that you've promised, you should keep your word.
+n2-149 | ijou-wa | {試合}に{出る}(({以上}は))、{勝つ}つもりで{頑張る:頑張り}たい。 | Since I'm playing in the match, I want to go all out to win.
+n2-150 | ijou-wa | {学生}である{以上}、{勉強}するのは{当然}だ。 | As a student, it's only natural to study.
+n2-151 | kara-ni-wa | やると{決める:決め}た((からには))、{最後}までやるつもりだ。 | Now that I've decided to do it, I intend to see it through.
+n2-152 | kara-ni-wa | {日本}に{来る:来:き}た((からには))、{日本語}を{話す:話せ}るようになりたい。 | Now that I've come to Japan, I want to be able to speak Japanese.
+n2-153 | kara-ni-wa | {引き受ける:引き受け}たからには、{責任}を{持つ:持っ}てやります。 | Now that I've taken it on, I'll see it through properly.
+n2-154 | mono-dakara | {道}が{混む:混ん}でいた((ものだから))、{遅れる:遅れ}てしまいました。 | The roads were jammed, so I'm late, I'm afraid.
+n2-155 | mono-dakara | あまりに{安い}((ものだから))、つい{買う:買っ}てしまった。 | It was so cheap that I just couldn't resist buying it.
+n2-156 | mono-dakara | {急ぐ:急い}でいたもので、{連絡}するのを{忘れる:忘れ}てしまいました。 | I was in a hurry, so I forgot to get in touch. Sorry.
+n2-157 | bakari-ni | {余計}なことを{言う:言っ}た((ばかりに))、{友達}を{怒る:怒ら}せてしまった。 | Just because I said something I shouldn't have, I made my friend angry.
+n2-158 | bakari-ni | {鍵}をかけ{忘れる:忘れ}た((ばかりに))、{泥棒}に{入る:入ら}れた。 | Just because I forgot to lock the door, we got burgled.
+n2-159 | bakari-ni | {彼女}に{会う:会い}たいばかりに、{雨}の{中}を{二}{～時間}も{待つ:待っ}た。 | I wanted so badly to see her that I waited two hours in the rain.
+n2-160 | koto-dakara | {時間}にルーズな{彼}((のことだから))、きっと{遅れる:遅れ}てくるだろう。 | Knowing how bad he is with time, he's sure to turn up late.
+n2-161 | koto-dakara | {優しい}{母}((のことだから))、{話す:話せ}ば{分かる:分かっ}てくれるはずだ。 | My mother is so kind that she's bound to understand if I talk to her.
+n2-162 | koto-dakara | {頭}のいい{彼女}のことだから、{試験}は{大丈夫}だろう。 | She's so bright, I'm sure the exam will go fine.
+n2-163 | sei-ka | {年@とし}の((せいか))、{最近}{疲れる:疲れ}やすい。 | Maybe it's my age, but I get tired easily these days.
+n2-164 | sei-ka | {昨日}よく{寝る:寝}なかった((せいか))、{頭}が{痛い}。 | My head aches, maybe because I didn't sleep well last night.
+n2-165 | sei-ka | {気}のせいか、{彼}は{元気}がないように{見える}。 | Maybe it's just me, but he doesn't look too well.
+n2-166 | koto-ni | {残念}な((ことに))、{雨}で{試合}は{中止}になった。 | Unfortunately, the match was called off because of rain.
+n2-167 | koto-ni | {驚く:驚い}た((ことに))、{彼}はその{話}を{全部}{知る:知っ}ていた。 | To my surprise, he already knew the whole story.
+n2-168 | koto-ni | {嬉しい}ことに、{娘}が{大学}に{合格}した。 | To my delight, my daughter got into university.
+n2-169 | kagiri | {私}の{知る}(({限り}))、{彼}は{嘘}をついたことがない。 | As far as I know, he has never told a lie.
+n2-170 | kagiri | できる(({限り}))、お{手伝い}します。 | I'll help as much as I can.
+n2-171 | kagiri | {体}が{丈夫}な{限り}、{働く:働き}{続ける:続け}たい。 | As long as my body holds up, I want to keep working.
+n2-172 | nai-kagiri | {練習}しない(({限り}))、{上手}にはならない。 | Unless you practise, you won't get any better.
+n2-173 | nai-kagiri | {特別}な{理由}がない(({限り}))、{遅刻}は{認める:認め}られない。 | Unless there's a special reason, lateness won't be accepted.
+n2-174 | nai-kagiri | {雨}が{降る:降ら}ない{限り}、{試合}は{行う:行わ}れます。 | Unless it rains, the match will go ahead.
+n2-175 | nai-koto-niwa | {実際}に{見る:見}ない((ことには))、{何@なん}とも{言う:言え}ない。 | I can't say anything until I've actually seen it.
+n2-176 | nai-koto-niwa | {社長}が{来る:来:こ}ない((ことには))、{会議}を{始める:始め}られない。 | We can't start the meeting until the president arrives.
+n2-177 | nai-koto-niwa | {熱}が{下がる:下がら}ないことには、{退院}できない。 | You can't leave hospital until your fever goes down.
+n2-178 | to-shitara | もし{百}{万}{～円}あった((としたら))、{何@なに}に{使う:使い}ますか。 | Supposing you had a million yen, what would you spend it on?
+n2-179 | to-shitara | {生まれる:生まれ}{変わる}((としたら))、{鳥}になりたい。 | If I were born again, I'd like to be a bird.
+n2-180 | to-shitara | {彼}の{話}が{本当}だとすれば、{大変}なことになる。 | If what he says is true, we're in serious trouble.
+n2-181 | to-shite-mo | {今}からタクシーで{行く:行っ}た((としても))、{間に合う:間に合わ}ないだろう。 | Even if we took a taxi now, we probably wouldn't make it.
+n2-182 | to-shite-mo | {冗談}だった((としても))、そんなことを{言う}べきではない。 | Even if it was a joke, you shouldn't say things like that.
+n2-183 | to-shite-mo | {失敗}するとしても、やってみたい。 | Even if I fail, I want to give it a try.
+n2-184 | mono-nara | {戻る:戻れ}る((ものなら))、{学生}{時代}に{戻る:戻り}たい。 | If only I could, I'd go back to my student days.
+n2-185 | mono-nara | できる((ものなら))、{自分}の{店}を{持つ:持ち}たい。 | If I possibly could, I'd like to have my own shop.
+n2-186 | mono-nara | あの{先生}の{授業}に{遅刻}しようものなら、{大変}なことになる。 | If you're ever late for that teacher's class, you'll be in big trouble.
+n2-187 | ta-tokoro-de | {今}さら{謝る:謝っ}た((ところで))、{許す:許し}てもらえないだろう。 | Even if I apologise now, I doubt I'll be forgiven.
+n2-188 | ta-tokoro-de | いくら{考える:考え}た((ところで))、{答え}は{出る:出}ない。 | However much you think about it, you won't find an answer.
+n2-189 | ta-tokoro-de | {急ぐ:急い}だところで、もう{間に合う:間に合わ}ない。 | Even if we hurry, we won't make it now.
+n2-190 | ni-shite-mo | {忙しい}((にしても))、{電話}ぐらいできるでしょう。 | Even if you're busy, you could at least phone.
+n2-191 | ni-shite-mo | {冗談}((にしても))、それはひどすぎる。 | Even as a joke, that's going too far.
+n2-192 | ni-shite-mo | {参加}しないにしても、{返事}はしてください。 | Even if you're not taking part, please reply.
+n2-193 | ni-shiro | {行く}((にしろ)){行く:行か}ないにしろ、{明日}までに{連絡}してください。 | Whether you go or not, please let me know by tomorrow.
+n2-194 | ni-shiro | {肉}((にしろ)){魚}にしろ、{新鮮}なものを{選ぶ:選び}なさい。 | Whether it's meat or fish, choose something fresh.
+n2-195 | ni-shiro | {賛成}にせよ{反対}にせよ、{理由}を{説明}してください。 | Whether you're for or against it, please explain why.
+n2-196 | kurai-nara | あんな{人}と{結婚}する((くらいなら))、{一生}{一人}でいい。 | I'd rather stay single all my life than marry someone like that.
+n2-197 | kurai-nara | {途中}でやめる((くらいなら))、{最初}からやらないほうがいい。 | If you're going to give up halfway, you're better off not starting.
+n2-198 | kurai-nara | {後}で{後悔}するくらいなら、{今}{言う:言っ}たほうがいい。 | Better to say it now than to regret it later.
+n2-199 | mono-no | {高い}パソコンを{買う:買っ}た((ものの))、まだ{一度}も{使う:使っ}ていない。 | I bought an expensive computer, but I haven't used it even once.
+n2-200 | mono-no | {大学}を{卒業}した((ものの))、{仕事}が{見つかる:見つから}ない。 | I've graduated from university, but I can't find a job.
+n2-201 | mono-no | {頭}では{分かる:分かっ}ているものの、なかなかやめられない。 | I know it in my head, but I just can't stop.
+n2-202 | nagara-mo | この{部屋}は{狭い}((ながらも))、{明るい:明るく}て{住む:住み}やすい。 | Although this flat is small, it's bright and easy to live in.
+n2-203 | nagara-mo | {彼}は{悪い}と{知る:知り}((ながらも))、{嘘}をついてしまった。 | He knew it was wrong, but he told a lie anyway.
+n2-204 | nagara-mo | {残念}ながら、{明日}の{旅行}は{中止}になりました。 | Unfortunately, tomorrow's trip has been cancelled.
+n2-205 | tsutsu | {体}に{悪い}と{知る:知り}((つつも))、たばこがやめられない。 | I know it's bad for me, but I can't give up smoking.
+n2-206 | tsutsu | {早い:早く}{返事}をしなければと{思う:思い}((つつも))、{忙しい:忙しく}てできなかった。 | I kept meaning to reply soon, but I was too busy.
+n2-207 | tsutsu | {景色}を{楽しむ:楽しみ}つつ、ゆっくり{歩く:歩い}た。 | We walked slowly, enjoying the scenery.
+n2-208 | hanmen | インターネットは{便利}な(({反面}))、{危険}も{多い}。 | The internet is convenient, but it also has many dangers.
+n2-209 | hanmen | {都会}の{生活}は{楽しい}(({反面}))、{お金}がかかる。 | City life is fun, but it costs a lot.
+n2-210 | hanmen | {彼}は{厳しい}{反面}、{優しい}ところもある。 | He's strict, but he has a kind side too.
+n2-211 | ippou-de | {兄}は{外}で{遊ぶ}のが{好き}な(({一方}で))、{弟}は{本}ばかり{読む:読ん}でいる。 | My older brother loves playing outside, while my younger brother is always reading.
+n2-212 | ippou-de | {仕事}で{成功}する(({一方}で))、{家族}との{時間}は{減る:減っ}てしまった。 | While I did well at work, I lost time with my family.
+n2-213 | ippou-de | {子供}の{数@かず}が{減る}{一方}、お{年寄り}の{数@かず}は{増える:増え}ている。 | While the number of children is falling, the number of elderly people is rising.
+n2-214 | dokoroka | {雨}は{止む}((どころか))、ますます{強い:強く}なった。 | Far from stopping, the rain got even heavier.
+n2-215 | dokoroka | {薬}を{飲む:飲ん}だが、よくなる((どころか))、{熱}が{上がる:上がっ}てしまった。 | I took the medicine, but far from getting better, my fever went up.
+n2-216 | dokoroka | {漢字}どころか、ひらがなもまだ{読む:読め}ない。 | I can't even read hiragana yet, let alone kanji.
+n2-217 | dokoro-dewa-nai | {仕事}が{忙しい:忙しく}て、{旅行}((どころではない))。 | I'm so busy at work that a holiday is out of the question.
+n2-218 | dokoro-dewa-nai | {明日}は{試験}なので、{遊ぶ}((どころではない))。 | I've got an exam tomorrow, so this is no time for fun.
+n2-219 | dokoro-dewa-nai | {歯}が{痛い:痛く}て、{食事}どころではなかった。 | My tooth hurt so much that eating was out of the question.
+n2-220 | to-iu-yori | {今日}は{涼しい}((というより))、{寒い}くらいだ。 | Today it's not so much cool as cold.
+n2-221 | to-iu-yori | {彼}は{友達}((というより))、{家族}のような{存在}だ。 | He's less a friend than family to me.
+n2-222 | to-iu-yori | この{料理}は{辛い}というより、{痛い}。 | This dish isn't so much spicy as painful.
+n2-223 | to-ittemo | {料理}ができる((といっても))、{簡単}なものしか{作る:作れ}ない。 | I say I can cook, but I can only make simple things.
+n2-224 | to-ittemo | {旅行}((といっても))、{近く}の{温泉}に{行く}だけです。 | It's a trip of sorts, but we're only going to a hot spring nearby.
+n2-225 | to-ittemo | {社長}といっても、{小さな}{会社}です。 | I may be the president, but it's only a small company.
+n2-226 | kara-to-itte | {値段}が{高い}((からといって))、いいものだとは{限る:限ら}ない。 | Just because something is expensive doesn't mean it's good.
+n2-227 | kara-to-itte | {日本}{～人@じん}だ((からといって))、{敬語}が{上手}なわけではない。 | Being Japanese doesn't automatically make someone good at keigo.
+n2-228 | kara-to-itte | {嫌い}だからといって、{食べる:食べ}ないのはよくない。 | Refusing to eat something just because you don't like it isn't good.
+n2-229 | to-wa-kagiranai | {高い}{薬}がよく{効く}((とは{限る:限ら}ない))。 | Expensive medicine doesn't necessarily work better.
+n2-230 | to-wa-kagiranai | {有名}な{大学}を{出る:出}た{人}が{仕事}ができる((とは{限る:限ら}ない))。 | People from famous universities aren't necessarily good at their jobs.
+n2-231 | to-wa-kagiranai | {日本}に{住む:住ん}でいれば{日本語}が{上手}になるとは{限る:限ら}ない。 | Living in Japan doesn't necessarily make your Japanese good.
+n2-232 | ni-suginai | それはただの{噂}((に{過ぎる:過ぎ}ない))。 | That's nothing more than a rumour.
+n2-233 | ni-suginai | {私}は{言う:言わ}れたことをした((に{過ぎる:過ぎ}ない))。 | I only did what I was told.
+n2-234 | ni-suginai | これは{私}の{意見}に{過ぎる:過ぎ}ない。 | This is only my opinion.
+n2-235 | ni-hoka-naranai | {彼}が{成功}したのは、{努力}の{結果}((にほかならない))。 | His success is the result of hard work and nothing else.
+n2-236 | ni-hoka-naranai | {合格}できたのは、{先生}のおかげ((にほかならない))。 | It's entirely thanks to my teacher that I passed.
+n2-237 | ni-hoka-naranai | この{問題}が{起こる:起こっ}たのは、{確認}が{足りる:足り}なかったからにほかならない。 | This problem happened precisely because the checks weren't thorough enough.
+n2-238 | hoka-nai | {電車}が{止まる:止まっ}てしまったので、{歩く:歩い}て{帰る}((ほかない))。 | The trains have stopped, so I have no choice but to walk home.
+n2-239 | hoka-nai | {誰}も{手伝う:手伝っ}てくれないなら、{自分}でやる((ほかない))。 | If nobody will help, I'll just have to do it myself.
+n2-240 | hoka-nai | {薬}がないので、{寝る:寝}て{待つ}よりほかない。 | There's no medicine, so all I can do is sleep and wait.
+n2-241 | zaru-wo-enai | {社長}の{命令}なら、{行く:行か}((ざるを{得る@える:得}ない))。 | If it's the president's order, I have no choice but to go.
+n2-242 | zaru-wo-enai | {台風}のため、{旅行}を{中止}せ((ざるを{得る@える:得}ない))。 | Because of the typhoon, we have no choice but to cancel the trip.
+n2-243 | zaru-wo-enai | {値段}がこんなに{上がる:上がっ}ては、{買う}のをやめざるを{得る@える:得}ない。 | With prices this high, I'll have to stop buying it.
+n2-244 | kotonaku | {彼}は{一日@いちにち}も{休む}((ことなく))、{働く:働き}{続ける:続け}た。 | He kept working without taking a single day off.
+n2-245 | kotonaku | {失敗}しても{諦める:諦め}る((ことなく))、{何@なん}{～度}も{挑戦}した。 | Even when she failed, she never gave up and tried again and again.
+n2-246 | kotonaku | {雨}は{止む}ことなく、{朝}まで{降る:降り}{続ける:続け}た。 | The rain kept falling until morning without a break.
+n2-247 | ni-soui-nai | この{手紙}を{書く:書い}たのは{彼}((に{相違}ない))。 | There's no doubt that he wrote this letter.
+n2-248 | ni-soui-nai | {彼女}の{言う}ことは{事実}((に{相違}ない))。 | What she says is undoubtedly true.
+n2-249 | ni-soui-nai | この{計画}は{成功}するに{相違}ない。 | This plan will undoubtedly succeed.
+n2-250 | kanenai | そんな{運転}をしていたら、{事故}を{起こす:起こし}((かねない))。 | Driving like that, you could easily cause an accident.
+n2-251 | kanenai | {無理}をすると、{病気}になり((かねない))。 | If you overdo it, you could end up ill.
+n2-252 | kanenai | {一言}の{間違い}が、{大きな}{問題}になりかねない。 | A single wrong word could turn into a big problem.
+n2-253 | kaneru | {申し訳}ありませんが、その{件}については{分かる:分かり}((かねます))。 | I'm sorry, but I'm unable to comment on that matter.
+n2-254 | kaneru | そのご{意見}には{賛成}し((かねます))。 | I'm afraid I can't agree with that view.
+n2-255 | kaneru | どちらがいいか、{決める:決め}かねている。 | I can't make up my mind which is better.
+n2-256 | eru | {彼}が{嘘}をつくなんて、あり(({得る@える:得}ない))。 | It's impossible that he would lie.
+n2-257 | eru | {本当}の{気持ち}は、{本人}にしか{分かる:分かり}(({得る@える:得}ない))。 | Only the person themselves can know how they really feel.
+n2-258 | eru | {地震}はどこでも{起こる:起こり}{得る@うる}。 | Earthquakes can happen anywhere.
+n2-259 | you-ga-nai | {住所}が{分かる:分から}ないので、{手紙}の{出す:出し}((ようがない))。 | I don't know the address, so there's no way to send the letter.
+n2-260 | you-ga-nai | こんなに{壊れる:壊れ}ていては、{直す:直し}((ようがない))。 | It's so badly broken that there's no way to fix it.
+n2-261 | you-ga-nai | {彼}の{気持ち}は、{本人}に{聞く:聞か}ないと{知る:知り}ようがない。 | There's no way to know how he feels without asking him.
+n2-262 | osore-ga-aru | {明日}は{台風}の{影響}で、{電車}が{止まる}((おそれがある))。 | Trains may stop running tomorrow because of the typhoon.
+n2-263 | osore-ga-aru | この{薬}は{眠い:眠く}なる((おそれがある))ので、{運転}の{前}に{飲む:飲ま}ないでください。 | This medicine may make you drowsy, so don't take it before driving.
+n2-264 | osore-ga-aru | このままでは、{会社}が{倒産}するおそれがある。 | At this rate, the company is in danger of going bankrupt.
+n2-265 | mono-ka | あんなまずい{店}、{二}{～度}と{行く}((ものか))。 | No way am I ever going back to that awful restaurant.
+n2-266 | mono-ka | こんな{所}で{負ける}((ものか))。 | There's no way I'm losing here.
+n2-267 | mono-ka | あんな{人}の{言う}ことなんか、{信じる}もんか。 | As if I'd believe anything that guy says.
+n2-268 | koto-ka | {合格}の{知らせ}を{聞く:聞い}て、どんなに{嬉しい:嬉しかっ}た((ことか))。 | How happy I was to hear I'd passed!
+n2-269 | koto-ka | この{日@ひ}を{何@なん}{～年}{待つ:待っ}た((ことか))。 | How many years I've waited for this day!
+n2-270 | koto-ka | {一人}で{暮らす}のは、どれほど{寂しい}ことか。 | How lonely it is to live alone!
+n2-271 | mai | もう{二}{～度}と{嘘}はつく((まい))と{決める:決め}た。 | I made up my mind never to lie again.
+n2-272 | mai | こんなに{雨}が{強い}と、{彼}はもう{来る}((まい))。 | With the rain this heavy, he probably won't come now.
+n2-273 | mai | {二}{～度}とあの{店}には{行く}まいと{思う:思っ}た。 | I thought I'd never go to that shop again.
+n2-274 | mono-dewa-nai | {人}の{悪口}を{言う}((ものではない))。 | You shouldn't speak ill of others.
+n2-275 | mono-dewa-nai | {子供}が{夜}{遅い:遅く}まで{外}で{遊ぶ}((ものではない))。 | Children shouldn't be out playing late at night.
+n2-276 | mono-dewa-nai | {食べ物}を{無駄}にするものではない。 | You shouldn't waste food.
+n2-277 | made-mo-nai | そんな{簡単}なことは、{調べる}((までもない))。 | Something that simple doesn't need looking up.
+n2-278 | made-mo-nai | {近い}から、{車}で{行く}((までもない))。 | It's close, so there's no need to drive.
+n2-279 | made-mo-nai | {言う}までもなく、{健康}が{一番}{大切}だ。 | Needless to say, health matters most.
+n2-280 | nai-koto-mo-nai | {歩く:歩い}て{行く:行け}ない((こともない))が、バスのほうが{楽}だ。 | I could walk there if I had to, but the bus is easier.
+n2-281 | nai-koto-mo-nai | {辛い}{料理}も{食べる:食べ}られない((こともない))けど、あまり{好き}じゃない。 | I can eat spicy food, sort of, but I'm not keen on it.
+n2-282 | nai-koto-mo-nai | {急ぐ:急げ}ば{間に合う:間に合わ}ないことはない。 | We might just make it if we hurry.
+n2-283 | te-naranai | {試験}の{結果}が{気}になって((ならない))。 | I can't stop worrying about my exam results.
+n2-284 | te-naranai | {一人}で{国}にいる{母}のことが{心配}で((ならない))。 | I can't help worrying about my mother, alone back home.
+n2-285 | te-naranai | {彼}の{話}は{嘘}のように{思う:思え}てならない。 | I can't shake the feeling that his story is a lie.
+n2-286 | zu-ni-wa-irarenai | この{映画}を{見る:見}ると、{泣く:泣か}((ずにはいられない))。 | I can't watch this film without crying.
+n2-287 | zu-ni-wa-irarenai | おいしそうなケーキを{見る:見}ると、{買う:買わ}((ずにはいられない))。 | When I see a delicious-looking cake, I just have to buy it.
+n2-288 | zu-ni-wa-irarenai | {困る:困っ}ている{人}を{見る:見}ると、{声}をかけずにはいられない。 | When I see someone in trouble, I can't help offering to help.
+n2-289 | mono-ga-aru | {彼}の{歌}には、{人}の{心}を{動かす}((ものがある))。 | There's something about his singing that moves people.
+n2-290 | mono-ga-aru | {子供}の{成長}の{早い:早さ}には、{驚く}((ものがある))。 | It's astonishing how fast children grow.
+n2-291 | mono-ga-aru | この{町}の{景色}には、{何@なに}か{懐かしい}ものがある。 | There's something nostalgic about the scenery in this town.
+n2-292 | ppanashi | {窓}を{開ける:開け}((っぱなし))にして{出かける:出かけ}てしまった。 | I went out and left the window open.
+n2-293 | ppanashi | {朝}から{立つ:立ち}((っぱなし))で、{足}が{痛い}。 | I've been on my feet since morning, and my legs hurt.
+n2-294 | ppanashi | {電気}をつけっぱなしで{寝る:寝}てしまった。 | I fell asleep with the light on.
+n2-295 | gatai | {彼}が{犯人}だなんて、{信じる:信じ}(({～難い:がたい}))。 | It's hard to believe that he's the culprit.
+n2-296 | gatai | {彼}の{行動}は{理解}し(({～難い:がたい}))。 | His behaviour is hard to understand.
+n2-297 | gatai | {子供}のころの{思い出}は{忘れる:忘れ}{～難い:がたい}。 | Childhood memories are hard to forget.
+n2-298 | zurai | この{靴}は{小さい}ので、{歩く:歩き}(({～辛い:づらい}))。 | These shoes are small, so they're uncomfortable to walk in.
+n2-299 | zurai | {先生}には{本当}のことが{言う:言い}(({～辛い:づらい}))。 | It's awkward to tell my teacher the truth.
+n2-300 | zurai | この{字}は{小さい:小さく}て{読む:読み}{～辛い:づらい}。 | This writing is so small it's hard to read.
+n2-301 | ka-no-you-ni | {彼}は{何@なに}も{知る:知ら}ない((かのように))、{笑う:笑っ}ていた。 | He was laughing as if he knew nothing.
+n2-302 | ka-no-you-ni | {彼女}は{私}に{気付く:気付か}なかった((かのように))、{通り過ぎる:通り過ぎ}ていった。 | She walked past as if she hadn't noticed me.
+n2-303 | ka-no-you-ni | まるで{夏}が{来る:来:き}たかのような{暑い:暑さ}だ。 | It's so hot it feels as if summer has come.
+n2-304 | tokoro-datta | もう{少し}で{車}にひかれる((ところだった))。 | I very nearly got hit by a car.
+n2-305 | tokoro-datta | {友達}が{電話}をくれなかったら、{寝坊}する((ところだった))。 | If my friend hadn't phoned, I'd have overslept.
+n2-306 | tokoro-datta | {危ない}！もう{少し}で{階段}から{落ちる}ところだった。 | Whoa! I nearly fell down the stairs.
+n2-307 | to-ieba | {日本}の{夏}((といえば))、やはり{花火}だ。 | When you think of summer in Japan, it has to be fireworks.
+n2-308 | to-ieba | {旅行}((といえば))、{先月}{行く:行っ}た{温泉}はよかったなあ。 | Speaking of trips, that hot spring we went to last month was great.
+n2-309 | to-ieba | {冬}のスポーツというと、スキーを{思い出す}。 | When it comes to winter sports, I think of skiing.
+n2-310 | kara-miru-to | {子供}((から{見る:見}ると))、{大人}の{世界}は{不思議}なことばかりだ。 | From a child's point of view, the adult world is full of strange things.
+n2-311 | kara-miru-to | あの{顔}((から{見る:見}ると))、{試験}はうまくいったらしい。 | Judging from that face, the exam seems to have gone well.
+n2-312 | kara-miru-to | {外国}{～人@じん}から{見る:見}て、{日本}の{生活}で{一番}{驚く}ことは{何@なん}ですか。 | From a foreigner's point of view, what's the most surprising thing about life in Japan?
+n2-313 | ni-shitara | {親}((にしたら))、{子供}が{一人}で{外国}に{行く}のは{心配}だろう。 | For parents, a child going abroad alone must be a worry.
+n2-314 | ni-shitara | {先生}((にしたら))、{毎日}{遅刻}する{学生}は{困る}だろう。 | From the teacher's point of view, a student who's late every day must be a headache.
+n2-315 | ni-shitara | {犬}にしてみれば、{一日@いちにち}{家}にいるのは{退屈}だろう。 | From the dog's point of view, staying in all day must be boring.
+n2-316 | yara | {部屋}には{本}((やら)){服}やらが{散らかる:散らかっ}ている。 | The room is littered with books and clothes and whatnot.
+n2-317 | yara | {褒める:褒め}られて、{嬉しい}((やら)){恥ずかしい}やらだった。 | Being praised, I felt happy and embarrassed at once.
+n2-318 | yara | {引っ越し}の{準備}やら{仕事}やらで、{毎日}{忙しい}。 | What with packing for the move and work and so on, I'm busy every day.
+n2-319 | dake-mashi | {財布}を{落とす:落とし}たが、カードが{入る:入っ}ていなかった((だけましだ))。 | I dropped my wallet, but at least my cards weren't in it.
+n2-320 | dake-mashi | {試合}には{負ける:負け}たが、{誰}も{けが}をしなかった((だけましだ))。 | We lost the match, but at least nobody got hurt.
+n2-321 | dake-mashi | {狭い}けど、{駅}に{近い}だけましだ。 | It's small, but at least it's near the station.
+n2-322 | nai-de-sumu | {雨}が{止む:止ん}だので、{傘}を{買う:買わ}ず((に{済む:済ん}だ))。 | The rain stopped, so I didn't have to buy an umbrella.
+n2-323 | nai-de-sumu | {友達}が{車}で{送る:送っ}てくれたので、{遅刻}せず((に{済む:済ん}だ))。 | A friend gave me a lift, so I managed not to be late.
+n2-324 | nai-de-sumu | {電話}で{説明}できたので、{会社}に{行く:行か}ないで{済む:済ん}だ。 | I could explain it by phone, so I didn't have to go to the office.

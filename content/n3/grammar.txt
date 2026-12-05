@@ -1,0 +1,751 @@
+# N3 grammar points, in teaching order. Same format as content/n5/grammar.txt:
+# "== id", then key: value lines. title, form, note and choices use the token notation, so every kanji
+# reading is checked against the word table. choices = what a fill-in drill offers; every blank in a
+# sentence filed under this point must be one of them, and the other choices must be wrong there
+# (the drill shows the English, so a choice can be wrong in meaning rather than in grammar).
+# see = related points at any level, shown as "Compare" links.
+
+# ---- time and sequence
+== uchi-ni
+title: ～うちに
+meaning: while ~ (before it changes); while ~, without noticing
+form: Verb dictionary / ている / ない + うちに · い-adj + うちに · な-adj な + うちに · Noun の + うちに
+note: Do something before a state ends: {若い}うちに (while you are young), {暗い:暗く}ならないうちに (before it gets dark). With ている it means something changed while you were busy: {本}を{読む:読ん}でいるうちに{寝る:寝}てしまった. {間@あいだ}に only marks a span of time; うちに adds "before it's too late" or "without noticing".
+choices: うちに, {最中}に, とたんに, おきに
+see: aida, saichuu-ni
+
+== saichuu-ni
+title: ～{最中}に
+meaning: right in the middle of ~
+form: Verb ている + {最中}に · Noun の + {最中}に
+note: Something interrupts an action at its busiest point: {会議}の{最中}に{電話}が{鳴る:鳴っ}た. It needs an action in progress, so ✗{住む:住ん}でいる{最中}.
+choices: {最中}に, とたんに, おきに, ぶりに
+see: uchi-ni, tokoro-ni
+
+== totan-ni
+title: ～たとたん(に)
+meaning: the moment ~, just as ~ (something unexpected happened)
+form: Verb た + とたん(に)
+note: The second half is sudden and outside the speaker's control, often a surprise. It can't be a plan or a request: ✗{家}に{帰る:帰っ}たとたん{手}を{洗う:洗い}なさい.
+choices: とたんに, {最中}に, うちに, {以来}
+see: tokoro-ni
+
+== tokoro-ni
+title: ～ところに／ところを
+meaning: just when ~ (someone or something came along)
+form: Verb dictionary / ている / た + ところに (ところへ) · ところを + {見る:見}られる, {助ける:助け}る, etc.
+note: ところに (or ところへ): at that very moment someone arrives or something happens: {出かける:出かけ}ようとしたところに{友達}が{来る:来:き}た. ところを: the moment is the object of what happens to you: {寝る:寝}ているところを{見る:見}られた (I was seen while asleep).
+choices: ところに, ところを, おきに, ぶりに
+see: totan-ni, saichuu-ni
+
+== te-kara-de-nai-to
+title: ～てからでないと
+meaning: not until ~; only after ~
+form: Verb て + からでないと / からでなければ + something negative or difficult
+note: The first step must come first; without it the second can't happen: {予約}してからでないと{入る:入れ}ない. The second half is almost always a negative or a problem.
+choices: でないと, でも, には, なら
+
+== te-irai
+title: ～て{以来}
+meaning: ever since ~
+form: Verb て + {以来} · Noun + {以来}
+note: A change that began at a point in the past and still continues: {日本}に{来る:来:き}て{以来}… For something recent or a single event, use てから.
+choices: {以来}, とたん, {最中}, うち
+
+== buri-ni
+title: ～ぶりに
+meaning: for the first time in (a length of time)
+form: Length of time + ぶりに · ぶりの + Noun
+note: Counts the gap since the last time: {三}{～年}ぶりに{会う:会っ}た. {久しぶり}に is the everyday form with no number.
+choices: ぶりに, ごとに, おきに, {以来}
+see: goto-ni, oki-ni
+
+== tabi-ni
+title: ～たびに
+meaning: every time ~
+form: Verb dictionary + たびに · Noun の + たびに
+note: Each time the first thing happens, the second follows, with no exceptions. The second half is often a feeling or a habit: この{写真}を{見る}たびに{国}を{思い出す:思い出す}.
+choices: たびに, とたんに, おきに, {最中}に
+
+== goto-ni
+title: ～ごとに
+meaning: every ~, each ~; with each ~
+form: Noun + ごとに · Verb dictionary + ごとに
+note: With a number it gives the interval: {一}{～時間}ごとに (every hour). With other nouns or verbs it means "with each one, step by step": {雨}が{降る}ごとに{暖かい:暖かく}なる.
+choices: ごとに, ぶりに, {以来}, {最中}に
+see: oki-ni, tabi-ni
+
+== oki-ni
+title: ～おきに
+meaning: every other ~; at intervals of ~
+form: Number + counter + おきに
+note: With days and other things you count one by one, the number is the gap: {一日@いちにち}おきに = every other day. With time or distance it is simply the interval: {五}メートルおきに = every five metres.
+choices: おきに, ぶりに, {以来}, {最中}に
+see: goto-ni
+
+== kara-ni-kakete
+title: ～から～にかけて
+meaning: from ~ through ~ (a rough span)
+form: Noun から Noun にかけて
+note: A looser span than から～まで: the edges are not exact, so it suits weather, seasons, places and parts of the body: {今夜}から{明日}にかけて{雨}が{降る}でしょう.
+choices: にかけて, にとって, について, に{対する:対し}て
+
+== ni-tsurete
+title: ～につれて
+meaning: as ~ (one change brings another)
+form: Verb dictionary · Noun + につれて
+note: Both halves are gradual changes: {年}をとるにつれて… It can't end in a wish, a plan or a one-off event. にしたがって means the same but sounds more formal.
+choices: につれて, にとって, について, に{対する:対し}て
+see: ni-shitagatte
+
+== ni-shitagatte
+title: ～にしたがって
+meaning: as ~ (in step with ~); following ~
+form: Verb dictionary · Noun + にしたがって
+note: (1) Like につれて, one change moves with another: {山}を{登る}にしたがって{寒い:寒く}なる. (2) Following a rule or someone's instructions: {係}の{人}の{説明}にしたがって{並ぶ:並ぶ}.
+choices: にしたがって, にとって, に{比べる:比べ}て, について
+see: ni-tsurete
+
+== kakeru
+title: ～かける／～かけの
+meaning: half-done; started ~ but didn't finish
+form: Verb ます stem + かける · かけの + Noun
+note: The action has begun but stopped partway: {読む:読み}かけの{本} (a half-read book), {言う:言い}かける (start to say). It can also mean "almost": {死ぬ:死に}かける (nearly die).
+choices: かけ, たて, ぶり, ごと
+see: tate
+
+== dasu
+title: ～{出す}
+meaning: to start ~ (suddenly)
+form: Verb ます stem + {出す}
+note: The action starts suddenly or by itself: {雨}が{降る:降り}{出す:出し}た, {泣く:泣き}{出す}. For a start that someone plans, use ～{始める}: {勉強}し{始める}.
+choices: {出す:出し}, {切る:切っ}, {上げる:上げ}, {直す:直し}
+
+== kiru
+title: ～{切る}／～{切る:切れ}ない
+meaning: to do ~ completely; can't (finish) ~
+form: Verb ます stem + {切る} · ～{切る:切れ}ない
+note: {使う:使い}{切る} = use it all up, {読む:読み}{切る} = read to the end. The negative says there is too much: {食べる:食べ}{切る:切れ}ない (can't finish eating it). {疲れる:疲れ}{切る:切っ}ている = completely exhausted.
+choices: {切る:切れ}, {出す:出せ}, {合う:合え}, {直す:直せ}
+
+== tate
+title: ～たて
+meaning: freshly ~, just ~ed
+form: Verb ます stem + たて (の + Noun)
+note: Used with a handful of verbs: {焼く:焼き}たて, できたて, とれたて, {生まれる:生まれ}たて, ペンキ{塗る:塗り}たて. It praises freshness, or warns (ペンキ{塗る:塗り}たて = wet paint).
+choices: たて, かけ, ぶり, ごと
+see: kakeru
+
+== mama
+title: ～まま
+meaning: as it is; leaving ~ unchanged
+form: Verb た / ない + まま · い-adj + まま · な-adj な + まま · Noun の + まま
+note: A state stays the same while something else happens, often when it shouldn't: {電気}をつけたまま{寝る:寝}てしまった. The verb before it is in た or ない form, not the dictionary form.
+choices: まま, うちに, {最中}, ついで
+see: ppanashi
+
+# ---- purpose, intention, effort
+== you-ni-iu
+title: ～ように{言う}／{頼む}
+meaning: to tell / ask someone to ~ (a reported request)
+form: Verb dictionary / ない + ように + {言う}, {頼む}, {注意}する
+note: Reports a request or an order without quoting it: {医者}に{お酒}を{飲む:飲ま}ないように{言う:言わ}れた. The direct quote would be 「{お酒}を{飲む:飲ま}ないでください」と{言う:言わ}れた.
+choices: ように, ために, そうに, らしく
+see: you-ni
+
+== masu-you-ni
+title: ～ますように
+meaning: I hope ~; may ~ (a wish or a prayer)
+form: Verb ます / ません + ように
+note: A wish said to the gods, written on a card, or said to someone you wish well: {合格}できますように. It ends the sentence.
+choices: ように, ために, そうに, らしく
+
+== you-to-suru
+title: ～(よ)うとする
+meaning: to try to ~; to be about to ~
+form: Verb volitional (～よう / ～おう) + とする
+note: (1) An attempt, often one that fails: {思い出す:思い出そ}うとしたが、{思い出す:思い出せ}なかった. (2) The moment just before an action: {寝る:寝}ようとしたとき… The negative ～ようとしない means "won't even try".
+choices: とした, にした, になった, ことにした
+see: you-to-omou
+
+== tsumori-de
+title: ～つもりで／～たつもり
+meaning: with the idea of ~; (wrongly) thinking one had ~
+form: Verb dictionary / た + つもりで · Verb た + つもり(だ)
+note: つもりで: what you have in mind as you act: {旅行}に{行く:行っ}たつもりで{貯金}する (save as if you had taken the trip). たつもり: you believed you had done it, but hadn't: {鍵}をかけたつもりだった.
+see: tsumori
+
+== koto-ni-natte-iru
+title: ～ことになっている
+meaning: it is the rule / it has been arranged that ~
+form: Verb dictionary / ない + ことになっている
+note: A rule, a custom or a plan that someone else set: {会社}では、{休む}{時}は{連絡}することになっている. ことにしている is a habit you chose yourself.
+choices: ことになっている, ことにしている, ところだ, ばかりだ
+see: koto-ni-suru, koto-ni-naru
+
+== kiri
+title: ～きり
+meaning: only ~; since ~ (and not again)
+form: Noun + きり · Verb た + きり
+note: {二人}きり = just the two of us. たきり: something happened and then nothing more: {朝}{出かける:出かけ}たきり{帰る:帰っ}てこない. Casual speech often says っきり.
+see: mama
+
+# ---- cause and result
+== sei-de
+title: ～せいで／～せいか
+meaning: because of ~ (something bad); perhaps because ~
+form: Verb / い-adj plain · な-adj な · Noun の + せいで / せいか
+note: Blames a cause for a bad result: {雨}のせいで{試合}が{中止}になった. For a good result, use おかげで. せいか makes it a guess: {年}のせいか、すぐ{疲れる:疲れ}る.
+choices: せいで, おかげで, ように, ついでに
+see: okage-de, tame-cause
+
+== okage-de
+title: ～おかげで
+meaning: thanks to ~
+form: Verb / い-adj plain · な-adj な · Noun の + おかげで
+note: Credits a cause for a good result: {先生}のおかげで{合格}できました. Said about a bad result, it is sarcastic: {君}のおかげで{遅れる:遅れ}たよ (thanks a lot).
+choices: おかげで, せいで, ように, ついでに
+see: sei-de
+
+== tame-cause
+title: ～ため(に)  (cause)
+meaning: because of ~, due to ~ (formal)
+form: Verb / い-adj plain · な-adj な · Noun の + ため(に)
+note: A neutral, written way to give a reason, common in announcements and the news: {事故}のため、{電車}が{遅れる:遅れ}ています. Purpose ため (in order to) looks the same; a past event or a state before ため is a cause, a future action is a purpose.
+choices: ため, まま, ほど, かわり
+see: tame-ni, sei-de
+
+== koto-kara
+title: ～ことから
+meaning: from the fact that ~; because ~ (the basis for a name or a conclusion)
+form: Verb / い-adj plain · な-adj な / である · Noun である + ことから
+note: Gives the evidence behind a judgement, or where a name comes from: {窓}が{割る:割ら}れていたことから、{泥棒}だと{分かる:分かっ}た. Mostly written.
+choices: ことから, ことに, ことなく, ことだ
+
+== mono-kara
+title: ～もの／～もん
+meaning: because ~ (a personal excuse; casual)
+form: Plain form + もの / もん (often だって ～んだもん)
+note: A casual, rather childish way to justify yourself: だって、{知る:知ら}なかったんだもん. Only in speech. もの sounds soft; もん is more casual.
+choices: もん, こと, わけ, はず
+
+== ta-tokoro
+title: ～たところ
+meaning: when I did ~, (I found that ~)
+form: Verb た + ところ
+note: You tried something and a result or discovery followed: {先生}に{相談}したところ、すぐに{返事}をくれた. The result is outside your control. Don't confuse it with ～たところだ (have just done).
+choices: ところ, ばかり, まま, きり
+see: tokoro
+
+# ---- contrast and concession
+== kuse-ni
+title: ～くせに
+meaning: even though ~ (and that's annoying)
+form: Verb / い-adj plain · な-adj な · Noun の + くせに
+note: Like のに, but criticises the person: {知る:知っ}ているくせに{教える:教え}てくれない. Both halves have the same subject, and it is rarely the speaker.
+choices: くせに, おかげで, ついでに, ように
+see: noni, wari-ni
+
+== wari-ni
+title: ～わりに(は)
+meaning: considering ~; for ~ (more or less than expected)
+form: Verb / い-adj plain · な-adj な · Noun の + わりに
+note: The result doesn't match what the first part makes you expect: この{店}は{値段}のわりにおいしい. It works with adjectives; にしては doesn't.
+choices: わりに, くせに, おかげで, せいで
+see: ni-shite-wa
+
+== ni-shite-wa
+title: ～にしては
+meaning: for ~ (it's surprising)
+form: Noun · Verb plain + にしては
+note: Judges something against what is normal for its kind: [十二月|じゅうにがつ]にしては{暖かい} (warm for December). It doesn't follow an adjective: ✗{安い}にしては (use わりに).
+choices: にしては, にとって, について, に{対する:対し}て
+see: wari-ni
+
+== tatoe-temo
+title: たとえ～ても
+meaning: even if ~
+form: たとえ + Verb て / い-adj くて + も · たとえ + Noun / な-adj + でも
+note: Even in that extreme case, the conclusion holds: たとえ{雨}が{降る:降っ}ても{行く}. たとえ only strengthens the ても; the sentence still needs ても (or でも).
+choices: ても, たら, たり, てから
+see: te-mo, ikura-temo
+
+== ikura-temo
+title: いくら～ても／どんなに～ても
+meaning: no matter how (much) ~
+form: いくら / どんなに + Verb て / い-adj くて + も
+note: However much the first part happens, the result stays the same: いくら{電話}しても{出る:出}ない. どんなに is the same and goes well with adjectives: どんなに{忙しい:忙しく}ても.
+choices: いくら, なかなか, かえって, まるで
+see: tatoe-temo
+
+== kaette
+title: かえって
+meaning: on the contrary; actually (the opposite of what was expected)
+form: かえって + result
+note: Something meant to help has the opposite effect: {薬}を{飲む:飲ん}だら、かえって{悪い:悪く}なった. It marks a reversal, not just "instead".
+choices: かえって, ちっとも, まるで, せっかく
+
+# ---- judgement and certainty
+== ni-chigai-nai
+title: ～に{違いない}
+meaning: must be ~; I'm sure ~
+form: Verb / い-adj plain · な-adj · Noun + に{違いない}
+note: A firm conclusion drawn from evidence: {電気}がついているから、{家}にいるに{違いない}. Mostly written; in speech people say きっと～と{思う}.
+choices: に{違いない}, かもしれない, はずがない, わけがない
+see: hazu, kamoshirenai, ni-kimatte-iru
+
+== ni-kimatte-iru
+title: ～に{決まる:決まっ}ている
+meaning: of course ~; it's bound to ~
+form: Verb / い-adj plain · な-adj · Noun + に{決まる:決まっ}ている
+note: Very sure, often subjective and conversational: そんなの{嘘}に{決まる:決まっ}ている. Stronger and more personal than に{違いない}.
+choices: に{決まる:決まっ}ている, ことになっている, ようにしている, ことにしている
+see: ni-chigai-nai
+
+== hazu-ga-nai
+title: ～はずがない
+meaning: there's no way ~; ~ can't be
+form: Verb / い-adj plain · な-adj な · Noun の + はずがない
+note: Reasoning makes the speaker sure it is impossible: {彼}が{嘘}をつくはずがない. わけがない means the same but sounds more emotional; ～ないはずだ means "shouldn't be".
+choices: はずがない, はずだ, かもしれない, に{違いない}
+see: hazu, wake-ga-nai
+
+== wake-da
+title: ～わけだ
+meaning: that's why ~; no wonder ~
+form: Verb / い-adj plain · な-adj な · Noun の / な + わけだ
+note: Links a new fact to its natural result: {十}{～年}も{住む:住ん}でいたのか。{上手}なわけだ (No wonder you're good). It also sums up: つまり、{明日}は{休み}というわけだ.
+choices: わけだ, わけがない, はずがない, わけではない
+see: hazu
+
+== wake-ga-nai
+title: ～わけがない
+meaning: there's no way ~
+form: Verb / い-adj plain · な-adj な · Noun の / な + わけがない
+note: Flatly rejects a possibility, with feeling: こんな{難しい}{問題}、{分かる}わけがない. Close to はずがない, but more emotional and common in speech.
+choices: わけがない, わけだ, わけではない, はずだ
+see: hazu-ga-nai, wake-da
+
+== wake-dewa-nai
+title: ～わけではない
+meaning: it doesn't mean ~; it's not that ~
+form: Verb / い-adj plain · な-adj な · Noun の / な + わけではない
+note: Denies a conclusion the listener might draw, often only partly: {嫌い}なわけではないが… With {全部} or いつも it means "not all / not always": {全部}{分かる}わけではない.
+choices: わけではない, わけがない, わけだ, はずだ
+see: wake-ga-nai, kanarazu-shimo
+
+== wake-ni-wa-ikanai
+title: ～わけにはいかない
+meaning: can't (very well) ~ (for social or moral reasons)
+form: Verb dictionary + わけにはいかない · Verb ない + わけにはいかない (= have to)
+note: It is possible, but your situation or conscience won't allow it: {明日}は{試験}だから、{遊ぶ:遊び}に{行く}わけにはいかない. ～ないわけにはいかない means you have no choice but to do it.
+choices: わけにはいかない, わけがない, わけではない, わけだ
+see: wake-ga-nai
+
+== ki-ga-suru
+title: ～{気}がする
+meaning: to have a feeling that ~
+form: Verb / い-adj plain · な-adj な · Noun の + {気}がする · ～ような{気}がする
+note: A vague feeling or impression, softer than {思う}: どこかで{会う:会っ}たような{気}がする.
+choices: {気}がする, {気}をつける, {気}にする, {気}がつく
+
+== sou-mo-nai
+title: ～そうもない／～そうにない
+meaning: doesn't look like ~ (will happen); unlikely to ~
+form: Verb ます stem + そうもない / そうにない
+note: The negative of the "looks like" そう: {雨}はやみそうもない. Often about something you were hoping for: {間に合う:間に合い}そうにない.
+choices: そうもない, らしくない, はずだ, みたいだ
+see: sou-da-look
+
+== kanarazu-shimo
+title: {必ずしも}～ない
+meaning: not necessarily ~; not always ~
+form: {必ずしも} + ～とは{限る:限ら}ない / ～わけではない
+note: A partial denial: {高い}{物}が{必ずしも}いいとは{限る:限ら}ない. It pairs with ～とは{限る:限ら}ない or ～わけではない, never with a plain "not at all".
+choices: {必ずしも}, {決して}, {全然}, ちっとも
+see: wake-dewa-nai, kesshite
+
+== kesshite
+title: {決して}～ない
+meaning: never ~; by no means ~
+form: {決して} + negative
+note: A strong, often formal denial or promise: このことは{決して}{忘れる:忘れ}ません. In warnings: {決して}{触る:触ら}ないでください.
+choices: {決して}, {必ずしも}, {必ず}, まるで
+see: kanarazu-shimo
+
+== marude
+title: まるで～ようだ／みたいだ
+meaning: just like ~; as if ~
+form: まるで + Verb / い-adj plain · Noun の + ようだ (Noun + みたいだ)
+note: Compares something with what it isn't: まるで{夢}のようだ. まるで makes it clear the sentence is a comparison, not a guess.
+choices: まるで, ちっとも, かえって, なかなか
+see: you-da, mitai
+
+# ---- advice, obligation, permission
+== beki
+title: ～べきだ／～べきではない
+meaning: should ~; ought (not) to ~
+form: Verb dictionary + べきだ (する → するべき / すべき) · ～べきではない
+note: A strong opinion about what is right or someone's duty: {約束}は{守る}べきだ. It is stronger than ～ほうがいい, so it can sound preachy said to someone's face. For rules and laws, use ～なければならない.
+choices: べきだ, ばかりだ, ところだ, らしい
+see: hou-ga-ii
+
+== koto-da
+title: ～ことだ  (advice)
+meaning: you should ~; the best thing is to ~
+form: Verb dictionary / ない + ことだ
+note: Advice from someone in a position to give it, like a teacher or a senior: {上手}になりたければ、{毎日}{練習}することだ. It sounds a little lofty, so it isn't said to superiors.
+choices: ことだ, ことか, ところだ, ばかりだ
+see: koto-wa-nai
+
+== koto-wa-nai
+title: ～ことはない
+meaning: there's no need to ~
+form: Verb dictionary + ことはない
+note: Reassures someone that something isn't necessary: {心配}することはない. With なにも it means "there's no need to go that far": なにも{泣く}ことはないでしょう.
+choices: ことはない, ことだ, ことがある, ことにする
+see: koto-da
+
+== shika-nai
+title: ～しかない
+meaning: have no choice but to ~
+form: Verb dictionary + しかない
+note: The only option left: バスがないから、{歩く}しかない. ～ほかない means the same in more formal language.
+choices: しかない, ことはない, ばかりだ, わけだ
+see: hoka-nai
+
+== temo-kamawanai
+title: ～ても{構う:構わ}ない
+meaning: it's all right if ~; I don't mind if ~
+form: Verb て / い-adj くて + も{構う:構わ}ない · Noun / な-adj + でも{構う:構わ}ない
+note: A more formal ～てもいい: {明日}でも{構う:構わ}ないよ. As a question it asks permission politely: ここに{座る:座っ}ても{構う:構い}ませんか.
+choices: {構う:構わ}ない, いけない, ならない, たまらない
+see: temo-ii
+
+== te-moraenai-ka
+title: ～てもらえないか／～ていただけませんか
+meaning: could you ~? (a polite request)
+form: Verb て + もらえない(でしょう)か / いただけない(でしょう)か
+note: Asking whether you could receive a favour is softer than ～てください: {少し}{待つ:待っ}ていただけませんか. With friends: ちょっと{手伝う:手伝っ}てもらえない？
+choices: いただけませんか, あげませんか, さしあげませんか, やりませんか
+see: te-morau
+
+# ---- feelings and degree
+== te-tamaranai
+title: ～てたまらない
+meaning: unbearably ~; dying to ~
+form: い-adj くて / な-adj で / Verb て + たまらない
+note: A feeling or sensation too strong to bear: {暑い:暑く}てたまらない, {会う:会い}たくてたまらない. It describes the speaker's own feelings.
+choices: たまらない, かまわない, すまない, きりがない
+see: te-shouganai
+
+== te-shouganai
+title: ～てしょうがない／～て{仕方}がない
+meaning: extremely ~; can't stop feeling ~
+form: い-adj くて / な-adj で / Verb て + しょうがない ({仕方}がない)
+note: Like ～てたまらない, a strong feeling or state that won't go away: {眠い:眠く}てしょうがない. しょうがない is casual; {仕方}がない is a little more formal.
+choices: しょうがない, かまわない, すまない, きりがない
+see: te-tamaranai
+
+== hodo
+title: ～ほど／～くらい  (extent)
+meaning: so ~ that ~; to the point of ~
+form: Verb plain · Noun + ほど / くらい (ぐらい)
+note: Shows how extreme something is by giving an example: {泣く:泣き}たいほど{嬉しい} (so happy I could cry). くらい is lighter and conversational.
+choices: ほど, ばかり, だけ, まで
+see: ba-hodo, amari
+
+== amari
+title: あまりの～に／～あまり
+meaning: so ~ that ~; out of too much ~
+form: あまりの + Noun + に · Verb dictionary / Noun の + あまり · あまり(にも) + adjective
+note: An extreme degree causes a result: あまりの{寒い:寒さ}に{手}が{動く:動か}なくなった. ～のあまり is written style: {心配}のあまり{眠る:眠れ}なかった.
+choices: あまり, ほど, くらい, わりに
+see: hodo
+
+== nante
+title: ～なんて／～なんか
+meaning: things like ~; to think that ~! (surprise or contempt)
+form: Noun + なんて / なんか · Plain form + なんて
+note: (1) Makes light of something: {宿題}なんか{嫌い}だ. (2) Surprise: {彼}が{料理}を{作る}なんて (to think he cooks!). なんか also softens a suggestion: {お茶}なんかどう？ Casual.
+choices: なんて, ばかり, しか, さえ
+
+== koso
+title: ～こそ
+meaning: (this) very ~; it's ~ that (emphasis)
+form: Noun + こそ · ～からこそ
+note: Singles out one thing as the one that matters: {今年}こそ{合格}したい (this year, for sure). In greetings, こちらこそ = "the pleasure is mine". からこそ = precisely because.
+choices: こそ, さえ, しか, ばかり
+
+== sae
+title: ～さえ
+meaning: even ~
+form: Noun (+ particle) + さえ (でさえ / にさえ)
+note: An extreme example that implies everything else: {先生}でさえ{分かる:分から}ない (even the teacher doesn't know). Often with a negative or a surprise.
+choices: さえ, こそ, しか, だけ
+see: sae-ba
+
+== sae-ba
+title: ～さえ～ば
+meaning: if only ~; as long as ~
+form: Noun さえ + Verb ば · Verb ます stem + さえすれば · Noun さえ + あれば
+note: The one condition that is enough: {時間}さえあれば… ～さえすれば puts the stress on the action: {薬}を{飲む:飲み}さえすれば{治る}.
+choices: さえ, こそ, しか, ばかり
+see: sae, ba
+
+== dake-de
+title: ～だけで
+meaning: just by ~; only ~ (is enough to)
+form: Verb dictionary · Noun + だけで
+note: The smallest thing is already enough for the result: {考える}だけで{楽しい} (just thinking about it is fun).
+choices: だけで, ばかりで, までで, ほどで
+
+== bakari-de-naku
+title: ～ばかりでなく／～だけでなく
+meaning: not only ~ (but also)
+form: Verb / い-adj plain · な-adj な · Noun + ばかりでなく / だけでなく + ～も
+note: Adds a second, often bigger, point: {英語}だけでなく{中国}{～語}も{話す:話せる}. ばかりでなく is a little more formal. The second half usually has も.
+choices: だけでなく, だけで, しか, さえ
+
+== te-bakari
+title: ～てばかりいる
+meaning: do nothing but ~
+form: Verb て + ばかりいる
+note: Someone keeps doing one thing too much, usually said critically: {弟}はゲームをしてばかりいる. Not to be confused with ～たばかり (have just done).
+choices: ばかり, だけ, しか, ほど
+see: ta-bakari
+
+== gachi
+title: ～がち
+meaning: tend to ~; prone to ~ (usually bad)
+form: Verb ます stem + がち · Noun + がち
+note: Something happens easily or often, usually something unwelcome: {冬}は{風邪}をひきがちだ, {病気}がち. It isn't used for good habits.
+choices: がち, っぽい, だらけ, らしい
+see: ppoi, gimi
+
+== ppoi
+title: ～っぽい
+meaning: -ish; like ~; tends to ~
+form: Noun · Verb ます stem · い-adj stem + っぽい
+note: (1) Has the feel of: {子供}っぽい (childish), {白}っぽい. (2) Does it easily: {忘れる:忘れ}っぽい (forgetful), {怒る:怒り}っぽい. Casual and often critical; {子供}らしい is the positive "childlike".
+choices: っぽい, らしい, がち, だらけ
+see: rashii-typical, gachi
+
+== gimi
+title: ～{～気味}
+meaning: a touch of ~; slightly ~
+form: Noun · Verb ます stem + {～気味}
+note: A mild, usually unwelcome tendency: {風邪}{～気味}, {太る:太り}{～気味}, {疲れる:疲れ}{～気味}. Compare ～がち (happens often) and ～っぽい (seems like).
+choices: {～気味}, がち, だらけ, らしい
+see: gachi
+
+== darake
+title: ～だらけ
+meaning: full of ~; covered in ~ (unpleasant)
+form: Noun + だらけ
+note: There is too much of something, and it's unpleasant: {間違い}だらけ, {泥}だらけ, ごみだらけ. For good things, use いっぱい.
+choices: だらけ, がち, っぽい, {～気味}
+
+== rashii-typical
+title: Noun + らしい  (typical)
+meaning: typical of ~; like a real ~
+form: Noun + らしい · Noun + らしくない
+note: Has the qualities you expect of that thing: {春}らしい{天気}, {彼}らしい{答え}. ～らしくない = not like ~. A different らしい from the hearsay one (it seems that).
+see: rashii, ppoi
+
+# ---- quoting and conversation
+== tte
+title: ～って
+meaning: (casual) I heard ~; called ~; as for ~
+form: Plain form + って (= と, という, は)
+note: In conversation って stands for と when quoting: {明日}は{休み}だって (I hear tomorrow is a day off); for という: [佐藤|さとう]って{人} (a person called Sato); and for は: {日本}って{物価}が{高い}ね.
+choices: って, ので, のに, ほど
+see: to-iu
+
+== to-iu-no-wa
+title: ～というのは
+meaning: what ~ means is ~; ~ is (a definition or explanation)
+form: Noun / Sentence + というのは ～のことだ / ～という{意味}だ
+note: Picks up a word or a statement in order to explain it: 「{特急}」というのは、{止まる}{駅}が{少ない}{電車}のことです. In speech it shortens to って.
+choices: というのは, というより, といっても, とすれば
+see: tte
+
+== to-iu-koto-da
+title: ～ということだ
+meaning: I hear that ~; that means ~
+form: Plain form + ということだ
+note: (1) Hearsay, a little more formal than ～そうだ: {会議}は{中止}だということだ. (2) A conclusion: つまり、{来週}まで{待つ}ということですね.
+choices: ということだ, ようにしている, ことにしている, ばかりだ
+see: sou-da-hearsay
+
+== janai-ka
+title: ～じゃないか／～ではないか
+meaning: isn't it ~! (surprise, reproach or a strong suggestion)
+form: Plain form (だ dropped) + じゃないか / ではないか
+note: Not a real question: {遅い}じゃないか (You're late!), いいじゃないか (What's wrong with that?). ～じゃない is softer and ～じゃん very casual.
+choices: じゃないか, かもしれない, そうだ, らしい
+
+== kke
+title: ～っけ
+meaning: was it ~? (trying to remember)
+form: Plain form / だ / た + っけ · ～でしたっけ (polite)
+note: Checks something you've forgotten, with someone else or yourself: {会議}は{何@なん}{～時}からだっけ？ It is casual; ～でしたっけ is polite.
+choices: っけ, かな, ね, よ
+
+== ka-shira
+title: ～かしら
+meaning: I wonder ~ (mostly women's speech)
+form: Plain form (だ dropped) + かしら
+note: Means the same as かな but sounds soft, and is used mostly by women. ～てくれないかしら is a gentle request.
+choices: かしら, わけだ, ことだ, ものか
+
+# ---- relations and other patterns
+== ni-totte
+title: ～にとって
+meaning: for ~, to ~ (from someone's point of view)
+form: Noun + にとって · Noun + にとっての + Noun
+note: Says whose point of view a judgement comes from, so the sentence ends in an evaluation such as {大切}, {難しい} or {問題}だ: {子供}にとって{大切}なこと. It can't carry an action or an attitude toward someone: ✗{学生}にとって{親切}だ → {学生}に{対する:対し}て{親切}だ.
+choices: にとって, に{対する:対し}て, について, によって
+see: ni-taishite, toshite
+
+== ni-taishite
+title: ～に{対する:対し}て／～に{対する}
+meaning: toward ~, to ~ (the target of an action or feeling); whereas ~
+form: Noun + に{対する:対し}て · Noun + に{対する} + Noun · Plain form + の + に{対する:対し}て
+note: (1) The person or thing an action, attitude or feeling is aimed at: {客}に{対する:対し}て{失礼}だ, {質問}に{対する:対し}て{答える}. (2) A contrast between two things: {兄}は{明るい}のに{対する:対し}て、{弟}は{静か}だ. Before a noun it becomes に{対する}: {親}に{対する}{気持ち}. にとって gives a point of view; に{対する:対し}て gives a target.
+choices: に{対する:対し}て, にとって, について, によって
+see: ni-totte, ni-kanshite, ni-mukatte
+
+== ni-kanshite
+title: ～に{関する:関し}て／～に{関する}
+meaning: about ~, concerning ~ (formal)
+form: Noun + に{関する:関し}て · Noun + に{関する} + Noun
+note: A formal について, common in news, notices and reports: {事故}に{関する:関し}て{調べる:調べ}る. Before a noun it becomes に{関する}: {環境}に{関する}{本}. The verb after に{関する:関し}て is about speaking, thinking or investigating; in conversation について is more natural.
+choices: に{関する:関し}て, に{関する}, にとって, に{比べる:比べ}て
+see: ni-tsuite, ni-taishite
+
+== ni-yotte
+title: ～によって／～による
+meaning: by ~ (who did it, or how); because of ~; depending on ~
+form: Noun + によって · Noun + による + Noun
+note: (1) Who did it, in a passive about creating, discovering or inventing: この{絵}は{有名}な{画家}によって{描く@えがく:描か}れた. For an everyday passive use に: {先生}に{褒める:褒め}られた. (2) How it was done: {話す:話し}{合う:合い}によって{決める:決め}る. (3) The cause, in formal writing: {台風}による{被害}. (4) It varies with: {人}によって{意見}が{違う}.
+choices: によって, による, にとって, に{対する:対し}て
+see: ni-yoru-to
+
+== ni-yoru-to
+title: ～によると／～によれば
+meaning: according to ~
+form: Noun + によると · Noun + によれば
+note: Names where the information came from, and the sentence usually ends in hearsay, ～そうだ, ～らしい or ～ということだ: {新聞}によると、{物価}が{上がる}そうだ. Don't use によって for this: によって is "by" or "depending on".
+choices: によると, によって, に{対する:対し}て, にとって
+see: ni-yotte, sou-da-hearsay, to-iu-koto-da
+
+== ni-kurabete
+title: ～に{比べる:比べ}て
+meaning: compared with ~
+form: Noun + に{比べる:比べ}て · Verb dictionary + の + に{比べる:比べ}て
+note: Sets up a comparison, and the second half says how something differs: {去年}に{比べる:比べ}て{今年}は{雨}が{多い}. ～より says the same thing more plainly; に{比べる:比べ}て sounds a little more formal and is common in writing.
+choices: に{比べる:比べ}て, に{加える:加え}て, にとって, によって
+see: ni-kuwaete, yori-hou
+
+== ni-kuwaete
+title: ～に{加える:加え}て
+meaning: in addition to ~, on top of ~
+form: Noun + に{加える:加え}て · Plain form + の + に{加える:加え}て
+note: Adds one more thing of the same kind, and the second half often has も: {雨}に{加える:加え}て{風}も{強い:強く}なった. It is a more formal ～だけでなく.
+choices: に{加える:加え}て, に{比べる:比べ}て, にとって, によって
+see: ni-kurabete, bakari-de-naku
+
+== kawari-ni
+title: ～{代わり}に
+meaning: instead of ~; in exchange for ~
+form: Noun の + {代わり}に · Plain form + {代わり}に
+note: (1) In place of someone or something: {父}の{代わり}に{私}が{行く:行き}ます. (2) In return for: {英語}を{教える}{代わり}に{日本語}を{教える:教え}てもらう. (3) A plus that makes up for a minus: この{部屋}は{狭い}{代わり}に{安い}.
+choices: {代わり}に, ついでに, くせに, とたんに
+see: tsuide-ni
+
+== toshite
+title: ～として
+meaning: as ~ (in the role of ~)
+form: Noun + として · Noun + としては · Noun + としての + Noun
+note: The role, status or kind something is treated as: {医者}として{働く}, {趣味}として{絵}を{描く@えがく}. としては gives a personal position: {私}としては{反対}です. Don't confuse it with にとって, which says whose point of view an evaluation comes from.
+choices: として, にとって, によって, に{対する:対し}て
+see: ni-totte
+
+== ni-mukatte
+title: ～に{向かう:向かっ}て
+meaning: toward ~, facing ~; (saying something) to someone's face
+form: Noun + に{向かう:向かっ}て
+note: (1) Moving or facing toward a place: {駅}に{向かう:向かっ}て{歩く:歩い}た. (2) Speaking straight at a person, often rudely: {親}に{向かう:向かっ}てそんなことを{言う}な. (3) Working toward a goal: {試験}に{向かう:向かっ}て{頑張る}.
+choices: に{向かう:向かっ}て, にとって, に{比べる:比べ}て, によって
+see: ni-taishite, muke
+
+== muke
+title: ～{～向け}
+meaning: for ~, aimed at ~ (made with a group in mind)
+form: Noun + {～向け}の + Noun · Noun + {～向け}に + Verb · Noun + {～向け}だ
+note: Says who something was made for: {子供}{～向け}の{番組}, {外国人}{～向け}に{書く:書か}れた{本}. {～向き} says what something happens to suit, whether or not it was made for it.
+choices: {～向け}, だらけ, がち, {～気味}
+see: muki
+
+== muki
+title: ～{～向き}
+meaning: suitable for ~; facing ~
+form: Noun + {～向き}の + Noun · Noun + {～向き}だ
+note: (1) What something suits, whether or not it was made for it: この{山}は{子供}{～向き}だ. (2) The direction something faces: {南}{～向き}の{部屋}. Compare {～向け}, which says who something was made for.
+choices: {～向き}, だらけ, がち, {～気味}
+see: muke
+
+== toori-ni
+title: ～{～通り@とおり}に／～{～通り@どおり}に
+meaning: just as ~, the way ~ (following something exactly)
+form: Verb dictionary / た + {～通り@とおり}に · Noun の + {～通り@とおり}に · Noun + {～通り@どおり}に
+note: Doing something exactly as told, shown or planned: {地図}の{～通り@とおり}に, {言う:言わ}れた{～通り@とおり}に. Straight after a noun it is read どおり: {予定}{～通り@どおり}, {思う:思い}{～通り@どおり}. Without に it can describe a noun: {予定}{～通り@どおり}の{結果}.
+choices: {～通り@とおり}に, ついでに, くせに, {代わり}に
+see: mama
+
+== igai
+title: ～{以外}
+meaning: other than ~, except ~
+form: Noun + {以外} · Noun + {以外}の + Noun · Verb dictionary + {以外}に
+note: Leaves one thing out: {日曜日}{以外}は{毎日}{働く:働い}ている. With a negative it means "only": {待つ}{以外}に{方法}がない (there's nothing to do but wait). {以外}の{人} means everyone else.
+choices: {以外}, だけ, しか, ばかり
+see: shika-nai
+
+== ai
+title: ～{合う}
+meaning: (do) to each other, (do) together
+form: Verb ます stem + {合う}
+note: Turns an action into a shared one: {話す:話し}{合う} (talk it over), {助ける:助け}{合う} (help each other), {知る:知り}{合う} (get to know each other). It conjugates like {合う}: {話す:話し}{合う:合っ}た, {助ける:助け}{合う:合い}ましょう.
+choices: {合う:合っ}, {出す:出し}, {切る:切っ}, {上げる:上げ}
+see: dasu, kiru
+
+== furi-wo-suru
+title: ～ふりをする
+meaning: to pretend to ~, to act as if ~
+form: Verb plain + ふりをする · い-adj + ふりをする · な-adj な + ふりをする · Noun の + ふりをする
+note: Acting as if something were true when it isn't: {寝る:寝}ているふりをする, {知る:知ら}ないふりをする (pretend not to know), {学生}のふりをする.
+choices: ふり, まま, ばかり, ところ
+
+== tsuide-ni
+title: ～ついでに
+meaning: while ~, on the way (taking the chance to do something else too)
+form: Verb dictionary / た + ついでに · Noun の + ついでに
+note: While you do one thing, you take the chance to do another: {買い物}のついでに{郵便局}に{寄る:寄っ}た. The first action is the main purpose; the second is a bonus.
+choices: ついでに, {代わり}に, くせに, うちに
+see: kawari-ni
+
+== mono-da
+title: ～ものだ
+meaning: you're supposed to ~; used to ~ (looking back); how ~! (feeling)
+form: Verb dictionary / ない + ものだ · Verb た + ものだ · Adjective + ものだ
+note: (1) What people are supposed to do, as common sense: {人}の{話}は{最後}まで{聞く}ものだ. ことだ gives advice to one person; ものだ states a rule for everyone. (2) With た, a past habit remembered fondly: よくこの{川}で{泳ぐ:泳い}だものだ. (3) A feeling about how things are: {時間}が{経つ}のは{早い}ものだ.
+choices: ものだ, ことだ, わけだ, はずだ
+see: koto-da, wake-da
+
+== no-wa-da
+title: ～のは～だ
+meaning: it's ... that ~ (putting the key part last)
+form: Plain form (な-adj な) + のは + focus + だ
+note: Moves the important part to the end: {私}が{生まれる:生まれ}たのは{東京}だ (Tokyo is where I was born), {一番}{大切}なのは{健康}だ. The focus can be a person, a place, a time or a reason (～のは～からだ).
+choices: のは, のを, のに, ので

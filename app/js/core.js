@@ -31,17 +31,19 @@ async function fetchJSON(url, onBytes) {
   return JSON.parse(new TextDecoder().decode(all));
 }
 export async function loadData(progress) {
-  let got = 0; const total = 900000; const tick = () => progress(Math.min(98, Math.round(got / total * 100)));
+  const meta = await fetchJSON('data/meta.json');
+  const lvs = LEVELS.filter(l => meta.content['N' + l]);
+  const files = ['vocab.json', 'kanji.json', ...lvs.map(l => `n${l}.json`)];
+  const total = files.reduce((a, f) => a + (meta.files?.[f] || 200000), 0);
   const parts = {};
-  const track = name => n => { parts[name] = n; got = Object.values(parts).reduce((a, b) => a + b, 0); tick(); };
-  const [vocab, kanji, n5, meta] = await Promise.all([
-    fetchJSON('data/vocab.json', track('v')), fetchJSON('data/kanji.json', track('k')),
-    fetchJSON('data/n5.json', track('n')), fetchJSON('data/meta.json')]);
-  D.vocab = vocab; D.kanji = kanji; D.meta = meta; D.lv = { 5: n5 };
+  const track = name => n => { parts[name] = n; progress(Math.min(98, Math.round(Object.values(parts).reduce((a, b) => a + b, 0) / total * 100))); };
+  const [vocab, kanji, ...lv] = await Promise.all(files.map(f => fetchJSON('data/' + f, track(f))));
+  D.vocab = vocab; D.kanji = kanji; D.meta = meta; D.lv = {};
+  lvs.forEach((l, i) => { D.lv[l] = lv[i]; });
   for (const v of vocab) D.byId.set(v.id, v);
   for (const k of kanji) D.kByChar.set(k.c, k);
-  for (const s of n5.sentences) D.sent.set(s.id, s);
-  for (const g of n5.grammar) D.grammar.set(g.id, g);
+  for (const c of lv) { for (const s of c.sentences) D.sent.set(s.id, s); for (const g of c.grammar) D.grammar.set(g.id, g); }
+  if (migrateIds(S)) persist();
 }
 export const wordsAt = lv => D.vocab.filter(v => v.lv === lv);
 export const kanjiAt = lv => D.kanji.filter(k => k.lv === lv);
@@ -61,7 +63,18 @@ export function save() {
   clearTimeout(saveT); saveT = setTimeout(() => sync.push(), 2500);
   listeners.forEach(f => f());
 }
-export function replaceStore(obj) { S = Object.assign(blank(), obj); S.settings = Object.assign(blank().settings, obj.settings || {}); save(); }
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+export function replaceStore(obj) { S = Object.assign(blank(), obj); S.settings = Object.assign(blank().settings, obj.settings || {}); migrateIds(S); save(); }
+// A word renamed or merged in a data update keeps its progress: meta.idmap maps old ids to current ones.
+export function migrateIds(st) {
+  let n = 0;
+  for (const [old, cur] of Object.entries(D.meta.idmap || {})) {
+    const r = st.items[old]; if (!r) continue;
+    const c = st.items[cur]; if (!c || (r.t || 0) > (c.t || 0)) st.items[cur] = r;
+    delete st.items[old]; n++;
+  }
+  return n;
+}
 export function mergeStores(a, b) { // per-item: keep the record touched last; days: keep the larger counts
   const out = Object.assign(blank(), a, { items: { ...a.items }, days: { ...a.days }, gram: { ...a.gram }, stories: { ...a.stories } });
   for (const [k, v] of Object.entries(b.items || {})) if (!out.items[k] || (v.t || 0) > (out.items[k].t || 0)) out.items[k] = v;
@@ -83,7 +96,7 @@ export const sync = {
       this.doc = db.collection('data/users/' + id).doc('progress');
       const snap = await Promise.race([this.doc.get(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 10000))]);
       const remote = snap && (typeof snap.data === 'function' ? snap.data() : snap);
-      if (remote && remote.v) { S = mergeStores(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } listeners.forEach(f => f()); }
+      if (remote && remote.v) { S = mergeStores(S, remote); migrateIds(S); persist(); listeners.forEach(f => f()); }
       this.state = 'synced'; await this.push();
     } catch (e) { this.doc = null; this.state = 'local'; }
   },
@@ -239,7 +252,7 @@ export function tokensHTML(toks, { blankAt = -1, plain = false } = {}) {
   let bi = -1;
   return toks.map(t => {
     if (typeof t === 'string') return esc(t);
-    if (t.b) { bi++; if (bi === blankAt) return `<span class="blank" data-blank>？</span>`; }
+    if (t.b) { bi++; if (bi === blankAt) return `<span class="blank" data-blank>？</span>`; if (t.t) return tokensHTML(t.t, { plain }); }
     const inner = t.p.map(([s, r]) => ruby(s, r)).join('');
     return t.w && !plain ? `<span class="w" data-w="${esc(t.w)}">${inner}</span>` : inner;
   }).join('');
@@ -253,7 +266,7 @@ export function wordHTML(v, force) { // a vocab entry's written form with ruby o
 }
 export const clean = s => s.replace(/^～|～$/g, '');
 export const speakWord = v => tts.speak(clean(v.r));
-export const lvPill = lv => `<span class="pill lvl n${lv}">N${lv}</span>`;
+export const lvPill = lv => lv > 1 ? `<span class="pill lvl n${lv}">N${lv}</span>` : '<span class="pill">Extra</span>';
 export const PLAY = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>`;
 export const playBtn = (attr, label = 'Play audio') => `<button class="iconbtn" ${attr} aria-label="${label}">${PLAY}</button>`;
 

@@ -1,7 +1,8 @@
 # N5 reading passages (kind: reading) and listening dialogues (kind: listening).
 # Lines use the same token notation as sentences.txt, so every word is the same vocab entry used everywhere else.
 #   - text | English               a passage line
-#   A: text | English              a dialogue line (speaker A or B; listening uses two voices)
+#   A: text | English              a dialogue line: A is the woman (the main voice), B the man (the second,
+#                                  lower voice), so questions say {女}の{人} for A and {男}の{人} for B
 #   q: question | English | opt / *correct opt / opt
 
 == r-my-day
@@ -12,7 +13,7 @@ en: My day
 - {毎朝}{七}{～時}に{起きる:起き}ます。 | I get up at seven every morning.
 - {朝ご飯}は{パン}と{卵}です。{コーヒー}も{飲む:飲み}ます。 | Breakfast is bread and eggs. I drink coffee too.
 - {八}{～時}{半}に{電車}で{大学}へ{行く:行き}ます。 | At half past eight I go to university by train.
-- {授業}は{九}{～時}から{三}{～時}までです。 | Classes are from nine to three.
+- {授業}は{九@く}{～時}から{三}{～時}までです。 | Classes are from nine to three.
 - {授業}の{後}で、{図書館}で{日本語}を{勉強}します。 | After class I study Japanese at the library.
 - {夜}は{家}で{晩ご飯}を{作る:作り}ます。[十一時|じゅういちじ]に{寝る:寝}ます。 | In the evening I cook dinner at home. I go to bed at eleven.
 q: マリアさんは{何@なん}で{大学}へ{行く:行き}ますか。 | How does Maria go to university? | {バス}で / *{電車}で / {自転車}で
@@ -70,7 +71,7 @@ A: [千円|せんえん]です。 | It's 1,000 yen.
 B: じゃ、あの{青い}{傘}は？ | Then how about that blue umbrella?
 A: あれは[二千円|にせんえん]です。 | That one is 2,000 yen.
 B: じゃ、この{傘}を{ください}。 | Then I'll take this umbrella.
-q: {女}の{人}はどの{傘}を{買う:買い}ますか。 | Which umbrella does the customer buy? | *[千円|せんえん]の{傘} / [二千円|にせんえん]の{傘} / {青い}{傘}
+q: {男}の{人}はどの{傘}を{買う:買い}ますか。 | Which umbrella does the man buy? | *[千円|せんえん]の{傘} / [二千円|にせんえん]の{傘} / {青い}{傘}
 q: {青い}{傘}はいくらですか。 | How much is the blue umbrella? | [千円|せんえん] / *[二千円|にせんえん] / [三千円|さんぜんえん]
 
 == l-plans
@@ -106,8 +107,8 @@ B: カレーを{一つ}とサラダを{一つ}{ください}。 | One curry and 
 A: お{飲み物}は？ | Anything to drink?
 B: {冷たい}{お茶}を{ください}。 | Cold tea, please.
 A: はい、{少し}{待つ:待っ}てください。 | Certainly, please wait a moment.
-q: {女}の{人}は{何@なに}を{飲む:飲み}ますか。 | What will she drink? | {コーヒー} / {熱い}{お茶} / *{冷たい}{お茶}
-q: {何@なに}を{食べる:食べ}ますか。 | What will she eat? | *カレーとサラダ / {パン}と{卵} / {肉}と{野菜}
+q: {男}の{人}は{何@なに}を{飲む:飲み}ますか。 | What will he drink? | {コーヒー} / {熱い}{お茶} / *{冷たい}{お茶}
+q: {何@なに}を{食べる:食べ}ますか。 | What will he eat? | *カレーとサラダ / {パン}と{卵} / {肉}と{野菜}
 
 == l-doctor
 kind: listening
