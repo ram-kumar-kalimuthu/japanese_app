@@ -1,7 +1,7 @@
 ERRORS (0)
 
 
-WARNINGS (36)
+WARNINGS (63)
 vocab: skipped unusable source row '十' / '(〜を) とお'
 vocab: skipped unusable source row 'パート (タイム)' / 'パート (タイム)'
 vocab: skipped unusable source row '～(て) しまう' / '～(て) しまう'
@@ -38,6 +38,33 @@ vocab: skipped unusable source row 'はい (かん)' / 'はい (かん)'
 vocab: skipped unusable source row '朗らか(な)' / 'ほがらか(な)'
 vocab: skipped unusable source row 'ミリ (メートル)' / 'ミリ (メートル)'
 kanji 隻 (N2) has no example word in the vocab list
+grammar uchi-ni: see aida is not written yet
+grammar mama: see ppanashi is not written yet
+grammar you-ni-iu: see you-ni is not written yet
+grammar you-to-suru: see you-to-omou is not written yet
+grammar tsumori-de: see tsumori is not written yet
+grammar koto-ni-natte-iru: see koto-ni-suru is not written yet
+grammar koto-ni-natte-iru: see koto-ni-naru is not written yet
+grammar tame-cause: see tame-ni is not written yet
+grammar ta-tokoro: see tokoro is not written yet
+grammar kuse-ni: see noni is not written yet
+grammar tatoe-temo: see te-mo is not written yet
+grammar ni-chigai-nai: see hazu is not written yet
+grammar ni-chigai-nai: see kamoshirenai is not written yet
+grammar hazu-ga-nai: see hazu is not written yet
+grammar wake-da: see hazu is not written yet
+grammar sou-mo-nai: see sou-da-look is not written yet
+grammar marude: see you-da is not written yet
+grammar marude: see mitai is not written yet
+grammar beki: see hou-ga-ii is not written yet
+grammar shika-nai: see hoka-nai is not written yet
+grammar te-moraenai-ka: see te-morau is not written yet
+grammar hodo: see ba-hodo is not written yet
+grammar sae-ba: see ba is not written yet
+grammar te-bakari: see ta-bakari is not written yet
+grammar rashii-typical: see rashii is not written yet
+grammar tte: see to-iu is not written yet
+grammar to-iu-koto-da: see sou-da-hearsay is not written yet
 
 FREE RUBY (reading not derived from vocab; review by hand)
 大阪|おおさか x3
@@ -45,32 +72,36 @@ FREE RUBY (reading not derived from vocab; review by hand)
 千円|せんえん x3
 二千円|にせんえん x3
 一本|いっぽん x2
+田中|たなか x2
 十一時|じゅういちじ x2
 四人|よにん x2
+四月|しがつ x2
 二つ目|ふたつめ x2
+十二月|じゅうにがつ x2
+佐藤|さとう x2
 三人|さんにん x1
 三本|さんぼん x1
-田中|たなか x1
 会社員|かいしゃいん x1
 食事|しょくじ x1
 高校生|こうこうせい x1
 一匹|いっぴき x1
 山田|やまだ x1
-四月|しがつ x1
 京都|きょうと x1
 三千円|さんぜんえん x1
 週末|しゅうまつ x1
 予定|よてい x1
 注文|ちゅうもん x1
 熱|ねつ x1
+富士山|ふじさん x1
+富士見坂|ふじみざか x1
 
 EXTRA WORDS USED (content/extra-words.tsv)
 
 
 KANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)
-傘 x10  授 x5  嫌 x3  撮 x3  阪 x3  眼 x2  鏡 x2  暇 x2  暑 x2  誕 x2  邪 x2  隣 x2  呂 x2  鉛 x1
+傘 x10  嫌 x7  邪 x7  暑 x6  泣 x6  授 x5  暖 x5  撮 x4  嘘 x4  誰 x4  阪 x3  鍵 x3  故 x3  眼 x2  鏡 x2  暇 x2  誕 x2  隣 x2  呂 x2  嬉 x2  佐 x2  藤 x2  玄 x2  士 x2  壊 x2  鉛 x1  価 x1  々 x1  携 x1  節 x1  桜 x1  匂 x1  司 x1  脱 x1  句 x1  魔 x1  謝 x1  訳 x1  結 x1
 
-VOCAB NOTES (2055)
+VOCAB NOTES (2056)
 会う is N5 but uses N4 kanji (shown with furigana in auto mode)
 青 is N5 but uses N4 kanji (shown with furigana in auto mode)
 青い is N5 but uses N4 kanji (shown with furigana in auto mode)
@@ -524,7 +555,7 @@ VOCAB NOTES (2055)
 深い is N4 but uses N3 kanji (shown with furigana in auto mode)
 壊れる is N4 but uses N1 kanji (shown with furigana in auto mode)
 揺れる is N4 but uses N1 kanji (shown with furigana in auto mode)
-落る is N4 but uses N3 kanji (shown with furigana in auto mode)
+落ちる is N4 but uses N3 kanji (shown with furigana in auto mode)
 悲しい is N4 but uses N3 kanji (shown with furigana in auto mode)
 祈る is N4 but uses N2 kanji (shown with furigana in auto mode)
 盛ん is N4 but uses N1 kanji (shown with furigana in auto mode)
@@ -803,7 +834,7 @@ VOCAB NOTES (2055)
 点く is N4 but uses N3 kanji (shown with furigana in auto mode)
 格好 is N4 but uses N3 kanji (shown with furigana in auto mode)
 続ける is N4 but uses N3 kanji (shown with furigana in auto mode)
-落す is N4 but uses N3 kanji (shown with furigana in auto mode)
+落とす is N4 but uses N3 kanji (shown with furigana in auto mode)
 拝見 is N4 but uses N2 kanji (shown with furigana in auto mode)
 割れる is N4 but uses N3 kanji (shown with furigana in auto mode)
 背中 is N4 but uses N3 kanji (shown with furigana in auto mode)
@@ -2116,7 +2147,7 @@ VOCAB NOTES (2055)
 落第 is N2 but uses N1 kanji (shown with furigana in auto mode)
 欄 is N2 but uses N1 kanji (shown with furigana in auto mode)
 臨時 is N2 but uses N1 kanji (shown with furigana in auto mode)
-我～ is N2 but uses N1 kanji (shown with furigana in auto mode)
+我が～ is N2 but uses N1 kanji (shown with furigana in auto mode)
 若々しい is N2 but uses N1 kanji (shown with furigana in auto mode)
 詫びる is N2 but uses N1 kanji (shown with furigana in auto mode)
 東京 is N5 but uses N4 kanji (shown with furigana in auto mode)
@@ -2126,3 +2157,4 @@ VOCAB NOTES (2055)
 回す is N4 but uses N3 kanji (shown with furigana in auto mode)
 失礼しました is N4 but uses N3 kanji (shown with furigana in auto mode)
 第一 is N2 but uses N1 kanji (shown with furigana in auto mode)
+韓国 is N5 but uses N1 kanji (shown with furigana in auto mode)

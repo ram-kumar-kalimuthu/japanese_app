@@ -43,11 +43,15 @@ def load_vocab():
                 warn(f'vocab: skipped unusable source row {row["expression"]!r} / {row["reading"]!r}')
                 continue
             e0, r0 = ex[0], rds[0]
+            raw = f'{e0}|{r0}'
+            if r0.endswith('する') and len(r0) > 2 and KRE.match(e0[-1]):  # 運転/うんてんする: a する noun, not a verb reading
+                r0 = r0[:-2]; suru = True
             key = f'{e0}|{r0}'
             if key in out:
                 out[key]['lv'] = max(out[key]['lv'], lv)  # keep the easiest level
+                if raw != key: out[key]['legacy'].append(raw)
                 continue
-            ent = dict(e=e0, r=r0, m=mean, lv=lv, alt=ex[1:], ralt=rds[1:], src=key)
+            ent = dict(e=e0, r=r0, m=mean, lv=lv, alt=ex[1:], ralt=rds[1:], src=key, legacy=[raw] if raw != key else [])
             if suru: ent['suru'] = 1
             if e0.startswith('～') or e0.endswith('～'): ent['affix'] = 1
             if re.match(r'^\(?to ', mean.lower()): ent['verb'] = 1
@@ -125,8 +129,8 @@ for v in vocab.values():
 # spelling and reading after fixes; a merged entry's progress moves to the entry it was merged into.
 IDMAP = {}
 for v in V:
-    old = wid(v['e'], v['r'])
-    if old != v['id'] and old not in seen_ids: IDMAP[old] = v['id']
+    for old in [wid(v['e'], v['r'])] + [wid(*k.split('|', 1)) for k in v.get('legacy', [])]:
+        if old != v['id'] and old not in seen_ids: IDMAP[old] = v['id']
 for d, t in merged:
     if t['src'] not in vocab: err(f'fixes: merge target {t["src"]} was itself merged away; merge into the final entry'); continue
     for old in (wid(*d['src'].split('|', 1)), wid(d['e'], d['r'])):
@@ -276,6 +280,10 @@ def parse_line(text, level, where, in_blank=False):
             toks.append(tok)
     tail = text[pos:]
     if tail: toks.append(tail)
+    for a, b in zip(toks, toks[1:]):
+        if isinstance(a, str) and a[-1:] in 'おご' and is_tok(b) and 'w' in b:
+            pre = a[-1] + surface_of([b])
+            if pre in by_expr: err(f'{where}: write {{{pre}}}: the word table has {pre} with its own reading')
     for t in toks:
         if isinstance(t, str):
             if has_kanji(t): err(f'{where}: kanji outside a token in "{t}" (its reading would be unchecked)')
