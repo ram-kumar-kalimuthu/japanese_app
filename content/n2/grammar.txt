@@ -1,0 +1,278 @@
+# N2 grammar points, in teaching order. Same format as content/n3/grammar.txt:
+# "== id", then key: value lines. title, form, note and choices use the token notation, so every kanji
+# reading is checked against the word table. choices = what a fill-in drill offers; every blank in a
+# sentence filed under this point must be one of them, and the other choices must be wrong there
+# (the drill shows the English, so a choice can be wrong in meaning rather than in grammar).
+# see = related points at any level, shown as "Compare" links.
+
+# ---- time and sequence
+== ue-de
+title: ～{上}で
+meaning: after ~ing (and on that basis); in ~ing, for ~
+form: Verb た + {上}で · Noun の + {上}で · Verb dictionary + {上}で
+note: (1) Do one thing first and base the next step on it: よく{考える:考え}た{上}で{決める:決め}ます. ～てから only gives the order; {上}で says the first step is needed for the second. (2) With the dictionary form or a noun, "in doing, for the purpose of": {外国}{～語}を{学ぶ}{上}で{大切}なのは{続ける}ことだ.
+choices: {上}で, うちに, {最中}に, {次第}
+see: sue-ni
+
+== sue-ni
+title: ～{末@すえ}(に)
+meaning: after (a long or hard) ~, in the end
+form: Verb た + {末@すえ}(に) · Noun の + {末@すえ}(に)
+note: The result comes only after a long effort, struggle or much thought: {長い}{話す:話し}{合う:合い}の{末@すえ}に{決まる:決まっ}た. It often follows {悩む:悩ん}だ, {迷う:迷っ}た, {考える:考え}た or {苦労}した.
+choices: {末@すえ}に, うちに, {最中}に, {次第}
+see: ue-de
+
+== ka-to-omou-to
+title: ～かと{思う}と／～かと{思う:思っ}たら
+meaning: no sooner had ~ than ...; just when I thought ~
+form: Verb た + かと{思う}と / かと{思う:思っ}たら
+note: Something changes straight after something else, and the change is a surprise: {雨}が{降る:降っ}てきたかと{思う}と、すぐやんだ. It describes what others or things do, not the speaker's own actions: ✗{私}は{帰る:帰っ}たかと{思う}と{寝る:寝}た.
+choices: かと{思う}と, {上}で, ついでに, {末@すえ}に
+see: ka-nai-ka-no-uchi-ni, totan-ni
+
+== ka-nai-ka-no-uchi-ni
+title: ～か～ないかのうちに
+meaning: just as ~, almost before ~ has finished
+form: Verb dictionary / た + か + Verb ない + かのうちに
+note: The next thing happens at almost the same moment: ベルが{鳴る}か{鳴る:鳴ら}ないかのうちに、{学生}たちは{教室}を{出る:出}た. The same verb appears twice.
+choices: かのうちに, かと{思う}と, {上}で, {末@すえ}に
+see: ka-to-omou-to
+
+== shidai
+title: ～{次第}
+meaning: as soon as ~ (I will ...)
+form: Verb ます stem + {次第} · する-noun + {次第}
+note: Polite and businesslike: the moment something happens, the next step follows. The second half is a plan or a request, never a past fact: {結果}が{分かる:分かり}{次第}、ご{連絡}します. ✗{家}に{着く:着き}{次第}、{寝る:寝}た.
+choices: {次第}, {上}で, とたん, うちに
+see: shidai-de, totan-ni
+
+== shidai-de
+title: ～{次第}だ／～{次第}で
+meaning: depends on ~; depending on ~
+form: Noun + {次第}だ · Noun + {次第}で
+note: One thing decides the outcome: {合格}できるかどうかは{努力}{次第}だ. ～によって only says that things differ; {次第}で says that this one thing decides: {天気}{次第}で{予定}を{変える:変え}る.
+choices: {次第}で, {上}で, を{中心}に, にわたって
+see: shidai, ni-yotte
+
+== ni-saishite
+title: ～に{際}して
+meaning: on the occasion of ~, when ~ (formal)
+form: Verb dictionary + に{際}して · Noun + に{際}して · Noun + に{際}しての + Noun
+note: A formal "when" for special occasions and official procedures: {入学}に{際}して, {契約}に{際}して. In everyday speech, ～とき.
+choices: に{際}して, に{比べる:比べ}て, に{加える:加え}て, を{中心}に
+see: ni-atatte, sai-ni
+
+== ni-atatte
+title: ～にあたって／～にあたり
+meaning: when about to ~, at the start of ~ (formal)
+form: Verb dictionary + にあたって · Noun + にあたって · にあたり (more formal)
+note: Like に{際}して, but it looks ahead to an important new step and what it takes: {新しい}{生活}を{始める}にあたって、{必要}な{物}をそろえた. Common in speeches and notices.
+choices: にあたって, に{比べる:比べ}て, に{加える:加え}て, を{中心}に
+see: ni-saishite
+
+== sai-ni
+title: ～{際}(に)
+meaning: when ~, at the time of ~ (formal)
+form: Verb dictionary / た + {際}(に) · Noun の + {際}(に)
+note: A formal とき, common in notices and announcements: {お帰り}の{際}は、{忘れ物}にご{注意}ください.
+choices: {際}に, {最中}に, {次第}, とたんに
+see: ni-saishite
+
+== te-hajimete
+title: ～て{初めて}
+meaning: only after ~, not until ~
+form: Verb て + {初めて}
+note: Only after an experience does something become clear or possible: {病気}になって{初めて}、{健康}の{大切}さが{分かる:分かっ}た. The second half is usually a realisation: {分かる}, {気付く}, {知る}.
+choices: {初めて}, も, ばかり, {以来}
+see: te-kara-to-iu-mono
+
+== te-kara-to-iu-mono
+title: ～てからというもの
+meaning: ever since ~ (things have been different)
+form: Verb て + からというもの
+note: A big change began at one point and has continued since: {子供}が{生まれる:生まれ}てからというもの、{生活}がすっかり{変わる:変わっ}た. More emotional than ～て{以来}.
+choices: からというもの, {初めて}, ばかり, も
+see: te-irai, te-hajimete
+
+== tsutsu-aru
+title: ～つつある
+meaning: is (gradually) ~ing, is in the process of ~
+form: Verb ます stem + つつある
+note: A change under way and moving in one direction: この{町}の{人口}は{減る:減り}つつある. It is written style; in speech, ～てきている. It needs a verb of change: ✗{食べる:食べ}つつある.
+choices: つつある, {次第}だ, {上}で, たてだ
+see: ippou-da, tsutsu
+
+== ippou-da
+title: ～{一方}だ
+meaning: keeps ~ing, more and more (usually a bad trend)
+form: Verb dictionary + {一方}だ
+note: A trend that only goes one way and shows no sign of stopping: {物価}は{上がる}{一方}だ. It takes verbs of change such as {増える}, {減る}, {悪い:悪く}なる. ～ばかりだ means the same and is a little more emotional.
+choices: {一方}だ, {次第}だ, {最中}だ, つつある
+see: bakari-da, tsutsu-aru
+
+== bakari-da
+title: ～ばかりだ
+meaning: just keeps ~ing (getting worse)
+form: Verb dictionary + ばかりだ
+note: A change that keeps going, nearly always for the worse: {病気}は{悪い:悪く}なるばかりだ. Don't confuse it with ～てばかりいる (always doing one thing) or ～たばかり (just did).
+choices: ばかりだ, {次第}だ, {最中}だ, つつある
+see: ippou-da, te-bakari, ta-bakari
+
+== ni-tsuke
+title: ～につけ(て)
+meaning: whenever ~ (it brings a feeling back)
+form: Verb dictionary + につけ(て) · ～につけ～につけ (whether ~ or ~)
+note: Each time something happens, the same feeling or thought returns: この{写真}を{見る}につけ、{国}の{家族}を{思い出す}. Also the set phrases {何@なに}かにつけて (at every opportunity) and いいにつけ{悪い}につけ (for better or worse). ～たびに is the neutral everyday version.
+choices: につけ, とたんに, {最中}に, {上}で
+see: tabi-ni
+
+# ---- change and correlation
+== ni-tomonatte
+title: ～に{伴う:伴っ}て／～に{伴う}
+meaning: along with ~, as ~ (one change brings another)
+form: Noun + に{伴う:伴っ}て · Verb dictionary + の + に{伴う:伴っ}て · Noun + に{伴う} + Noun
+note: A formal way to say one change comes with another: {経済}の{発展}に{伴う:伴っ}て、{環境}{問題}が{増える:増え}た. ～につれて is more everyday and stresses gradual, step-by-step change.
+choices: に{伴う:伴っ}て, を{込める:込め}て, に{際}して, に{反する:反し}て
+see: ni-tsurete, to-tomo-ni
+
+== to-tomo-ni
+title: ～とともに
+meaning: together with ~; as ~; at the same time as ~
+form: Noun + とともに · Verb dictionary + とともに
+note: (1) Together with: {家族}とともに{暮らす}. (2) One change goes with another: {年@とし}をとるとともに、{体}が{弱い:弱く}なる. (3) At the same time: {卒業}とともに{結婚}した. It is the written form of ～と{一緒}に.
+choices: とともに, を{込める:込め}て, に{反する:反し}て, に{際}して
+see: ni-tomonatte
+
+== ni-oujite
+title: ～に{応じる:応じ}て
+meaning: according to ~, to suit ~
+form: Noun + に{応じる:応じ}て · Noun + に{応じる:応じ}た + Noun
+note: Something is adjusted to fit each case: {年齢}に{応じる:応じ}て{料金}が{違う}; {予算}に{応じる:応じ}たプラン. ～によって just says that things differ; に{応じる:応じ}て says they are deliberately matched.
+choices: に{応じる:応じ}て, に{反する:反し}て, を{込める:込め}て, に{際}して
+see: ni-yotte, shidai-de
+
+== ni-hanshite
+title: ～に{反する:反し}て
+meaning: contrary to ~, against ~
+form: Noun + に{反する:反し}て · Noun + に{反する} + Noun
+note: Mostly with expectations, wishes and rules: {予想}に{反する:反し}て, {期待}に{反する:反し}て, {規則}に{反する}こと. The result is the opposite of what was expected or allowed.
+choices: に{反する:反し}て, に{応じる:応じ}て, とともに, に{際}して
+
+# ---- basis, scope and relations
+== ni-motozuite
+title: ～に{基づく:基づい}て／～に{基づく}
+meaning: based on ~ (facts, rules, data)
+form: Noun + に{基づく:基づい}て · Noun + に{基づく} + Noun · Noun + に{基づく:基づい}た + Noun
+note: Something is done by following a firm basis such as facts, data, a law or experience: {調査}の{結果}に{基づく:基づい}て{計画}を{立てる:立て}る. Compare をもとに, where the basis is material that something new is made from.
+choices: に{基づく:基づい}て, を{込める:込め}て, に{代わる:代わっ}て, にわたって
+see: wo-moto-ni
+
+== wo-moto-ni
+title: ～をもとに(して)
+meaning: using ~ as material, based on ~
+form: Noun + をもとに(して) · Noun + をもとにした + Noun
+note: Something new is made from a source: {昔}の{話}をもとにした{映画}, アンケートの{結果}をもとに{商品}を{作る:作っ}た. に{基づく:基づい}て is about following facts or rules faithfully.
+choices: をもとに, を{込める:込め}て, に{代わる:代わっ}て, にわたって
+see: ni-motozuite
+
+== wo-chuushin-ni
+title: ～を{中心}に(して)
+meaning: centred on ~, mainly ~
+form: Noun + を{中心}に(して) · Noun + を{中心}とした + Noun
+note: Names what is at the centre of a group, an area or an activity: {若い}{女性}を{中心}に{人気}がある; {駅}を{中心}に{町}が{広がる:広がっ}ている.
+choices: を{中心}に, をもとに, に{代わる:代わっ}て, を{込める:込め}て
+
+== wo-tooshite
+title: ～を{通す:通し}て／～を{通じる:通じ}て
+meaning: through ~ (a means or medium); throughout ~ (a period)
+form: Noun + を{通す:通し}て · Noun + を{通じる:通じ}て
+note: (1) Through a person, a medium or an experience: {仕事}を{通す:通し}て{多い:多く}のことを{学ぶ:学ん}だ. (2) Throughout a whole period: この{島}は{一}{～年}を{通す:通し}て{暖かい}. を{通じる:通じ}て is a little more formal.
+choices: を{通す:通し}て, を{中心}に, に{代わる:代わっ}て, を{込める:込め}て
+
+== wo-megutte
+title: ～をめぐって／～をめぐる
+meaning: over ~, concerning ~ (an issue people argue about)
+form: Noun + をめぐって · Noun + をめぐる + Noun
+note: Used for an issue that people argue, compete or disagree over: {計画}をめぐって{意見}が{分かれる:分かれ}た; {土地}をめぐる{争う:争い}. について is neutral "about"; をめぐって implies a dispute.
+choices: をめぐって, を{通す:通し}て, を{中心}に, をもとに
+see: ni-tsuite, ni-kanshite
+
+== ni-oite
+title: ～において／～における
+meaning: in ~, at ~ (formal: place, time, field)
+form: Noun + において · Noun + における + Noun
+note: The written-style で for a place, time or field: {会議}は{東京}において{行う:行わ}れる; {現代}における{問題}. In conversation, just で.
+choices: において, をめぐって, を{通す:通し}て, をもとに
+
+== ni-watatte
+title: ～にわたって／～にわたる
+meaning: over ~, throughout ~ (a whole span of time or space)
+form: Noun (a period, an area, a number of times) + にわたって · Noun + にわたる + Noun
+note: Stresses that something covers the whole span: {十}{～年}にわたって{研究}を{続ける:続け}た; {全国}にわたる{調査}.
+choices: にわたって, において, をめぐって, を{中心}に
+
+== wo-kikkake-ni
+title: ～をきっかけに(して)
+meaning: with ~ as the trigger; ~ led to (something new)
+form: Noun + をきっかけに · Plain form + の + をきっかけに
+note: One event starts something new: {留学}をきっかけに{日本}が{好き}になった; {病気}をきっかけにたばこをやめた. を{契機}に is the formal version.
+choices: をきっかけに, にわたって, において, をめぐって
+
+== ni-kawatte
+title: ～に{代わる:代わっ}て／～に{代わる}
+meaning: in place of ~, on behalf of ~
+form: Noun + に{代わる:代わっ}て · Noun + に{代わる} + Noun
+note: (1) Someone acts on another's behalf: {社長}に{代わる:代わっ}て{部長}が{挨拶}した. (2) Something new replaces the old: {石油}に{代わる}エネルギー. の{代わり}に is the everyday form.
+choices: に{代わる:代わっ}て, をきっかけに, において, にわたって
+see: kawari-ni
+
+== ni-kotaete
+title: ～に{応える:応え}て
+meaning: in response to ~ (a request, a wish, hopes)
+form: Noun + に{応える:応え}て · Noun + に{応える} + Noun
+note: Acting so as to meet what someone asks for or hopes: {客}の{声}に{応える:応え}て{営業}{時間}を{延ばす:延ばし}た; {期待}に{応える}. Don't confuse it with {答える} (to answer a question).
+choices: に{応える:応え}て, に{代わる:代わっ}て, をきっかけに, にわたって
+
+== ni-sotte
+title: ～に{沿う:沿っ}て／～に{沿う:沿っ}た
+meaning: along ~; in line with ~ (a plan, a policy, wishes)
+form: Noun + に{沿う:沿っ}て · Noun + に{沿う:沿っ}た + Noun
+note: (1) Along something long: {川}に{沿う:沿っ}て{歩く}. (2) Following a plan, a policy or someone's wishes: {計画}に{沿う:沿っ}て{仕事}を{進める}.
+choices: に{沿う:沿っ}て, に{応える:応え}て, に{代わる:代わっ}て, にわたって
+
+== ni-mukete
+title: ～に{向ける:向け}て
+meaning: toward ~ (a goal or event); aimed at ~
+form: Noun + に{向ける:向け}て · Noun + に{向ける:向け}た + Noun
+note: Working toward a goal or getting ready for an event: {試合}に{向ける:向け}て{練習}する. Also "addressed to": {世界}に{向ける:向け}て{紹介}する. に{向かう:向かっ}て is mostly physical direction.
+choices: に{向ける:向け}て, に{沿う:沿っ}て, に{代わる:代わっ}て, にわたって
+see: ni-mukatte, muke
+
+== wo-komete
+title: ～を{込める:込め}て
+meaning: with (a feeling) put into it
+form: Noun (a feeling) + を{込める:込め}て
+note: Putting a feeling into an action or a thing: {心}を{込める:込め}て{作る:作っ}た{料理}; {感謝}の{気持ち}を{込める:込め}て{手紙}を{書く}.
+choices: を{込める:込め}て, に{向ける:向け}て, に{沿う:沿っ}て, をもとに
+
+== wo-hajime
+title: ～をはじめ(として)
+meaning: starting with ~, ~ above all (the main example of a group)
+form: Noun + をはじめ · Noun + をはじめとする + Noun
+note: Names the most important or typical member of a group, then the rest: {両親}をはじめ、{多い:多く}の{人}が{応援}してくれた; {東京}をはじめとする{大きな}{都市}.
+choices: をはじめ, を{込める:込め}て, に{沿う:沿っ}て, にわたって
+
+== no-moto-de
+title: ～のもとで／～のもとに
+meaning: under ~ (guidance, protection, conditions)
+form: Noun + のもとで · Noun + のもとに
+note: Under someone's guidance or care, or under a condition: {先生}の{指導}のもとで{研究}する; {親}のもとを{離れる}. もと is sometimes written [下|もと], but kana is more common.
+choices: のもとで, をはじめ, を{込める:込め}て, にわたって
+
+== ni-kakete-wa
+title: ～にかけては
+meaning: when it comes to ~ (no one is better)
+form: Noun + にかけては
+note: Praises someone's ability in one field, often with {誰}にも{負ける:負け}ない or {一番}だ: {料理}にかけては、{母}は{誰}にも{負ける:負け}ない.
+choices: にかけては, にわたっては, のもとでは, にとっては
+see: ni-totte

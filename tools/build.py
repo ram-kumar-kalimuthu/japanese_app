@@ -430,6 +430,9 @@ for c in LV.values():
 # ---------------------------------------------------------------- write
 out = os.path.join(ROOT, 'app/data'); os.makedirs(out, exist_ok=True)
 VO = []
+for v in V:  # fixes can add or reword entries, so decide verb-ness (used to pick quiz distractors) from the final meaning
+    if re.match(r'^\(?to ', v['m'].lower()): v['verb'] = 1
+    else: v.pop('verb', None)
 def rank(v):  # study order inside a level: words used in lessons first, then by how common their kanji are
     ks = [K[c]['f'] or 2500 for c in v['e'] if c in K]
     return (-v['lv'], -len(used.get(v['id'], [])), (sum(ks) / len(ks)) if ks else 1800, v['r'])

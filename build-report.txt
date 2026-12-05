@@ -1,7 +1,7 @@
 ERRORS (0)
 
 
-WARNINGS (65)
+WARNINGS (68)
 vocab: skipped unusable source row '十' / '(〜を) とお'
 vocab: skipped unusable source row 'パート (タイム)' / 'パート (タイム)'
 vocab: skipped unusable source row '～(て) しまう' / '～(て) しまう'
@@ -67,6 +67,9 @@ grammar tte: see to-iu is not written yet
 grammar to-iu-koto-da: see sou-da-hearsay is not written yet
 grammar ni-kanshite: see ni-tsuite is not written yet
 grammar ni-yoru-to: see sou-da-hearsay is not written yet
+grammar tsutsu-aru: see tsutsu is not written yet
+grammar bakari-da: see ta-bakari is not written yet
+grammar wo-megutte: see ni-tsuite is not written yet
 
 FREE RUBY (reading not derived from vocab; review by hand)
 大阪|おおさか x3
@@ -96,14 +99,15 @@ FREE RUBY (reading not derived from vocab; review by hand)
 熱|ねつ x1
 富士山|ふじさん x1
 富士見坂|ふじみざか x1
+下|もと x1
 
 EXTRA WORDS USED (content/extra-words.tsv)
 
 
 KANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)
-傘 x12  授 x12  嫌 x8  故 x8  邪 x7  暑 x6  泣 x6  賃 x6  暖 x5  価 x5  撮 x4  隣 x4  嘘 x4  誰 x4  阪 x3  鍵 x3  描 x3  結 x3  舎 x3  眼 x2  鏡 x2  暇 x2  誕 x2  鉛 x2  呂 x2  嬉 x2  佐 x2  藤 x2  環 x2  健 x2  康 x2  玄 x2  士 x2  壊 x2  褒 x1  狭 x1  趣 x1  頑 x1  張 x1  々 x1  携 x1  節 x1  桜 x1  匂 x1  司 x1  脱 x1  句 x1  魔 x1  謝 x1  訳 x1  遭 x1
+第 x26  応 x23  授 x13  沿 x13  傘 x12  結 x11  基 x11  伴 x10  嫌 x8  故 x8  邪 x7  暖 x7  泣 x7  誰 x7  賃 x7  暑 x6  価 x6  環 x5  撮 x4  隣 x4  嘘 x4  描 x4  健 x4  康 x4  舎 x4  契 x4  挨 x4  拶 x4  阪 x3  鍵 x3  謝 x3  眼 x2  鏡 x2  暇 x2  誕 x2  鉛 x2  呂 x2  嬉 x2  佐 x2  藤 x2  頑 x2  張 x2  節 x2  桜 x2  玄 x2  士 x2  壊 x2  展 x2  援 x2  離 x2  褒 x1  狭 x1  趣 x1  々 x1  携 x1  匂 x1  司 x1  脱 x1  句 x1  魔 x1  訳 x1  遭 x1  激 x1  飼 x1  躍 x1  騒 x1  興 x1  弁 x1
 
-VOCAB NOTES (2055)
+VOCAB NOTES (2057)
 会う is N5 but uses N4 kanji (shown with furigana in auto mode)
 青 is N5 but uses N4 kanji (shown with furigana in auto mode)
 青い is N5 but uses N4 kanji (shown with furigana in auto mode)
@@ -2159,3 +2163,5 @@ VOCAB NOTES (2055)
 失礼しました is N4 but uses N3 kanji (shown with furigana in auto mode)
 第一 is N2 but uses N1 kanji (shown with furigana in auto mode)
 韓国 is N5 but uses N1 kanji (shown with furigana in auto mode)
+伴う is N2 but uses N1 kanji (shown with furigana in auto mode)
+応える is N2 but uses N1 kanji (shown with furigana in auto mode)

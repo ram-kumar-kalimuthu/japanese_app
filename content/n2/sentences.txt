@@ -1,0 +1,106 @@
+# N2 example sentences: id | grammar tags (first = the point it teaches) | Japanese | English. Same rules as n3/sentences.txt.
+n2-001 | ue-de | {両親}とよく{相談}した(({上}で))、{留学}を{決める:決め}た。 | I decided to study abroad after talking it over carefully with my parents.
+n2-002 | ue-de | {日本}で{働く}(({上}で)){大切}なのは、{時間}を{守る}ことだ。 | What matters when working in Japan is being on time.
+n2-003 | ue-de | {契約}の{内容}を{確認}した(({上}で))、サインしてください。 | Please check what the contract says before you sign it.
+n2-004 | sue-ni | {何@なん}{～度}も{話す:話し}{合う:合っ}た(({末@すえ}に))、やっと{結論}が{出る:出}た。 | After talking it over again and again, we finally reached a conclusion.
+n2-005 | sue-ni | {三}{～年}{悩む:悩ん}だ(({末@すえ}に))、{会社}を{辞める:辞め}た。 | After agonising over it for three years, I quit the company.
+n2-006 | sue-ni | {苦労}の{末@すえ}、{新しい}{薬}が{完成}した。 | After years of hard work, the new medicine was finished.
+n2-007 | ka-to-omou-to | {空@そら}が{暗い:暗く}なった((かと{思う}と))、{激しい}{雨}が{降る:降り}{出す:出し}た。 | No sooner had the sky gone dark than heavy rain began to fall.
+n2-008 | ka-to-omou-to | {赤ちゃん}は{泣く:泣い}た((かと{思う}と))、もう{笑う:笑っ}ている。 | The baby was crying a moment ago, and now it's already laughing.
+n2-009 | ka-to-omou-to | {弟}は{帰る:帰っ}てきたかと{思う:思っ}たら、また{出かける:出かけ}ていった。 | My little brother had only just come home when he went straight back out.
+n2-010 | ka-nai-ka-no-uchi-ni | {授業}の{終わり}のベルが{鳴る}か{鳴る:鳴ら}ない((かのうちに))、{学生}たちは{教室}を{出る:出}ていった。 | The students were out of the classroom almost before the end-of-class bell had rung.
+n2-011 | ka-nai-ka-no-uchi-ni | {横}になるかならない((かのうちに))、{寝る:寝}てしまった。 | I fell asleep almost the moment I lay down.
+n2-012 | ka-nai-ka-no-uchi-ni | {電車}のドアが{閉まる}か{閉まる:閉まら}ないかのうちに、{電車}は{走る:走り}{出す:出し}た。 | The train pulled away almost before the doors had closed.
+n2-013 | shidai | {結果}が{分かる:分かり}(({次第}))、ご{連絡}します。 | I'll get in touch as soon as I know the results.
+n2-014 | shidai | {準備}ができ(({次第}))、{出発}しましょう。 | Let's set off as soon as we're ready.
+n2-015 | shidai | {品物}が{届く:届き}{次第}、お{送る:送り}いたします。 | We will send it to you as soon as the goods arrive.
+n2-016 | shidai-de | {明日}の{試合}は、{天気}(({次第}で)){中止}になるかもしれない。 | Depending on the weather, tomorrow's match may be called off.
+n2-017 | shidai-de | {同じ}{仕事}でも、やり{方@かた}(({次第}で)){結果}は{変わる}。 | Even with the same job, the result depends on how you do it.
+n2-018 | shidai-de | {合格}できるかどうかは、{君}の{努力}{次第}だ。 | Whether you pass depends on how hard you work.
+n2-019 | ni-saishite | {会員}になる((に{際}して))、{名前}と{住所}を{書く:書い}てください。 | When you become a member, please write your name and address.
+n2-020 | ni-saishite | {契約}((に{際}して))、{必ず}{書類}を{確認}してください。 | When you sign a contract, be sure to check the documents.
+n2-021 | ni-saishite | {開会}に{際}して、{一言}ご{挨拶}を{申し上げる:申し上げ}ます。 | As we open this meeting, I would like to say a few words.
+n2-022 | ni-atatte | {会社}を{始める}((にあたって))、{家族}に{相談}した。 | Before starting the company, I talked it over with my family.
+n2-023 | ni-atatte | {新しい}{店}を{開く@ひらく}((にあたって))、{地域}の{人}たちに{挨拶}をして{回る:回っ}た。 | Before opening the new shop, I went round introducing myself to people in the area.
+n2-024 | ni-atatte | {試験}を{受ける}にあたり、{次}の{点}に{注意}してください。 | When taking the exam, please note the following points.
+n2-025 | sai-ni | {電車}を{降りる}(({際}に))、{足元}に{気をつける:気をつけ}てください。 | Please watch your step when getting off the train.
+n2-026 | sai-ni | {図書館}を{利用}する(({際}に))は、カードが{必要}です。 | You need a card when you use the library.
+n2-027 | sai-ni | {先日}{東京}に{来る:来:き}た{際}に、{昔}の{友達}に{会う:会い}ました。 | When I came to Tokyo the other day, I met an old friend.
+n2-028 | te-hajimete | {病気}になって(({初めて}))、{健康}の{大切}さが{分かる:分かっ}た。 | It was only when I got ill that I understood how important health is.
+n2-029 | te-hajimete | {一人}で{暮らす:暮らし}て(({初めて}))、{親}のありがたさに{気付く:気付い}た。 | It was only when I lived alone that I realised how much I owed my parents.
+n2-030 | te-hajimete | {実際}に{使う:使っ}てみて{初めて}、その{便利}さが{分かる}ものだ。 | You only see how handy it is once you actually use it.
+n2-031 | te-kara-to-iu-mono | {子供}が{生まれる:生まれ}て((からというもの))、{生活}がすっかり{変わる:変わっ}た。 | Ever since our child was born, our life has completely changed.
+n2-032 | te-kara-to-iu-mono | {犬}を{飼う:飼い}{始める:始め}て((からというもの))、{毎朝}{散歩}するようになった。 | Ever since I got a dog, I've been going for a walk every morning.
+n2-033 | te-kara-to-iu-mono | {彼}は{恋人}ができてからというもの、{毎日}{楽しい}そうだ。 | Ever since he started going out with someone, he seems to enjoy every day.
+n2-034 | tsutsu-aru | この{町}の{人口}は{減る:減り}((つつある))。 | The population of this town is shrinking.
+n2-035 | tsutsu-aru | {地球}の{気温}は{少し}ずつ{上がる:上がり}((つつある))。 | The earth's temperature is gradually rising.
+n2-036 | tsutsu-aru | {日本}の{社会}は{大きい:大きく}{変わる:変わり}つつある。 | Japanese society is changing a great deal.
+n2-037 | ippou-da | {最近}、{野菜}の{値段}は{上がる}(({一方}だ))。 | Lately vegetable prices just keep going up.
+n2-038 | ippou-da | {練習}しないと、{日本語}は{下手}になる(({一方}だ))。 | If you don't practise, your Japanese will only get worse.
+n2-039 | ippou-da | {仕事}が{増える}{一方}で、{休む}{時間}がない。 | My work keeps growing, and I have no time to rest.
+n2-040 | bakari-da | {父}の{病気}は{悪い:悪く}なる((ばかりだ))。 | My father's illness just keeps getting worse.
+n2-041 | bakari-da | {雨}は{強い:強く}なる((ばかりだ))。 | The rain just keeps getting heavier.
+n2-042 | bakari-da | {話す:話し}{合う:合っ}ても、{二人}の{関係}は{悪い:悪く}なるばかりだった。 | Even after they talked, things between the two of them only got worse.
+n2-043 | ni-tsuke | この{歌}を{聞く}((につけ))、{子供}のころを{思い出す}。 | Whenever I hear this song, I remember my childhood.
+n2-044 | ni-tsuke | {彼女}の{活躍}を{見る}((につけ))、{自分}も{頑張る:頑張ろ}うと{思う}。 | Whenever I see how well she's doing, I want to try harder myself.
+n2-045 | ni-tsuke | {母}は{何@なに}かにつけて、{私}のことを{心配}してくれる。 | My mother worries about me at every opportunity.
+n2-046 | ni-tomonatte | {経済}の{発展}((に{伴う:伴っ}て))、{環境}{問題}が{増える:増え}た。 | Environmental problems grew along with the economy.
+n2-047 | ni-tomonatte | {台風}の{接近}((に{伴う:伴っ}て))、{風}が{強い:強く}なってきた。 | As the typhoon approaches, the wind is getting stronger.
+n2-048 | ni-tomonatte | {工事}に{伴う}{騒音}について、ご{理解}をお{願い}します。 | We ask for your understanding about the noise from the building work.
+n2-049 | to-tomo-ni | {友人}((とともに))、{新しい}{会社}を{作る:作っ}た。 | I set up a new company together with a friend.
+n2-050 | to-tomo-ni | {年@とし}をとる((とともに))、{体}が{弱い:弱く}なってきた。 | As I've got older, my body has been getting weaker.
+n2-051 | to-tomo-ni | {卒業}とともに、{国}へ{帰る}ことにした。 | I've decided to go back to my country as soon as I graduate.
+n2-052 | ni-oujite | {能力}((に{応じる:応じ}て))、{給料}が{決まる}。 | Pay is set according to ability.
+n2-053 | ni-oujite | {季節}((に{応じる:応じ}て))、メニューを{変える:変え}ている。 | We change the menu to suit the season.
+n2-054 | ni-oujite | {予算}に{応じる:応じ}たプランをご{紹介}します。 | We'll suggest a plan to suit your budget.
+n2-055 | ni-hanshite | {予想}((に{反する:反し}て))、{試験}はとても{易しい:易しかっ}た。 | Contrary to what I expected, the exam was very easy.
+n2-056 | ni-hanshite | {親}の{期待}((に{反する:反し}て))、{兄}は{大学}をやめてしまった。 | Against his parents' hopes, my brother dropped out of university.
+n2-057 | ni-hanshite | {規則}に{反する}ことをしてはいけない。 | You must not do anything that breaks the rules.
+n2-058 | ni-motozuite | この{映画}は{事実}((に{基づく:基づい}て)){作る:作ら}れた。 | This film is based on true events.
+n2-059 | ni-motozuite | {法律}((に{基づく:基づい}て))、{正しい}{判断}をしなければならない。 | We must make the right decision in accordance with the law.
+n2-060 | ni-motozuite | {経験}に{基づく}アドバイスは{役に立つ}。 | Advice based on experience is useful.
+n2-061 | wo-moto-ni | この{小説}は、{作者}{自身}の{経験}((をもとに)){書く:書か}れた。 | This novel was written from the author's own experience.
+n2-062 | wo-moto-ni | {写真}((をもとに))、{絵}を{描く@えがく:描い}た。 | I painted a picture from a photograph.
+n2-063 | wo-moto-ni | {日本}の{昔}の{話}をもとにしたアニメが{人気}だ。 | An anime based on an old Japanese tale is popular.
+n2-064 | wo-chuushin-ni | この{店}は{若い}{女性}((を{中心}に)){人気}がある。 | This shop is popular, mainly with young women.
+n2-065 | wo-chuushin-ni | {駅}((を{中心}に))、{新しい}{町}が{作る:作ら}れた。 | A new town was built around the station.
+n2-066 | wo-chuushin-ni | {明日}は{関東}を{中心}に{強い}{雨}が{降る}でしょう。 | Tomorrow there will be heavy rain, mainly in the Kanto region.
+n2-067 | wo-tooshite | {彼}とは、{友人}((を{通す:通し}て)){知る:知り}{合う:合っ}た。 | I got to know him through a friend.
+n2-068 | wo-tooshite | ボランティア{活動}((を{通す:通し}て))、{多い:多く}のことを{学ぶ:学ん}だ。 | I learned a lot through volunteer work.
+n2-069 | wo-tooshite | この{島}は{一}{～年}を{通じる:通じ}て{暖かい}。 | This island is warm all year round.
+n2-070 | wo-megutte | {新しい}{空港}の{建設}((をめぐって))、{住民}の{意見}が{分かれる:分かれ}ている。 | Residents are divided over the building of the new airport.
+n2-071 | wo-megutte | {一人}の{女性}((をめぐって))、{二人}の{男}が{争う:争っ}た。 | Two men fought over one woman.
+n2-072 | wo-megutte | {環境}{問題}をめぐる{議論}が{続く:続い}ている。 | The debate over environmental issues goes on.
+n2-073 | ni-oite | {次}の{会議}は{東京}((において)){行う:行わ}れる。 | The next meeting will be held in Tokyo.
+n2-074 | ni-oite | {日本}の{歴史}((において))、この{戦争}は{大きな}{意味}を{持つ}。 | This war is highly significant in Japanese history.
+n2-075 | ni-oite | {現代}の{社会}における{問題}について{考える:考え}る。 | We think about the problems of modern society.
+n2-076 | ni-watatte | {彼}は{十}{～年}((にわたって))、この{病気}の{研究}を{続ける:続け}た。 | He spent ten whole years researching this disease.
+n2-077 | ni-watatte | {会議}は{五}{～時間}((にわたって)){続く:続い}た。 | The meeting went on for five hours.
+n2-078 | ni-watatte | {全国}にわたる{調査}が{行う:行わ}れた。 | A nationwide survey was carried out.
+n2-079 | wo-kikkake-ni | {留学}((をきっかけに))、{日本}の{文化}に{興味}を{持つ:持っ}た。 | Studying abroad got me interested in Japanese culture.
+n2-080 | wo-kikkake-ni | {病気}((をきっかけに))、{父}はたばこをやめた。 | Falling ill made my father give up smoking.
+n2-081 | wo-kikkake-ni | {結婚}をきっかけに、{田舎}に{引っ越す:引っ越し}た。 | We moved to the countryside when we got married.
+n2-082 | ni-kawatte | {入院}{～中@ちゅう}の{社長}((に{代わる:代わっ}て))、{部長}が{挨拶}した。 | The department head gave the speech in place of the president, who is in hospital.
+n2-083 | ni-kawatte | {最近}は{人}((に{代わる:代わっ}て))、ロボットが{働く:働い}ている{工場@こうじょう}もある。 | These days some factories have robots working in place of people.
+n2-084 | ni-kawatte | {石油}に{代わる}エネルギーが{必要}だ。 | We need a source of energy to replace oil.
+n2-085 | ni-kotaete | ファンの{声}((に{応える:応え}て))、{歌手}はもう{一度}{歌う:歌っ}た。 | In answer to the fans' calls, the singer sang once more.
+n2-086 | ni-kotaete | {親}の{期待}((に{応える:応え}て))、{弟}は{医者}になった。 | Living up to our parents' hopes, my brother became a doctor.
+n2-087 | ni-kotaete | {客}の{声}に{応える:応え}て、{店}は{営業}{時間}を{延ばす:延ばし}た。 | In response to customers' requests, the shop extended its opening hours.
+n2-088 | ni-sotte | {川}((に{沿う:沿っ}て))、{桜}の{木}が{並ぶ:並ん}でいる。 | Cherry trees line the river.
+n2-089 | ni-sotte | {会議}で{決まる:決まっ}た{計画}((に{沿う:沿っ}て))、{仕事}を{進める}。 | We carry out the work in line with the plan agreed at the meeting.
+n2-090 | ni-sotte | {客}の{希望}に{沿う:沿っ}たプランを{用意}します。 | We'll prepare a plan that matches your wishes.
+n2-091 | ni-mukete | {来月}の{試合}((に{向ける:向け}て))、{毎日}{練習}している。 | We're practising every day for next month's match.
+n2-092 | ni-mukete | {二}つの{国}は、{問題}の{解決}((に{向ける:向け}て)){話す:話し}{合う:合い}を{始める:始め}た。 | The two countries began talks aimed at solving the problem.
+n2-093 | ni-mukete | {世界}に{向ける:向け}て、{日本}の{文化}を{紹介}する。 | We introduce Japanese culture to the world.
+n2-094 | wo-komete | {母}は{心}((を{込める:込め}て)){お弁当}を{作る:作っ}てくれた。 | My mother made my packed lunch with love.
+n2-095 | wo-komete | {感謝}の{気持ち}((を{込める:込め}て))、{先生}に{手紙}を{書く:書い}た。 | I wrote my teacher a letter full of gratitude.
+n2-096 | wo-komete | {平和}への{願い}を{込める:込め}て、{歌}を{歌う:歌っ}た。 | We sang a song carrying our wish for peace.
+n2-097 | wo-hajime | {両親}((をはじめ))、{多い:多く}の{人}が{応援}してくれた。 | My parents, and many others besides, supported me.
+n2-098 | wo-hajime | この{町}には、お{寺}((をはじめ))、{古い}{建物}が{多い}。 | This town has many old buildings, temples above all.
+n2-099 | wo-hajime | {東京}をはじめとする{大きな}{都市}では、{家賃}が{高い}。 | Rents are high in big cities, Tokyo above all.
+n2-100 | no-moto-de | {有名}な{先生}の{指導}((のもとで))、ピアノを{習う:習っ}た。 | I learned the piano under a famous teacher.
+n2-101 | no-moto-de | {青い}{空@そら}((のもとで))、{試合}が{行う:行わ}れた。 | The match was played under a blue sky.
+n2-102 | no-moto-de | {彼}は{高校}を{卒業}して、{親}のもとを{離れる:離れ}た。 | After finishing high school, he left his parents' home.
+n2-103 | ni-kakete-wa | {料理}((にかけては))、{母}は{誰}にも{負ける:負け}ない。 | When it comes to cooking, nobody beats my mother.
+n2-104 | ni-kakete-wa | {足}の{速い:速さ}((にかけては))、{彼}がクラスで{一番}だ。 | When it comes to running fast, he's the best in the class.
+n2-105 | ni-kakete-wa | {数学}にかけては、{兄}にかなう{人}はいない。 | When it comes to maths, nobody can match my brother.

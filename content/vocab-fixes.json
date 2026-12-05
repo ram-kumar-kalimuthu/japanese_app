@@ -170,7 +170,11 @@
   {"e": "ミリ", "r": "ミリ", "m": "millimetre; milli-", "lv": 2},
   {"e": "中国", "r": "ちゅうごく", "m": "China", "lv": 5},
   {"e": "韓国", "r": "かんこく", "m": "South Korea", "lv": 5},
-  {"e": "～向き", "r": "～むき", "m": "suitable for ~; facing ~ (南向き: facing south)", "lv": 3, "affix": 1}
+  {"e": "～向き", "r": "～むき", "m": "suitable for ~; facing ~ (南向き: facing south)", "lv": 3, "affix": 1},
+  {"e": "伴う", "r": "ともなう", "m": "to go with, to come with; to bring about", "lv": 2},
+  {"e": "反する", "r": "はんする", "m": "to go against, to be contrary to", "lv": 2},
+  {"e": "応える", "r": "こたえる", "m": "to respond to; to live up to (expectations)", "lv": 2},
+  {"e": "込める", "r": "こめる", "m": "to put (feelings) into; to load", "lv": 2}
  ],
  "kana": [
   "所為|せい", "唯|たった", "可愛そう|かわいそう", "お洒落|おしゃれ", "掻く|かく", "咥える|くわえる", "胡椒|こしょう", "鼠|ねずみ",

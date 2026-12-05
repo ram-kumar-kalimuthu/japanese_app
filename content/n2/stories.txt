@@ -1,0 +1,2 @@
+# N2 reading passages and listening dialogues (same format as content/n5/stories.txt).
+# Dialogues: A is the woman (main voice), B the man (second, lower voice).
