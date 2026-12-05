@@ -167,3 +167,66 @@ n2-165 | sei-ka | {気}のせいか、{彼}は{元気}がないように{見え�
 n2-166 | koto-ni | {残念}な((ことに))、{雨}で{試合}は{中止}になった。 | Unfortunately, the match was called off because of rain.
 n2-167 | koto-ni | {驚く:驚い}た((ことに))、{彼}はその{話}を{全部}{知る:知っ}ていた。 | To my surprise, he already knew the whole story.
 n2-168 | koto-ni | {嬉しい}ことに、{娘}が{大学}に{合格}した。 | To my delight, my daughter got into university.
+n2-169 | kagiri | {私}の{知る}(({限り}))、{彼}は{嘘}をついたことがない。 | As far as I know, he has never told a lie.
+n2-170 | kagiri | できる(({限り}))、お{手伝い}します。 | I'll help as much as I can.
+n2-171 | kagiri | {体}が{丈夫}な{限り}、{働く:働き}{続ける:続け}たい。 | As long as my body holds up, I want to keep working.
+n2-172 | nai-kagiri | {練習}しない(({限り}))、{上手}にはならない。 | Unless you practise, you won't get any better.
+n2-173 | nai-kagiri | {特別}な{理由}がない(({限り}))、{遅刻}は{認める:認め}られない。 | Unless there's a special reason, lateness won't be accepted.
+n2-174 | nai-kagiri | {雨}が{降る:降ら}ない{限り}、{試合}は{行う:行わ}れます。 | Unless it rains, the match will go ahead.
+n2-175 | nai-koto-niwa | {実際}に{見る:見}ない((ことには))、{何@なん}とも{言う:言え}ない。 | I can't say anything until I've actually seen it.
+n2-176 | nai-koto-niwa | {社長}が{来る:来:こ}ない((ことには))、{会議}を{始める:始め}られない。 | We can't start the meeting until the president arrives.
+n2-177 | nai-koto-niwa | {熱}が{下がる:下がら}ないことには、{退院}できない。 | You can't leave hospital until your fever goes down.
+n2-178 | to-shitara | もし{百}{万}{～円}あった((としたら))、{何@なに}に{使う:使い}ますか。 | Supposing you had a million yen, what would you spend it on?
+n2-179 | to-shitara | {生まれる:生まれ}{変わる}((としたら))、{鳥}になりたい。 | If I were born again, I'd like to be a bird.
+n2-180 | to-shitara | {彼}の{話}が{本当}だとすれば、{大変}なことになる。 | If what he says is true, we're in serious trouble.
+n2-181 | to-shite-mo | {今}からタクシーで{行く:行っ}た((としても))、{間に合う:間に合わ}ないだろう。 | Even if we took a taxi now, we probably wouldn't make it.
+n2-182 | to-shite-mo | {冗談}だった((としても))、そんなことを{言う}べきではない。 | Even if it was a joke, you shouldn't say things like that.
+n2-183 | to-shite-mo | {失敗}するとしても、やってみたい。 | Even if I fail, I want to give it a try.
+n2-184 | mono-nara | {戻る:戻れ}る((ものなら))、{学生}{時代}に{戻る:戻り}たい。 | If only I could, I'd go back to my student days.
+n2-185 | mono-nara | できる((ものなら))、{自分}の{店}を{持つ:持ち}たい。 | If I possibly could, I'd like to have my own shop.
+n2-186 | mono-nara | あの{先生}の{授業}に{遅刻}しようものなら、{大変}なことになる。 | If you're ever late for that teacher's class, you'll be in big trouble.
+n2-187 | ta-tokoro-de | {今}さら{謝る:謝っ}た((ところで))、{許す:許し}てもらえないだろう。 | Even if I apologise now, I doubt I'll be forgiven.
+n2-188 | ta-tokoro-de | いくら{考える:考え}た((ところで))、{答え}は{出る:出}ない。 | However much you think about it, you won't find an answer.
+n2-189 | ta-tokoro-de | {急ぐ:急い}だところで、もう{間に合う:間に合わ}ない。 | Even if we hurry, we won't make it now.
+n2-190 | ni-shite-mo | {忙しい}((にしても))、{電話}ぐらいできるでしょう。 | Even if you're busy, you could at least phone.
+n2-191 | ni-shite-mo | {冗談}((にしても))、それはひどすぎる。 | Even as a joke, that's going too far.
+n2-192 | ni-shite-mo | {参加}しないにしても、{返事}はしてください。 | Even if you're not taking part, please reply.
+n2-193 | ni-shiro | {行く}((にしろ)){行く:行か}ないにしろ、{明日}までに{連絡}してください。 | Whether you go or not, please let me know by tomorrow.
+n2-194 | ni-shiro | {肉}((にしろ)){魚}にしろ、{新鮮}なものを{選ぶ:選び}なさい。 | Whether it's meat or fish, choose something fresh.
+n2-195 | ni-shiro | {賛成}にせよ{反対}にせよ、{理由}を{説明}してください。 | Whether you're for or against it, please explain why.
+n2-196 | kurai-nara | あんな{人}と{結婚}する((くらいなら))、{一生}{一人}でいい。 | I'd rather stay single all my life than marry someone like that.
+n2-197 | kurai-nara | {途中}でやめる((くらいなら))、{最初}からやらないほうがいい。 | If you're going to give up halfway, you're better off not starting.
+n2-198 | kurai-nara | {後}で{後悔}するくらいなら、{今}{言う:言っ}たほうがいい。 | Better to say it now than to regret it later.
+n2-199 | mono-no | {高い}パソコンを{買う:買っ}た((ものの))、まだ{一度}も{使う:使っ}ていない。 | I bought an expensive computer, but I haven't used it even once.
+n2-200 | mono-no | {大学}を{卒業}した((ものの))、{仕事}が{見つかる:見つから}ない。 | I've graduated from university, but I can't find a job.
+n2-201 | mono-no | {頭}では{分かる:分かっ}ているものの、なかなかやめられない。 | I know it in my head, but I just can't stop.
+n2-202 | nagara-mo | この{部屋}は{狭い}((ながらも))、{明るい:明るく}て{住む:住み}やすい。 | Although this flat is small, it's bright and easy to live in.
+n2-203 | nagara-mo | {彼}は{悪い}と{知る:知り}((ながらも))、{嘘}をついてしまった。 | He knew it was wrong, but he told a lie anyway.
+n2-204 | nagara-mo | {残念}ながら、{明日}の{旅行}は{中止}になりました。 | Unfortunately, tomorrow's trip has been cancelled.
+n2-205 | tsutsu | {体}に{悪い}と{知る:知り}((つつも))、たばこがやめられない。 | I know it's bad for me, but I can't give up smoking.
+n2-206 | tsutsu | {早い:早く}{返事}をしなければと{思う:思い}((つつも))、{忙しい:忙しく}てできなかった。 | I kept meaning to reply soon, but I was too busy.
+n2-207 | tsutsu | {景色}を{楽しむ:楽しみ}つつ、ゆっくり{歩く:歩い}た。 | We walked slowly, enjoying the scenery.
+n2-208 | hanmen | インターネットは{便利}な(({反面}))、{危険}も{多い}。 | The internet is convenient, but it also has many dangers.
+n2-209 | hanmen | {都会}の{生活}は{楽しい}(({反面}))、{お金}がかかる。 | City life is fun, but it costs a lot.
+n2-210 | hanmen | {彼}は{厳しい}{反面}、{優しい}ところもある。 | He's strict, but he has a kind side too.
+n2-211 | ippou-de | {兄}は{外}で{遊ぶ}のが{好き}な(({一方}で))、{弟}は{本}ばかり{読む:読ん}でいる。 | My older brother loves playing outside, while my younger brother is always reading.
+n2-212 | ippou-de | {仕事}で{成功}する(({一方}で))、{家族}との{時間}は{減る:減っ}てしまった。 | While I did well at work, I lost time with my family.
+n2-213 | ippou-de | {子供}の{数@かず}が{減る}{一方}、お{年寄り}の{数@かず}は{増える:増え}ている。 | While the number of children is falling, the number of elderly people is rising.
+n2-214 | dokoroka | {雨}は{止む}((どころか))、ますます{強い:強く}なった。 | Far from stopping, the rain got even heavier.
+n2-215 | dokoroka | {薬}を{飲む:飲ん}だが、よくなる((どころか))、{熱}が{上がる:上がっ}てしまった。 | I took the medicine, but far from getting better, my fever went up.
+n2-216 | dokoroka | {漢字}どころか、ひらがなもまだ{読む:読め}ない。 | I can't even read hiragana yet, let alone kanji.
+n2-217 | dokoro-dewa-nai | {仕事}が{忙しい:忙しく}て、{旅行}((どころではない))。 | I'm so busy at work that a holiday is out of the question.
+n2-218 | dokoro-dewa-nai | {明日}は{試験}なので、{遊ぶ}((どころではない))。 | I've got an exam tomorrow, so this is no time for fun.
+n2-219 | dokoro-dewa-nai | {歯}が{痛い:痛く}て、{食事}どころではなかった。 | My tooth hurt so much that eating was out of the question.
+n2-220 | to-iu-yori | {今日}は{涼しい}((というより))、{寒い}くらいだ。 | Today it's not so much cool as cold.
+n2-221 | to-iu-yori | {彼}は{友達}((というより))、{家族}のような{存在}だ。 | He's less a friend than family to me.
+n2-222 | to-iu-yori | この{料理}は{辛い}というより、{痛い}。 | This dish isn't so much spicy as painful.
+n2-223 | to-ittemo | {料理}ができる((といっても))、{簡単}なものしか{作る:作れ}ない。 | I say I can cook, but I can only make simple things.
+n2-224 | to-ittemo | {旅行}((といっても))、{近く}の{温泉}に{行く}だけです。 | It's a trip of sorts, but we're only going to a hot spring nearby.
+n2-225 | to-ittemo | {社長}といっても、{小さな}{会社}です。 | I may be the president, but it's only a small company.
+n2-226 | kara-to-itte | {値段}が{高い}((からといって))、いいものだとは{限る:限ら}ない。 | Just because something is expensive doesn't mean it's good.
+n2-227 | kara-to-itte | {日本}{～人@じん}だ((からといって))、{敬語}が{上手}なわけではない。 | Being Japanese doesn't automatically make someone good at keigo.
+n2-228 | kara-to-itte | {嫌い}だからといって、{食べる:食べ}ないのはよくない。 | Refusing to eat something just because you don't like it isn't good.
+n2-229 | to-wa-kagiranai | {高い}{薬}がよく{効く}((とは{限る:限ら}ない))。 | Expensive medicine doesn't necessarily work better.
+n2-230 | to-wa-kagiranai | {有名}な{大学}を{出る:出}た{人}が{仕事}ができる((とは{限る:限ら}ない))。 | People from famous universities aren't necessarily good at their jobs.
+n2-231 | to-wa-kagiranai | {日本}に{住む:住ん}でいれば{日本語}が{上手}になるとは{限る:限ら}ない。 | Living in Japan doesn't necessarily make your Japanese good.

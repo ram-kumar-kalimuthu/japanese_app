@@ -444,3 +444,171 @@ meaning: (I find it) ~ that ... (the speaker's feeling first)
 form: Verb た + ことに · い-adj + ことに · な-adj な + ことに
 note: Puts the speaker's feeling about the news first: {残念}なことに、{試合}は{中止}になった; {驚く:驚い}たことに、{彼}は{全部}{知る:知っ}ていた. It takes feeling words such as {嬉しい}, {悲しい}, {驚く}, {困る}.
 choices: ことに, ことで, ものの, ばかりに
+
+# ---- conditions
+== kagiri
+title: ～{限り}
+meaning: as long as ~; as far as ~, as much as ~
+form: Verb dictionary / ている + {限り} · い-adj / な-adj な + {限り} · Noun である + {限り}
+note: (1) As long as a condition lasts: {体}が{丈夫}な{限り}、{働く:働き}{続ける:続け}たい. (2) To the limit of: できる{限り}{手伝う:手伝い}ます; {私}の{知る}{限り} (as far as I know).
+choices: {限り}, {最中}に, ばかりに, {次第}
+see: nai-kagiri
+
+== nai-kagiri
+title: ～ない{限り}
+meaning: unless ~
+form: Verb ない + {限り} · Noun でない + {限り}
+note: Unless the condition changes, the result won't either: {練習}しない{限り}、{上手}にはならない; {雨}が{降る:降ら}ない{限り}、{試合}は{行う:行わ}れる.
+choices: {限り}, うちに, とたんに, {次第}
+see: kagiri, nai-koto-niwa
+
+== nai-koto-niwa
+title: ～ないことには
+meaning: unless ~ (first), (nothing can happen)
+form: Verb ない + ことには · い-adj く + ないことには · な-adj / Noun で + ないことには
+note: Without this first step the next one can't happen, and the second half is negative: {実際}に{見る:見}ないことには、{何@なん}とも{言う:言え}ない. ない{限り} sets a lasting condition; ないことには says "first this, or nothing".
+choices: ことには, {上}で, とたんに, ついでに
+see: nai-kagiri
+
+== to-shitara
+title: ～としたら／～とすれば
+meaning: supposing ~, if ~ (were so)
+form: Plain form + としたら / とすれば · Noun (だ) + としたら
+note: Assumes something for the sake of argument, often something unlikely or not yet known: もし{百}{万}{～円}あったとしたら、{何@なに}に{使う:使い}ますか. It also draws a conclusion: {彼}の{話}が{本当}だとすれば、{大変}だ.
+choices: としたら, としても, からには, {以上}は
+see: to-shite-mo
+
+== to-shite-mo
+title: ～としても
+meaning: even if ~ (supposing it, it makes no difference)
+form: Plain form + としても · Noun (だ) + としても
+note: Even if we assume something, the result stays the same: {今}からタクシーで{行く:行っ}たとしても、{間に合う:間に合わ}ない. It is more hypothetical than ～ても.
+choices: としても, としたら, からには, ばかりに
+see: to-shitara, te-mo
+
+== mono-nara
+title: ～ものなら
+meaning: if (only) I could ~; if you dare ~ (there'll be trouble)
+form: Verb potential + ものなら · Verb volitional + ものなら
+note: (1) With a potential verb, a wish that's hard to fulfil: {戻る:戻れ}るものなら、{子供}のころに{戻る:戻り}たい. (2) With the volitional form, a warning: {遅刻}しようものなら、{先生}に{叱る:叱ら}れる.
+choices: ものなら, ものの, ものだから, ことに
+see: mono-no
+
+== ta-tokoro-de
+title: ～たところで
+meaning: even if ~ (it's no use)
+form: Verb た + ところで
+note: Even if you do it, it won't help; the second half is negative or says it doesn't matter: {今}さら{謝る:謝っ}たところで、{許す:許し}てもらえないだろう. Often with いくら or {今}さら.
+choices: ところで, ところに, とたんに, からには
+see: ta-tokoro, tokoro-ni
+
+== ni-shite-mo
+title: ～にしても／～にしろ／～にせよ
+meaning: even if ~, granted ~ (but still)
+form: Plain form / Noun + にしても · にしろ, にせよ (more formal)
+note: Accepts something but still objects or adds a condition: {忙しい}にしても、{電話}ぐらいできるでしょう; {冗談}にしても、ひどすぎる.
+choices: にしても, にとっても, にかけても, によっても
+see: ni-shiro, to-shite-mo
+
+== ni-shiro
+title: ～にしろ～にしろ／～にせよ～にせよ
+meaning: whether ~ or ~ (either way)
+form: Plain form / Noun + にしろ + Plain form / Noun + にしろ
+note: Whichever of two things is true, the conclusion is the same: {行く}にしろ{行く:行か}ないにしろ、{連絡}してください; {肉}にしろ{魚}にしろ、{新鮮}なものがいい.
+choices: にしろ, にしては, にとって, にかけて
+see: ni-shite-mo
+
+== kurai-nara
+title: ～くらいなら
+meaning: rather than ~ (I'd sooner ...)
+form: Verb dictionary + くらいなら (ぐらいなら)
+note: The first option is so bad that anything is better, and the second half often has ほうがいい or ～たい: あんな{人}と{結婚}するくらいなら、{一生}{一人}でいい.
+choices: くらいなら, ところで, からには, ものなら
+
+# ---- contrast and concession
+== mono-no
+title: ～ものの
+meaning: although ~ (the expected result doesn't follow)
+form: Plain form + ものの · な-adj な + ものの
+note: Admits the first fact, then says something falls short: {買う:買っ}たものの、まだ{一度}も{使う:使っ}ていない. Written style; in speech, けど.
+choices: ものの, ものなら, ものだから, ことに
+see: mono-nara
+
+== nagara-mo
+title: ～ながら(も)
+meaning: although ~, while ~ (contrast)
+form: Verb ます stem + ながら(も) · い-adj + ながら(も) · な-adj / Noun + ながら(も)
+note: Two facts that seem to clash: この{部屋}は{狭い}ながらも{住む:住み}やすい; {悪い}と{知る:知り}ながら (knowing full well). {残念}ながら (unfortunately) is a set phrase. It differs from the ながら of two actions at once.
+choices: ながらも, ものなら, とたんに, ばかりか
+see: tsutsu, mono-no
+
+== tsutsu
+title: ～つつ(も)
+meaning: although ~ (つつも); while ~ing (つつ, written)
+form: Verb ます stem + つつ(も)
+note: (1) つつも, "although", often with regret: {体}に{悪い}と{知る:知り}つつも、たばこがやめられない. (2) つつ, a written-style ながら for two actions at once: {景色}を{楽しむ:楽しみ}つつ{歩く:歩い}た. Don't confuse it with つつある (in the process of).
+choices: つつも, つつある, {次第}, たて
+see: nagara-mo, tsutsu-aru
+
+== hanmen
+title: ～{反面}
+meaning: but on the other hand ~ (the same thing has two sides)
+form: Plain form + {反面} · な-adj な / である + {反面} · Noun である + {反面}
+note: One thing has two opposite sides: {便利}な{反面}、{危険}も{多い}; {楽しい}{反面}、{大変}なことも{多い}. {一方}(で) can also set two different things side by side.
+choices: {反面}, {上}に, {以上}, {限り}
+see: ippou-de
+
+== ippou-de
+title: ～{一方}(で)
+meaning: while ~, on the other hand ~
+form: Plain form + {一方}(で) · な-adj な / である + {一方}(で) · Noun である + {一方}(で)
+note: Sets two facts side by side, two sides of one thing or two different things: {兄}は{外}で{遊ぶ}のが{好き}な{一方}で、{弟}は{本}ばかり{読む:読ん}でいる. Don't confuse it with {一方}だ (keeps ~ing).
+choices: {一方}で, {上}に, {以上}, {限り}
+see: hanmen, ippou-da
+
+== dokoroka
+title: ～どころか
+meaning: far from ~ (the opposite); let alone ~
+form: Plain form + どころか · な-adj / Noun + どころか
+note: Strongly denies the first idea and says the reality is very different, often the opposite: {雨}は{止む}どころか、ますます{強い:強く}なった. Also "let alone": {漢字}どころか、ひらがなも{読む:読め}ない.
+choices: どころか, ばかりか, ものの, はもちろん
+see: dokoro-dewa-nai, bakari-ka
+
+== dokoro-dewa-nai
+title: ～どころではない
+meaning: this is no time for ~, ~ is out of the question
+form: Verb dictionary + どころではない · Noun + どころではない
+note: The situation makes something impossible even to think about: {仕事}が{忙しい:忙しく}て{旅行}どころではない; {明日}は{試験}なので{遊ぶ}どころではない.
+choices: どころではない, ことはない, わけではない, ばかりではない
+see: dokoroka
+
+== to-iu-yori
+title: ～というより
+meaning: rather than ~ (it's more accurate to say ...)
+form: Plain form / Noun + というより
+note: Replaces a description with a better one, often with むしろ: {今日}は{涼しい}というより{寒い}; {彼}は{友達}というより{家族}だ.
+choices: というより, というと, というのは, ということは
+see: to-iu-no-wa
+
+== to-ittemo
+title: ～といっても
+meaning: although I say ~ (it isn't much)
+form: Plain form / Noun + といっても
+note: Corrects what someone might imagine from your words: {料理}ができるといっても、{簡単}なものだけです; {旅行}といっても、{近く}の{温泉}に{行く}だけです.
+choices: といっても, ということは, というと, とすれば
+
+== kara-to-itte
+title: ～からといって
+meaning: just because ~ (it doesn't follow that ...)
+form: Plain form + からといって
+note: Rejects a too-quick conclusion; the second half is negative, often ～わけではない or ～とは{限る:限ら}ない: {高い}からといって、いいものだとは{限る:限ら}ない.
+choices: からといって, からには, からこそ, ばかりに
+see: to-wa-kagiranai, wake-dewa-nai
+
+== to-wa-kagiranai
+title: ～とは{限る:限ら}ない
+meaning: not necessarily ~
+form: Plain form + とは{限る:限ら}ない · {必ずしも}～とは{限る:限ら}ない
+note: A general belief has exceptions: {高い}ものがいいとは{限る:限ら}ない. Often with {必ずしも} or からといって.
+choices: とは{限る:限ら}ない, わけがない, に{違いない}, はずだ
+see: kanarazu-shimo, kara-to-itte
