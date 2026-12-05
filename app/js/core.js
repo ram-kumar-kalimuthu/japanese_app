@@ -42,6 +42,7 @@ export async function loadData(progress) {
   for (const k of kanji) D.kByChar.set(k.c, k);
   for (const s of n5.sentences) D.sent.set(s.id, s);
   for (const g of n5.grammar) D.grammar.set(g.id, g);
+  if (migrateIds(S)) persist();
 }
 export const wordsAt = lv => D.vocab.filter(v => v.lv === lv);
 export const kanjiAt = lv => D.kanji.filter(k => k.lv === lv);
@@ -61,7 +62,18 @@ export function save() {
   clearTimeout(saveT); saveT = setTimeout(() => sync.push(), 2500);
   listeners.forEach(f => f());
 }
-export function replaceStore(obj) { S = Object.assign(blank(), obj); S.settings = Object.assign(blank().settings, obj.settings || {}); save(); }
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+export function replaceStore(obj) { S = Object.assign(blank(), obj); S.settings = Object.assign(blank().settings, obj.settings || {}); migrateIds(S); save(); }
+// A word renamed or merged in a data update keeps its progress: meta.idmap maps old ids to current ones.
+export function migrateIds(st) {
+  let n = 0;
+  for (const [old, cur] of Object.entries(D.meta.idmap || {})) {
+    const r = st.items[old]; if (!r) continue;
+    const c = st.items[cur]; if (!c || (r.t || 0) > (c.t || 0)) st.items[cur] = r;
+    delete st.items[old]; n++;
+  }
+  return n;
+}
 export function mergeStores(a, b) { // per-item: keep the record touched last; days: keep the larger counts
   const out = Object.assign(blank(), a, { items: { ...a.items }, days: { ...a.days }, gram: { ...a.gram }, stories: { ...a.stories } });
   for (const [k, v] of Object.entries(b.items || {})) if (!out.items[k] || (v.t || 0) > (out.items[k].t || 0)) out.items[k] = v;
@@ -83,7 +95,7 @@ export const sync = {
       this.doc = db.collection('data/users/' + id).doc('progress');
       const snap = await Promise.race([this.doc.get(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 10000))]);
       const remote = snap && (typeof snap.data === 'function' ? snap.data() : snap);
-      if (remote && remote.v) { S = mergeStores(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } listeners.forEach(f => f()); }
+      if (remote && remote.v) { S = mergeStores(S, remote); migrateIds(S); persist(); listeners.forEach(f => f()); }
       this.state = 'synced'; await this.push();
     } catch (e) { this.doc = null; this.state = 'local'; }
   },

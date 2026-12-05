@@ -1,254 +1,245 @@
 {
- "_note": "Curated corrections on top of the community JLPT list. Each entry is applied by the build and reported. match = expression|reading in the source list.",
- "set": [
-  {
-   "match": "在る|ある",
-   "set": {
-    "e": "ある",
-    "m": "to be, to exist (things); to have",
-    "alt": [
-     "在る",
-     "有る"
-    ]
-   }
-  },
-  {
-   "match": "居る|いる",
-   "set": {
-    "e": "いる",
-    "m": "to be, to exist (people, animals)",
-    "alt": [
-     "居る"
-    ]
-   }
-  },
-  {
-   "match": "御飯|ごはん",
-   "set": {
-    "e": "ご飯",
-    "alt": [
-     "御飯"
-    ]
-   }
-  },
-  {
-   "match": "朝御飯|あさごはん",
-   "set": {
-    "e": "朝ご飯",
-    "alt": [
-     "朝御飯"
-    ]
-   }
-  },
-  {
-   "match": "昼御飯|ひるごはん",
-   "set": {
-    "e": "昼ご飯",
-    "alt": [
-     "昼御飯"
-    ]
-   }
-  },
-  {
-   "match": "晩御飯|ばんごはん",
-   "set": {
-    "e": "晩ご飯",
-    "alt": [
-     "晩御飯"
-    ]
-   }
-  },
-  {
-   "match": "終る|おわる",
-   "set": {
-    "e": "終わる",
-    "alt": [
-     "終る"
-    ]
-   }
-  },
-  {
-   "match": "曲る|まがる",
-   "set": {
-    "e": "曲がる",
-    "alt": [
-     "曲る"
-    ]
-   }
-  },
-  {
-   "match": "下さい|ください",
-   "set": {
-    "e": "ください",
-    "alt": [
-     "下さい"
-    ]
-   }
-  },
-  {
-   "match": "沢山|たくさん",
-   "set": {
-    "e": "たくさん",
-    "alt": [
-     "沢山"
-    ]
-   }
-  },
-  {
-   "match": "綺麗|きれい",
-   "set": {
-    "e": "きれい",
-    "alt": [
-     "綺麗"
-    ]
-   }
-  },
-  {
-   "match": "余り|あまり",
-   "set": {
-    "e": "あまり",
-    "alt": [
-     "余り"
-    ]
-   }
-  },
-  {
-   "match": "美味しい|おいしい",
-   "set": {
-    "e": "おいしい",
-    "alt": [
-     "美味しい"
-    ]
-   }
-  },
-  {
-   "match": "伯父|おじさん",
-   "set": {
-    "e": "おじさん",
-    "alt": [
-     "伯父さん",
-     "叔父さん"
-    ]
-   }
-  },
-  {
-   "match": "伯母さん|おばさん",
-   "set": {
-    "e": "おばさん",
-    "alt": [
-     "伯母さん",
-     "叔母さん"
-    ]
-   }
-  },
-  {
-   "match": "～時|～とき",
-   "set": {
-    "e": "時",
-    "r": "とき",
-    "m": "time, when ~",
-    "affix": 0
-   }
-  },
-  {
-   "match": "何|なん",
-   "set": {
-    "ralt": [
-     "なに"
-    ],
-    "m": "what"
-   }
-  },
-  {
-   "match": "毎月|まいげつ",
-   "set": {
-    "ralt": [
-     "まいつき"
-    ]
-   }
-  },
-  {
-   "match": "毎年|まいねん",
-   "set": {
-    "ralt": [
-     "まいとし"
-    ]
-   }
-  },
-  {
-   "match": "方|ほう",
-   "set": {
-    "lv": 5,
-    "m": "direction; side; (comparison) the ~ one"
-   }
-  },
-  {
-   "match": "日本|にほん",
-   "set": {
-    "lv": 5,
-    "m": "Japan"
-   }
-  },
-  {
-   "match": "ありがとう|ありがとう",
-   "set": {
-    "lv": 5
-   }
-  },
-  {
-   "match": "おはよう|おはよう",
-   "set": {
-    "lv": 5,
-    "m": "good morning"
-   }
-  }
- ],
+ "_note": "Curated corrections on top of the community JLPT list, applied by tools/build.py in this order: drop, set, add, kana, merge. Every entry names a word by its key in the source list (expression|reading as first listed there), never by a spelling a fix gave it. kana: the word is normally written in kana; the kanji spelling is kept as an alternative. merge: the same word listed twice; the dropped entry's spellings, readings and easier level move to the kept one, and so does saved progress. prefer: the default reading when content writes an expression that has several.",
  "drop": [
-  "有る|ある",
-  "日本|にっぽん"
+  "有る|ある", "日本|にっぽん", "蒸す|ふす"
+ ],
+ "set": [
+  {"match": "在る|ある", "set": {"e": "ある", "m": "to be, to exist (things); to have", "alt": ["在る", "有る"]}},
+  {"match": "居る|いる", "set": {"e": "いる", "m": "to be, to exist (people, animals)", "alt": ["居る"]}},
+  {"match": "御飯|ごはん", "set": {"e": "ご飯", "alt": ["御飯"]}},
+  {"match": "朝御飯|あさごはん", "set": {"e": "朝ご飯", "alt": ["朝御飯"]}},
+  {"match": "昼御飯|ひるごはん", "set": {"e": "昼ご飯", "alt": ["昼御飯"]}},
+  {"match": "晩御飯|ばんごはん", "set": {"e": "晩ご飯", "alt": ["晩御飯"]}},
+  {"match": "終る|おわる", "set": {"e": "終わる", "alt": ["終る"]}},
+  {"match": "曲る|まがる", "set": {"e": "曲がる", "alt": ["曲る"]}},
+  {"match": "下さい|ください", "set": {"e": "ください", "alt": ["下さい"]}},
+  {"match": "沢山|たくさん", "set": {"e": "たくさん", "alt": ["沢山"]}},
+  {"match": "綺麗|きれい", "set": {"e": "きれい", "alt": ["綺麗"]}},
+  {"match": "余り|あまり", "set": {"e": "あまり", "alt": ["余り"]}},
+  {"match": "美味しい|おいしい", "set": {"e": "おいしい", "alt": ["美味しい"]}},
+  {"match": "伯父|おじさん", "set": {"e": "おじさん", "alt": ["伯父さん", "叔父さん"]}},
+  {"match": "伯母さん|おばさん", "set": {"e": "おばさん", "alt": ["伯母さん", "叔母さん"]}},
+  {"match": "～時|～とき", "set": {"e": "時", "r": "とき", "m": "time, when ~", "affix": 0}},
+  {"match": "何|なん", "set": {"ralt": ["なに"], "m": "what"}},
+  {"match": "毎月|まいげつ", "set": {"ralt": ["まいつき"]}},
+  {"match": "毎年|まいねん", "set": {"ralt": ["まいとし"]}},
+  {"match": "方|ほう", "set": {"lv": 5, "m": "direction; side; (comparison) the ~ one"}},
+  {"match": "日本|にほん", "set": {"lv": 5, "m": "Japan"}},
+  {"match": "ありがとう|ありがとう", "set": {"lv": 5}},
+  {"match": "おはよう|おはよう", "set": {"lv": 5, "m": "good morning"}},
+  {"match": "こんにちは|こんにちは", "set": {"lv": 5, "m": "hello, good afternoon"}},
+  {"match": "ごめんなさい|ごめんなさい", "set": {"lv": 5, "m": "I'm sorry"}},
+  {"match": "いただきます|いただきます", "set": {"lv": 5, "m": "said before eating (lit. \"I humbly receive\")"}},
+  {"match": "どうぞよろしく|どうぞよろしく", "set": {"lv": 5, "m": "nice to meet you; please treat me well"}},
+  {"match": "こんばんは|こんばんは", "set": {"lv": 5, "m": "good evening"}},
+  {"match": "さようなら|さようなら", "set": {"lv": 5, "m": "goodbye"}},
+  {"match": "はじめまして|はじめまして", "set": {"lv": 5, "m": "nice to meet you (first meeting)"}},
+  {"match": "ただいま|ただいま", "set": {"lv": 5, "m": "I'm home"}},
+  {"match": "いってきます|いってきます", "set": {"lv": 5, "m": "I'm off, see you later (said when leaving home)"}},
+  {"match": "ごちそうさま|ごちそうさま", "set": {"lv": 5, "m": "thank you for the meal (said after eating)"}},
+  {"match": "お願いします|おねがいします", "set": {"lv": 5, "m": "please (when asking for something)"}},
+  {"match": "おめでとう|おめでとう", "set": {"lv": 4, "m": "congratulations"}},
+  {"match": "いらっしゃい|いらっしゃい", "set": {"lv": 4, "m": "welcome; come in"}},
+  {"match": "四|よん", "set": {"lv": 5}},
+  {"match": "より|より", "set": {"lv": 5, "m": "than (comparison); from (formal)"}},
+  {"match": "当り|あたり", "set": {"e": "当たり", "alt": ["当り"]}},
+  {"match": "下す|おろす", "set": {"e": "下ろす", "alt": ["下す"]}},
+  {"match": "代る|かわる", "set": {"e": "代わる", "alt": ["代る"]}},
+  {"match": "付合う|つきあう", "set": {"e": "付き合う", "alt": ["付合う"]}},
+  {"match": "年寄|としより", "set": {"e": "年寄り", "alt": ["年寄"]}},
+  {"match": "支払|しはらい", "set": {"e": "支払い", "alt": ["支払"]}},
+  {"match": "見掛ける|みかける", "set": {"e": "見かける", "alt": ["見掛ける"]}},
+  {"match": "祭|まつり", "set": {"e": "祭り", "alt": ["祭"]}},
+  {"match": "釣|つり", "set": {"e": "釣り", "alt": ["釣"]}},
+  {"match": "お目に掛かる|おめにかかる", "set": {"e": "お目にかかる", "alt": ["お目に掛かる"], "m": "to meet (humble)"}},
+  {"match": "来|らい～", "set": {"e": "来～", "affix": 1}},
+  {"match": "反る|かえる", "set": {"r": "そる", "m": "to warp, to bend (backwards)"}},
+  {"match": "或|ある", "set": {"e": "或る", "alt": ["或"], "m": "a certain ~, some ~"}},
+  {"match": "堅|かたい", "set": {"e": "固い", "alt": [], "m": "hard, solid; firm, tight"}},
+  {"match": "硬い|かたい", "set": {"m": "hard (material), stiff"}},
+  {"match": "堅い|かたい", "set": {"m": "firm, steady, reliable; strict"}},
+  {"match": "間隔|かんかく", "set": {"m": "interval, space between"}},
+  {"match": "指す|さす", "set": {"m": "to point (at), to indicate"}},
+  {"match": "法|ほう", "set": {"m": "law; method"}},
+  {"match": "度|たび", "set": {"m": "time, occasion; every time"}},
+  {"match": "得意|とくい", "set": {"m": "one's strong point, good at; pride"}},
+  {"match": "いずれ|いずれ", "set": {"m": "eventually, sooner or later; which (of them)"}},
+  {"match": "納める|おさめる", "set": {"m": "to pay (tax), to supply; to put away"}},
+  {"match": "収める|おさめる", "set": {"m": "to obtain, to achieve; to put away, to store"}},
+  {"match": "ちょうだい|ちょうだい", "set": {"m": "please give me (casual); to receive (humble)"}},
+  {"match": "素|もと", "set": {"m": "origin, source; base"}},
+  {"match": "盛り|さかり", "set": {"m": "peak, height, prime"}},
+  {"match": "湧く|わく", "set": {"m": "to gush out, to spring up; to arise (a feeling)"}},
+  {"match": "カード|カード", "set": {"m": "card"}},
+  {"match": "グランド|グランド", "set": {"m": "(sports) ground, field"}},
+  {"match": "トン|トン", "set": {"m": "ton (1,000 kg)"}},
+  {"match": "ロケット|ロケット", "set": {"m": "rocket"}},
+  {"match": "パイプ|パイプ", "set": {"m": "pipe"}},
+  {"match": "ただ|ただ", "set": {"m": "free of charge; only, merely"}},
+  {"match": "偶|たま", "set": {"m": "occasional, rare"}},
+  {"match": "お元気で|おげんきで", "set": {"m": "take care (farewell)"}},
+  {"match": "～女|～じょ", "set": {"m": "~ daughter (as in 長女, eldest daughter)"}},
+  {"match": "～勝|～しょう", "set": {"m": "~ wins (counter)"}},
+  {"match": "女～|じょ～", "set": {"m": "female ~"}},
+  {"match": "勝手に|かってに", "set": {"m": "without permission, as one pleases"}},
+  {"match": "塩辛|しおから", "set": {"m": "salted fish entrails (shiokara)"}},
+  {"match": "～きる|～きる", "set": {"m": "to do completely, to finish ~ing"}},
+  {"match": "コレクション|コレクション", "set": {"m": "collection"}},
+  {"match": "コンセント|コンセント", "set": {"m": "power outlet"}},
+  {"match": "錆|さび", "set": {"m": "rust"}},
+  {"match": "鈍い|のろい", "set": {"m": "slow, sluggish"}},
+  {"match": "御免|ごめん", "set": {"m": "sorry, excuse me (casual); (~はごめんだ) no thanks", "lv": 4}},
+  {"match": "みじめ|みじめ", "set": {"m": "miserable, wretched"}},
+  {"match": "みじめ|みじめ", "set": {"alt": ["惨め"]}},
+  {"match": "組合せ|くみあわせ", "set": {"e": "組み合わせ", "alt": ["組合せ"]}},
+  {"match": "打合せ|うちあわせ", "set": {"e": "打ち合わせ", "alt": ["打合せ"]}},
+  {"match": "落し物|おとしもの", "set": {"e": "落とし物", "alt": ["落し物"]}},
+  {"match": "塵紙|ちりがみ", "set": {"e": "ちり紙", "alt": ["塵紙"]}},
+  {"match": "浮ぶ|うかぶ", "set": {"e": "浮かぶ", "alt": ["浮ぶ"]}},
+  {"match": "坊っちゃん|ぼっちゃん", "set": {"e": "坊ちゃん", "alt": ["坊っちゃん"]}},
+  {"match": "受取|うけとり", "set": {"e": "受け取り", "alt": ["受取"]}},
+  {"match": "書取|かきとり", "set": {"e": "書き取り", "alt": ["書取"]}},
+  {"match": "人差指|ひとさしゆび", "set": {"e": "人差し指", "alt": ["人差指"]}},
+  {"match": "係わる|かかわる", "set": {"e": "関わる", "alt": ["係わる"]}},
+  {"match": "引算|ひきざん", "set": {"e": "引き算", "alt": ["引算"]}},
+  {"match": "割算|わりざん", "set": {"e": "割り算", "alt": ["割算"]}},
+  {"match": "落着く|おちつく", "set": {"e": "落ち着く", "alt": ["落着く"]}},
+  {"match": "振舞う|ふるまう", "set": {"e": "振る舞う", "alt": ["振舞う"]}},
+  {"match": "捕える|とらえる", "set": {"e": "捕らえる", "alt": ["捕える"]}},
+  {"match": "溜息|ためいき", "set": {"e": "ため息", "alt": ["溜息"]}},
+  {"match": "御無沙汰|ごぶさた", "set": {"e": "ご無沙汰", "alt": ["御無沙汰"]}},
+  {"match": "見詰める|みつめる", "set": {"e": "見つめる", "alt": ["見詰める"]}},
+  {"match": "思い掛けない|おもいがけない", "set": {"e": "思いがけない", "alt": ["思い掛けない"]}},
+  {"match": "話し掛ける|はなしかける", "set": {"e": "話しかける", "alt": ["話し掛ける"]}},
+  {"match": "呼び掛ける|よびかける", "set": {"e": "呼びかける", "alt": ["呼び掛ける"]}},
+  {"match": "通り掛かる|とおりかかる", "set": {"e": "通りかかる", "alt": ["通り掛かる"]}},
+  {"match": "引っ掛かる|ひっかかる", "set": {"e": "引っかかる", "alt": ["引っ掛かる"]}},
+  {"match": "お出掛け|おでかけ", "set": {"e": "お出かけ", "alt": ["お出掛け"]}},
+  {"match": "見掛け|みかけ", "set": {"e": "見かけ", "alt": ["見掛け"]}},
+  {"match": "引っ繰り返す|ひっくりかえす", "set": {"e": "ひっくり返す", "alt": ["引っ繰り返す"]}},
+  {"match": "引っ繰り返る|ひっくりかえる", "set": {"e": "ひっくり返る", "alt": ["引っ繰り返る"]}},
+  {"match": "面倒臭い|めんどうくさい", "set": {"e": "面倒くさい", "alt": ["面倒臭い"]}},
+  {"match": "紙屑|かみくず", "set": {"e": "紙くず", "alt": ["紙屑"]}},
+  {"match": "逆様|さかさま", "set": {"e": "逆さま", "alt": ["逆様"]}},
+  {"match": "先程|さきほど", "set": {"e": "先ほど", "alt": ["先程"]}},
+  {"match": "瓶詰|びんづめ", "set": {"e": "瓶詰め", "alt": ["瓶詰"]}},
+  {"match": "田ぼ|たんぼ", "set": {"e": "田んぼ", "alt": []}},
+  {"match": "目覚し|めざまし", "set": {"e": "目覚まし", "alt": ["目覚し"], "m": "alarm clock; waking up"}},
+  {"match": "御覧|ごらん", "set": {"e": "ご覧", "alt": ["御覧"], "m": "(honorific) look, see; try (~てごらん)"}},
+  {"match": "引受る|ひきうける", "set": {"e": "引き受ける", "alt": ["引受ける"]}},
+  {"match": "タイア|タイア", "set": {"e": "タイヤ", "r": "タイヤ", "m": "tyre, tire"}},
+  {"match": "レクリェーション|レクリェーション", "set": {"e": "レクリエーション", "r": "レクリエーション"}}
  ],
  "add": [
-  {
-   "e": "日本語",
-   "r": "にほんご",
-   "m": "Japanese (language)",
-   "lv": 5
-  },
-  {
-   "e": "東京",
-   "r": "とうきょう",
-   "m": "Tokyo",
-   "lv": 5
-  },
-  {
-   "e": "すみません",
-   "r": "すみません",
-   "m": "excuse me; I'm sorry",
-   "lv": 5
-  }
+  {"e": "日本語", "r": "にほんご", "m": "Japanese (language)", "lv": 5},
+  {"e": "東京", "r": "とうきょう", "m": "Tokyo", "lv": 5},
+  {"e": "すみません", "r": "すみません", "m": "excuse me; I'm sorry", "lv": 5}
+ ],
+ "kana": [
+  "所為|せい", "唯|たった", "可愛そう|かわいそう", "お洒落|おしゃれ", "掻く|かく", "咥える|くわえる", "胡椒|こしょう", "鼠|ねずみ",
+  "癌|がん", "茹でる|ゆでる", "炒める|いためる", "繋がる|つながる", "繋ぐ|つなぐ", "繋げる|つなげる", "掴む|つかむ", "叩く|たたく",
+  "騙す|だます", "覗く|のぞく", "吠える|ほえる", "埃|ほこり", "捲る|めくる", "紐|ひも", "諺|ことわざ", "溜まる|たまる",
+  "溜める|ためる", "揃う|そろう", "揃える|そろえる", "兎|うさぎ", "寧ろ|むしろ", "尤も|もっとも", "遂に|ついに", "偶々|たまたま",
+  "滅多に|めったに", "精々|せいぜい", "お喋り|おしゃべり", "僅か|わずか", "偶|たま", "大凡|おおよそ", "呑気|のんき", "洒落|しゃれ",
+  "余所|よそ", "傾らか|なだらか", "台詞|せりふ", "呆れる|あきれる", "剃刀|かみそり", "飢饉|ききん", "囁く|ささやく", "匙|さじ",
+  "錆|さび", "錆びる|さびる", "狡い|ずるい", "剃る|そる", "繋がり|つながり", "吊る|つる", "吊す|つるす", "睨む|にらむ",
+  "捩る|ねじる", "卑怯|ひきょう", "箒|ほうき", "揉む|もむ", "梯子|はしご", "流石|さすが", "明明後日|しあさって", "一昨昨日|さきおととい",
+  "有難い|ありがたい", "算盤|そろばん", "物凄い|ものすごい", "鈍い|のろい", "謎謎|なぞなぞ", "撫でる|なでる", "俄|にわか", "糊|のり",
+  "秤|はかり", "襖|ふすま", "凹む|へこむ", "稀|まれ", "儲かる|もうかる", "儲ける|もうける", "漸く|ようやく", "煉瓦|れんが",
+  "御免|ごめん"
+ ],
+ "merge": [
+  {"drop": "本当|ほんと", "into": "本当|ほんとう"},
+  {"drop": "只|ただ", "into": "ただ|ただ"},
+  {"drop": "唯|ただ", "into": "ただ|ただ"},
+  {"drop": "清む|すむ", "into": "澄む|すむ"},
+  {"drop": "塵|ごみ", "into": "ごみ|ごみ"},
+  {"drop": "濠|ほり", "into": "堀|ほり"},
+  {"drop": "碗|わん", "into": "椀|わん"},
+  {"drop": "頬|ほほ", "into": "頬|ほお"},
+  {"drop": "従姉妹|いとこ", "into": "従兄弟|いとこ", "m": "cousin"},
+  {"drop": "為る|する", "into": "する|する"},
+  {"drop": "為る|なる", "into": "なる|なる"},
+  {"drop": "角|すみ", "into": "隅|すみ"},
+  {"drop": "被る|かぶる", "into": "かぶる|かぶる"},
+  {"drop": "たしか|たしか", "into": "確か|たしか"},
+  {"drop": "円|まる", "into": "丸|まる"},
+  {"drop": "出合い|であい", "into": "出会い|であい"},
+  {"drop": "あらわす|あらわす", "into": "著す|あらわす"},
+  {"drop": "知合い|しりあい", "into": "知り合い|しりあい"},
+  {"drop": "引越し|ひっこし", "into": "引っ越し|ひっこし"},
+  {"drop": "押える|おさえる", "into": "押さえる|おさえる", "m": "to hold down, to press down; to restrain; to get hold of"},
+  {"drop": "すくなくとも|すくなくとも", "into": "少なくとも|すくなくとも"},
+  {"drop": "交ざる|まざる", "into": "混ざる|まざる"},
+  {"drop": "まざる|まざる", "into": "混ざる|まざる"},
+  {"drop": "交じる|まじる", "into": "混じる|まじる"},
+  {"drop": "まじる|まじる", "into": "混じる|まじる"},
+  {"drop": "交ぜる|まぜる", "into": "混ぜる|まぜる"},
+  {"drop": "まぜる|まぜる", "into": "混ぜる|まぜる"},
+  {"drop": "つうか|つうか", "into": "通貨|つうか"},
+  {"drop": "こくせき|こくせき", "into": "国籍|こくせき"},
+  {"drop": "ふくめる|ふくめる", "into": "含める|ふくめる"},
+  {"drop": "かたづく|かたづく", "into": "片付く|かたづく"},
+  {"drop": "よごす|よごす", "into": "汚す|よごす"},
+  {"drop": "もやす|もやす", "into": "燃やす|もやす"},
+  {"drop": "まく|まく", "into": "巻く|まく"},
+  {"drop": "中味|なかみ", "into": "中身|なかみ"},
+  {"drop": "放れる|はなれる", "into": "離れる|はなれる"},
+  {"drop": "馴れる|なれる", "into": "慣れる|なれる", "m": "to get used to, to grow accustomed to"},
+  {"drop": "馴らす|ならす", "into": "慣らす|ならす", "m": "to accustom; to tame"},
+  {"drop": "大分|だいぶん", "into": "大分|だいぶ"},
+  {"drop": "存ずる|ぞんずる", "into": "存じる|ぞんじる"},
+  {"drop": "生意気な|なまいきな", "into": "生意気|なまいき"},
+  {"drop": "思いっ切り|おもいっきり", "into": "思いっきり|おもいっきり"},
+  {"drop": "伯父さん|おじさん", "into": "伯父|おじさん"},
+  {"drop": "叔父さん|おじさん", "into": "伯父|おじさん"},
+  {"drop": "小父さん|おじさん", "into": "伯父|おじさん"},
+  {"drop": "小母さん|おばさん", "into": "伯母さん|おばさん"},
+  {"drop": "叔母|おば", "into": "伯母|おば", "m": "aunt (one's own)"},
+  {"drop": "叔父|おじ", "into": "伯父|おじ", "m": "uncle (one's own)"},
+  {"drop": "かたかな|かたかな", "into": "片仮名|かたかな"},
+  {"drop": "しめる|しめる", "into": "湿る|しめる"},
+  {"drop": "炒る|いる", "into": "煎る|いる", "m": "to roast, to parch"},
+  {"drop": "慶ぶ|よろこぶ", "into": "喜ぶ|よろこぶ"},
+  {"drop": "切っ掛け|きっかけ", "into": "きっかけ|きっかけ", "m": "chance, start, cue, motive, trigger"},
+  {"drop": "日日|ひにち", "into": "日にち|ひにち"},
+  {"drop": "間も無く|まもなく", "into": "間もなく|まもなく"},
+  {"drop": "手ごろ|てごろ", "into": "手頃|てごろ", "m": "handy; reasonable (price), moderate"},
+  {"drop": "話合い|はなしあい", "into": "話し合い|はなしあい"},
+  {"drop": "売行き|うれゆき", "into": "売れ行き|うれゆき"},
+  {"drop": "出入口|でいりぐち", "into": "出入り口|でいりぐち"},
+  {"drop": "売上|うりあげ", "into": "売り上げ|うりあげ"},
+  {"drop": "引分け|ひきわけ", "into": "引き分け|ひきわけ"},
+  {"drop": "始めに|はじめに", "into": "初めに|はじめに"},
+  {"drop": "適確|てきかく", "into": "的確|てきかく"},
+  {"drop": "かしょ|かしょ", "into": "箇所|かしょ"},
+  {"drop": "陽射|ひざし", "into": "日差し|ひざし"},
+  {"drop": "ひゃっかじてん|ひゃっかじてん", "into": "百科事典|ひゃっかじてん"},
+  {"drop": "卒直|そっちょく", "into": "率直|そっちょく"},
+  {"drop": "果して|はたして", "into": "果たして|はたして"},
+  {"drop": "附属|ふぞく", "into": "付属|ふぞく"},
+  {"drop": "締切|しめきり", "into": "締め切り|しめきり"},
+  {"drop": "規準|きじゅん", "into": "基準|きじゅん"},
+  {"drop": "あみもの|あみもの", "into": "編み物|あみもの"},
+  {"drop": "寝巻|ねまき", "into": "寝間着|ねまき"},
+  {"drop": "古里|ふるさと", "into": "故郷|ふるさと"},
+  {"drop": "かけざん|かけざん", "into": "掛け算|かけざん"},
+  {"drop": "湯飲|ゆのみ", "into": "湯飲み|ゆのみ"},
+  {"drop": "腰掛|こしかけ", "into": "腰掛け|こしかけ"},
+  {"drop": "萎む|しぼむ", "into": "しぼむ|しぼむ"},
+  {"drop": "躓く|つまずく", "into": "つまずく|つまずく"},
+  {"drop": "剥す|はがす", "into": "剥がす|はがす"},
+  {"drop": "凭れる|もたれる", "into": "もたれる|もたれる"},
+  {"drop": "惨めな|みじめな", "into": "みじめ|みじめ"},
+  {"drop": "なにしろ|なにしろ", "into": "何しろ|なにしろ", "m": "in any case, at any rate, anyway"},
+  {"drop": "乗換|のりかえ", "into": "乗り換え|のりかえ", "m": "transfer (trains, buses)"},
+  {"drop": "跨ぐ|またぐ", "into": "またぐ|またぐ", "m": "to step over, to straddle"},
+  {"drop": "喧しい|やかましい", "into": "やかましい|やかましい", "m": "noisy, loud; fussy, strict"}
  ],
  "prefer": {
-  "私": "わたし",
-  "明日": "あした",
-  "今日": "きょう",
-  "上": "うえ",
-  "後": "あと",
-  "魚": "さかな",
-  "九": "きゅう",
-  "四": "よん",
-  "開く": "あく",
-  "辛い": "からい",
-  "方": "ほう",
-  "中": "なか",
-  "外": "そと",
-  "～人": "にん",
-  "～月": "がつ",
-  "～日": "にち",
-  "～中": "じゅう",
-  "明後日": "あさって",
-  "一昨日": "おととい",
-  "角": "かど",
-  "～時": "じ",
-  "夜": "よる"
+  "私": "わたし", "明日": "あした", "今日": "きょう", "上": "うえ", "後": "あと", "魚": "さかな",
+  "九": "きゅう", "四": "よん", "開く": "あく", "辛い": "からい", "方": "ほう", "中": "なか",
+  "外": "そと", "～人": "にん", "～月": "がつ", "～日": "にち", "～中": "じゅう", "明後日": "あさって",
+  "一昨日": "おととい", "角": "かど", "～時": "じ", "夜": "よる"
  }
 }

@@ -47,7 +47,7 @@ def load_vocab():
             if key in out:
                 out[key]['lv'] = max(out[key]['lv'], lv)  # keep the easiest level
                 continue
-            ent = dict(e=e0, r=r0, m=mean, lv=lv, alt=ex[1:], ralt=rds[1:])
+            ent = dict(e=e0, r=r0, m=mean, lv=lv, alt=ex[1:], ralt=rds[1:], src=key)
             if suru: ent['suru'] = 1
             if e0.startswith('～') or e0.endswith('～'): ent['affix'] = 1
             if re.match(r'^\(?to ', mean.lower()): ent['verb'] = 1
@@ -55,6 +55,8 @@ def load_vocab():
     return out
 
 vocab = load_vocab()
+# Fixes always name an entry by its key in the source list (expression|reading as first listed there),
+# never by a spelling a fix gave it, and they are applied in this order: drop, set, add, kana, merge.
 fixes = json.load(open(os.path.join(ROOT, 'content/vocab-fixes.json'), encoding='utf-8'))
 for k in fixes['drop']:
     if vocab.pop(k, None) is None: err(f'fixes: drop target {k} not found')
@@ -66,13 +68,38 @@ for f in fixes['set']:
 for a in fixes['add']:
     k = f'{a["e"]}|{a["r"]}'
     if k in vocab: err(f'fixes: add {k} already exists'); continue
-    vocab[k] = dict(a, alt=[], ralt=[])
+    vocab[k] = dict(a, alt=a.get('alt', []), ralt=a.get('ralt', []), src=k)
+for k in fixes.get('kana', []):  # usually written in kana: show the kana, keep the kanji spelling as an alternative
+    v = vocab.get(k)
+    if not v: err(f'fixes: kana target {k} not found'); continue
+    if not has_kanji(v['e']): err(f'fixes: kana target {k} is already written in kana'); continue
+    v['alt'] = [v['e']] + [a for a in v['alt'] if a != v['e']]
+    v['e'] = v['r']
+merged = []
+for mg in fixes.get('merge', []):  # the same word listed twice: keep one entry, carry spellings, readings and the easier level over
+    d, t = vocab.get(mg['drop']), vocab.get(mg['into'])
+    if not d or not t or d is t: err(f'fixes: merge {mg["drop"]} -> {mg["into"]}: entry not found'); continue
+    vocab.pop(mg['drop'])
+    same_r = d['r'] == t['r'] or d['r'] in t['ralt']
+    if mg.get('alt', True) and same_r:
+        for s in [d['e']] + d['alt']:
+            if has_kanji(s) and s != t['e'] and s not in t['alt']: t['alt'].append(s)
+    if d['e'] == t['e'] and not same_r: t['ralt'].append(d['r'])
+    t['lv'] = max(t['lv'], d['lv'])
+    if d.get('suru'): t['suru'] = 1
+    for k in ('m', 'lv'):
+        if k in mg: t[k] = mg[k]
+    merged.append((d, t))
 V = []
-seen_ids = {}
+seen_ids, seen_er = {}, {}
 for v in vocab.values():
-    v['id'] = wid(v['e'], v['r'])
+    # ids come from the source key, so later spelling fixes never orphan anyone's progress
+    v['id'] = wid(*v['src'].split('|', 1))
     if v['id'] in seen_ids: err(f'vocab id collision {v["e"]} / {seen_ids[v["id"]]["e"]}')
     seen_ids[v['id']] = v
+    er = v['e'] + '|' + v['r']
+    if er in seen_er: err(f'vocab: {er} is listed twice ({v["src"]}, {seen_er[er]["src"]}); merge them in vocab-fixes.json')
+    seen_er[er] = v
     if not is_kana(v['r']): err(f'vocab {v["e"]}: reading {v["r"]} is not kana')
     # gloss keys: used at runtime so two words with the same meaning are never offered as wrong answers for each other
     g = []
@@ -81,6 +108,16 @@ for v in vocab.values():
         if p and p not in g: g.append(p)
     v['g'] = g[:4]
     V.append(v)
+# Old ids -> current ids, applied to saved progress by the app. Before 2026-12 an id was made from the entry's
+# spelling and reading after fixes; a merged entry's progress moves to the entry it was merged into.
+IDMAP = {}
+for v in V:
+    old = wid(v['e'], v['r'])
+    if old != v['id'] and old not in seen_ids: IDMAP[old] = v['id']
+for d, t in merged:
+    if t['src'] not in vocab: err(f'fixes: merge target {t["src"]} was itself merged away; merge into the final entry'); continue
+    for old in (wid(*d['src'].split('|', 1)), wid(d['e'], d['r'])):
+        if old not in seen_ids: IDMAP[old] = t['id']
 by_expr = collections.defaultdict(list)
 for v in V:
     by_expr[v['e']].append(v)
@@ -90,6 +127,10 @@ AMBIG = {e for e, vs in by_expr.items() if len({x['r'] for x in vs}) > 1 or any(
 
 # ---------------------------------------------------------------- kanji
 kd = json.load(open(KANJI, encoding='utf-8'))
+kfix = json.load(open(os.path.join(ROOT, 'content/kanji-fixes.json'), encoding='utf-8'))
+for ch, lv in kfix['level'].items():
+    if ch not in kd: err(f'kanji-fixes: {ch} not in kanjidic'); continue
+    kd[ch]['jlpt_new'] = lv
 K = {}
 for ch, d in kd.items():
     if d.get('jlpt_new') in (2, 3, 4, 5):
@@ -106,7 +147,7 @@ for v in V:
         warn(f'vocab level: {v["e"]} is N{v["lv"]} but uses N{v["klv"]} kanji (shown with furigana in auto mode)')
 
 for ch, k in K.items():
-    ex = [v for v in V if ch in v['e'] and not v.get('affix')]
+    ex = [v for v in V if ch in v['e'] and not v.get('affix')] or [v for v in V if ch in v['e']]  # counters like 冊 only appear in ～冊
     ex.sort(key=lambda v: (-(v['klv'] >= k['lv']), -v['lv'], len(v['e'])))
     k['ex'] = [v['id'] for v in ex[:6]]
     if not k['ex']: warn(f'kanji {ch} (N{k["lv"]}) has no example word in the vocab list')
@@ -156,6 +197,13 @@ def word_token(body, level, where):
         reading = sread
     elif surf == e:
         reading = r
+    elif has_kanji(e) and is_kana(surf):
+        # a kanji word written in kana (こと for 事, わかります for 分かる): it must still start with the word's kana stem
+        i = len(e)
+        while i > 0 and not KRE.match(e[i - 1]): i -= 1
+        stem_r = r[:len(r) - (len(e) - i)] if i < len(e) else r
+        if not kata2hira(surf).startswith(stem_r): err(f'{where}: "{surf}" does not look like a form of {e} ({r})'); return None
+        reading = surf
     else:
         # dictionary form e/r -> conjugated surface: strip okurigana, keep the stem reading
         i = len(e)
@@ -322,6 +370,7 @@ meta = dict(
     vocab={f'N{l}': counts[l] for l in (5, 4, 3, 2)}, kanji={f'N{l}': kcounts[l] for l in (5, 4, 3, 2)},
     content={'N5': dict(grammar=len(L5['grammar']), sentences=len(L5['sentences']), stories=len(L5['stories']))},
     checks=dict(errors=len(errors), warnings=len(warns), free_ruby=sum(free_ruby.values())),
+    idmap=IDMAP,
     licenses=[
         'Vocabulary: open-anki-jlpt-decks by Jamie Sinclair (MIT), based on JLPT lists by Jonathan Waller, tanos.co.uk (CC BY). JLPT has published no official word lists since 2010, so levels are community estimates.',
         'Kanji: KANJIDIC2 by the Electronic Dictionary Research and Development Group, CC BY-SA 4.0, via kanji-data by David Gouveia. The kanji data file is shared under CC BY-SA 4.0.',
