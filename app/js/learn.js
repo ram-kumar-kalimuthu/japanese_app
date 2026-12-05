@@ -2,6 +2,8 @@ import { alive, D, S, $, $$, esc, content, tts, stt, tokensHTML, playBtn, toast,
 import { particleRound, buildRound, chipsOf } from './games.js';
 
 const view = () => $('#view');
+// a story linked from another level still opens (ids are unique across levels)
+const findStory = (id, kind) => Object.values(D.lv).flatMap(c => c.stories).find(s => s.id === id && s.kind === kind);
 function lvContent() { const lv = S.settings.level; const c = content(lv); return { c: c || content(5), real: !!c, lv }; }
 const fallbackNote = (real, lv, what) => real ? '' : `<p class="note">N${lv} ${what} are not written yet, so this shows N5. Words and kanji for N${lv} are complete in Flashcards, Games and the Dictionary.</p>`;
 const line = (ln, i) => `<div class="ln"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${playBtn(`data-say="${i}"`)}<div><div class="sent jp">${ln.sp ? `<span class="sp ${ln.sp}">${ln.sp}</span>` : ''}${tokensHTML(ln.t)}</div><div class="en">${esc(ln.en)}</div></div></div></div>`;
@@ -72,7 +74,7 @@ function questions(st, root, after) {
   });
 }
 export function viewReading(arg) {
-  const { c } = lvContent(); const st = c.stories.find(s => s.id === arg && s.kind === 'reading');
+  const st = findStory(arg, 'reading');
   if (!st) return storyList('reading', 'Reading', 'Short passages. Tap any word for its entry; furigana follows your setting.');
   view().innerHTML = `<section class="band story" id="rv"><a class="btn small" href="#reading">← All readings</a>
     <div class="spread" style="margin-top:14px"><div><h1 class="jp">${tokensHTML(st.title)}</h1><p class="mute">${esc(st.en)}</p></div><div class="row"><button class="btn small" id="entog"></button><button class="btn small" id="all">Read aloud</button></div></div>
@@ -86,7 +88,7 @@ export function viewReading(arg) {
 // ------------------------------------------------------------------ listening
 export function viewListening(arg) {
   if (arg === 'quick') return quick();
-  const { c } = lvContent(); const st = c.stories.find(s => s.id === arg && s.kind === 'listening');
+  const st = findStory(arg, 'listening');
   if (!st) return storyList('listening', 'Listening', 'Listen first, answer, then read the script. Two voices play the two speakers where your device has them.');
   let stop = false;
   view().innerHTML = `<section class="band story" id="lv"><a class="btn small" href="#listening">← All dialogues</a>

@@ -143,7 +143,8 @@
   {"match": "～通り|～とおり", "set": {"lv": 3, "m": "as ~, just as ~ (予定通り: as planned); ~ Street", "ralt": ["～どおり"]}},
   {"match": "通り|とおり", "set": {"m": "street, road; way (この通り: like this)"}},
   {"match": "ついで|ついで", "set": {"lv": 3, "m": "opportunity, occasion (ついでに: while you are at it)"}},
-  {"match": "振り|ふり", "set": {"m": "pretence, show (～ふりをする: pretend to ~); manner"}}
+  {"match": "振り|ふり", "set": {"m": "pretence, show (～ふりをする: pretend to ~); manner"}},
+  {"match": "気を付ける|きをつける", "set": {"e": "気をつける", "alt": ["気を付ける"], "lv": 4, "m": "to be careful, to watch out"}}
  ],
  "add": [
   {"e": "日本語", "r": "にほんご", "m": "Japanese (language)", "lv": 5},

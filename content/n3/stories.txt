@@ -1,1 +1,165 @@
 # N3 reading passages and listening dialogues (same format as content/n5/stories.txt).
+# Dialogues: A is the woman (main voice), B the man (second, lower voice).
+
+== r-country-life
+kind: reading
+title: {田舎}の{生活}
+en: Country life
+- {去年}の{春}、{仕事}で{東京}から{小さな}{町}に{引っ越す:引っ越し}た。 | Last spring I moved from Tokyo to a small town for work.
+- {初め}は{不安}だった。{店}は{少ない}し、バスも{一}{～時間}に{一度}しか{来る:来:こ}ない。 | At first I was uneasy. There are few shops, and the bus only comes once an hour.
+- でも、{住む:住ん}でいるうちに、この{町}が{好き}になってきた。 | But the longer I've lived here, the more I've come to like this town.
+- {東京}に{比べる:比べ}て{物価}が{安い}し、{空気}もきれいだ。 | Compared with Tokyo, things are cheaper and the air is clean.
+- {近所}の{人}たちもとても{親切}だ。 | The neighbours are very kind too.
+- {引っ越す:引っ越し}てきたばかりのころ、{隣}のおばあさんが{野菜}をたくさんくれた。 | Just after I moved in, the old lady next door gave me lots of vegetables.
+- その{代わり}に、{今}は{私}がおばあさんにパソコンの{使う:使い}{方@かた}を{教える:教え}ている。 | In return, I now teach her how to use a computer.
+- {不便}なこともあるが、もう{東京}に{戻る:戻り}たいとは{思う:思わ}ない。 | There are some inconveniences, but I no longer want to go back to Tokyo.
+q: この{人}はどうして{引っ越す:引っ越し}ましたか。 | Why did this person move? | {東京}が{嫌い}だったから / *{仕事}のため / {家族}がいるから
+q: この{町}について、{正しい}のはどれですか。 | Which is true about the town? | *{東京}より{物価}が{安い} / {店}が{多い} / バスがよく{来る}
+q: この{人}は{隣}のおばあさんに{何@なに}をしていますか。 | What does this person do for the old lady next door? | {野菜}をあげている / *パソコンの{使う:使い}{方@かた}を{教える:教え}ている / {料理}を{作る:作っ}ている
+
+== r-rubbish
+kind: reading
+title: ごみの{出す:出し}{方@かた}が{変わる:変わり}ます
+en: Changes to rubbish collection
+- マンションの{皆さん}へ | To everyone in the building
+- {来月}から、ごみを{出す}{日@ひ}が{変わる}ことになりました。 | From next month, the rubbish collection days are changing.
+- {燃える}ごみは、{月曜日}と{木曜日}の{朝}に{出す:出し}てください。 | Put out burnable rubbish on Monday and Thursday mornings.
+- {瓶}と{缶}は{水曜日}です。{中}を{洗う:洗っ}てから{出す:出し}てください。 | Bottles and cans go out on Wednesdays. Rinse them out first.
+- {古い}{新聞}や{雑誌}は、{毎週}{土曜日}に{集める:集め}ます。 | Old newspapers and magazines are collected every Saturday.
+- ごみは{朝}{八}{～時}までに{出す:出し}てください。{前}の{日@ひ}の{夜}に{出す}ことはできません。 | Put rubbish out by 8 a.m. You can't put it out the night before.
+- カラスに{食べる:食べ}られないように、{必ず}ネットをかけてください。 | Be sure to cover it with the net so the crows can't get at it.
+- {分かる:分から}ないことがあれば、{事務所}に{聞く:聞い}てください。 | If anything is unclear, please ask at the office.
+q: {瓶}はいつ{出す:出し}ますか。 | When do bottles go out? | {月曜日} / *{水曜日} / {土曜日}
+q: ごみを{出す}{時間}について、{正しい}のはどれですか。 | Which is true about when to put rubbish out? | {前}の{日@ひ}の{夜}に{出す:出し}てもいい / *{朝}{八}{～時}までに{出す} / {昼}までに{出す:出せ}ばいい
+q: {瓶}や{缶}を{出す}{前}に、{何@なに}をしなければなりませんか。 | What must you do before putting out bottles and cans? | *{中}を{洗う} / {事務所}に{持つ:持っ}ていく / {袋}に{入れる}
+
+== r-class-notice
+kind: reading
+title: {授業}のお{知らせ}
+en: A note about class
+- {日本語}クラスの{皆さん} | To everyone in the Japanese class,
+- {来週}の{金曜日}の{授業}について、お{知らせる:知らせ}します。 | Here is some news about next Friday's class.
+- {私}に{急}な{用事}ができたため、{金曜日}の{授業}は{休み}になりました。 | Something urgent has come up for me, so Friday's class is cancelled.
+- その{代わり}に、{次}の{月曜日}の{午後}{三}{～時}から{授業}をすることになりました。 | Instead, we will have class next Monday from 3 p.m.
+- {教室}はいつもと{同じ}です。 | The classroom is the same as usual.
+- {月曜日}までに、{宿題}の{作文}を{書く:書い}ておいてください。 | Please have your essay homework written by Monday.
+- {月曜日}に{来る:来:こ}られない{人}は、{金曜日}までにメールで{連絡}してください。 | If you can't come on Monday, please let me know by email by Friday.
+- {作文}は、{月曜日}より{前}に{出す:出し}てもかまいません。 | You may hand in your essay before Monday.
+q: {金曜日}の{授業}はどうなりますか。 | What happens to Friday's class? | *{休み}になる / {教室}が{変わる} / {午前}になる
+q: {月曜日}の{授業}は{何@なん}{～時}からですか。 | What time does Monday's class start? | {一}{～時} / *{三}{～時} / {五}{～時}
+q: {月曜日}に{来る:来:こ}られない{人}は、どうしなければなりませんか。 | What must people who can't come on Monday do? | {作文}を{早い:早く}{出す} / *{金曜日}までにメールで{連絡}する / {金曜日}の{授業}に{来る}
+
+== r-smartphones
+kind: reading
+title: スマートフォンと{私}たち
+en: Smartphones and us
+- {最近}、{電車}の{中}で{本}を{読む:読ん}でいる{人}をあまり{見る:見}なくなった。 | Lately I rarely see people reading books on the train.
+- みんなスマートフォンを{見る:見}ている。 | Everyone is looking at their smartphone.
+- スマートフォンのおかげで、{生活}はとても{便利}になった。 | Thanks to smartphones, life has become very convenient.
+- {知る:知り}たいことはすぐに{調べる:調べ}られるし、{遠く}に{住む:住ん}でいる{家族}とも{顔}を{見る:見}ながら{話す:話せ}る。 | You can look up anything right away, and you can talk face to face with family who live far away.
+- しかし、スマートフォンのせいで{困る}ことも{起こる:起こっ}ている。 | But smartphones are also causing problems.
+- {夜}{遅い:遅く}までスマートフォンを{見る:見}ていて、{寝る:寝}られなくなる{人}が{増える:増え}ているそうだ。 | Apparently more and more people look at their phones late into the night and then can't sleep.
+- また、{歩く:歩き}ながら{使う:使っ}ていて、{事故}に{遭う}{人}もいる。 | Some people even have accidents because they use them while walking.
+- {便利}なものだからこそ、{使う:使い}{方@かた}に{気をつける:気をつけ}なければならないと{思う}。 | Precisely because they're so convenient, I think we have to be careful how we use them.
+q: {最近}、{電車}の{中}でよく{見る}のはどんな{人}ですか。 | Who do you often see on trains lately? | {本}を{読む:読ん}でいる{人} / *スマートフォンを{見る:見}ている{人} / {寝る:寝}ている{人}
+q: スマートフォンのせいで{起こる:起こっ}ていることはどれですか。 | Which problem is caused by smartphones? | {家族}と{話す:話さ}なくなった / *{夜}{寝る:寝}られない{人}が{増える:増え}た / {本}が{売れる:売れ}なくなった
+q: この{文}を{書く:書い}た{人}が{一番}{言う:言い}たいことは{何@なん}ですか。 | What is the writer's main point? | スマートフォンは{使う:使わ}ない{方}がいい / *{便利}だからこそ、{使う:使い}{方@かた}に{気をつける:気をつけ}るべきだ / もっと{本}を{読む}べきだ
+
+== r-grandmother
+kind: reading
+title: {祖母}のカレー
+en: My grandmother's curry
+- {子供}のころ、{夏休み}になると、よく{田舎}の{祖母}の{家}に{泊まる:泊まり}に{行く:行っ}たものだ。 | As a child, I would often go and stay at my grandmother's house in the country in the summer holidays.
+- {祖母}は{料理}が{上手}で、{特に}カレーは{何@なに}よりおいしかった。 | My grandmother was a good cook, and her curry was the best thing of all.
+- {大人}になって、{自分}でもあの{味}を{作る:作っ}てみたくなった。 | Now that I'm grown up, I've wanted to make that taste myself.
+- そこで{去年}の{夏}、{祖母}に{作る:作り}{方@かた}を{教える:教え}てもらった。 | So last summer I had my grandmother teach me how to make it.
+- ところが、{言う:言わ}れた{～通り@とおり}に{作る:作っ}たのに、なぜか{同じ}{味}にならない。 | But even though I made it exactly as I was told, somehow it doesn't taste the same.
+- {祖母}は{笑う:笑っ}て、「{料理}は{何@なん}{～度}も{作る:作っ}ているうちに{上手}になるものだよ」と{言う:言っ}た。 | My grandmother laughed and said, "You get good at cooking by making things over and over."
+- それから、{毎週}{日曜日}にカレーを{作る}ようにしている。 | Since then I've made a point of making curry every Sunday.
+- {最近}、やっと{祖母}の{味}に{近い:近く}なってきた{気}がする。 | Lately I feel I'm finally getting close to my grandmother's taste.
+q: {子供}のころ、{夏休み}に{何@なに}をしましたか。 | What did the writer do in the summer holidays as a child? | *{祖母}の{家}に{泊まる:泊まり}に{行く:行っ}た / {祖母}に{料理}を{習う:習っ}た / {毎日}カレーを{作る:作っ}た
+q: {祖母}に{教える:教え}てもらって{作る:作っ}たカレーはどうでしたか。 | How did the curry turn out when made the way grandmother taught? | {祖母}のカレーと{同じ}{味}だった / *{祖母}のカレーと{同じ}{味}にならなかった / {祖母}のカレーよりおいしかった
+q: この{人}は{今}、{何@なに}をしていますか。 | What does the writer do now? | *{毎週}カレーを{作る:作っ}ている / {毎週}{祖母}に{会う:会い}に{行く:行っ}ている / {料理}{教室}に{通う:通っ}ている
+
+== l-office
+kind: listening
+title: {会社}で
+en: At the office
+B: ちょっといいですか。{明日}の{会議}の{書類}のことなんですが。 | Have you got a moment? It's about the papers for tomorrow's meeting.
+A: はい、{何@なん}でしょうか。 | Yes, what is it?
+B: {部長}に{見せる}{前}に、{一度}{読む:読ん}でもらえませんか。 | Could you read them through once before I show them to the department head?
+A: いいですよ。でも{今}、メールを{書く:書い}ている{最中}なので、それが{終わる:終わっ}てからでもいいですか。 | Sure. But I'm in the middle of writing an email. Is it OK once that's done?
+B: もちろんです。それから、{会議室}の{予約}もお{願い}できますか。 | Of course. And could you also book the meeting room?
+A: {何@なん}{～時}からですか。 | From what time?
+B: {十}{～時}からです。{十}{～人@にん}ぐらい{来る:来:き}ます。 | From ten. About ten people are coming.
+A: {分かる:分かり}ました。じゃ、メールを{送る:送っ}たらすぐ{予約}して、それから{書類}を{読む:読み}ますね。 | Got it. Right after I send the email I'll book the room, and then I'll read the papers.
+B: {助かる:助かり}ます。{書類}は{机}の{上}に{置く:置い}ておきます。 | That's a big help. I'll leave the papers on your desk.
+q: {女}の{人}はこの{後}、まず{何@なに}をしますか。 | What will the woman do first? | *メールを{送る} / {書類}を{読む} / {会議室}を{予約}する
+q: {会議}には{何@なん}{～人@にん}ぐらい{来る:来:き}ますか。 | About how many people will come to the meeting? | {五}{～人@にん} / *{十}{～人@にん} / {十}{五}{～人@にん}
+q: {書類}はどこに{置く:置き}ますか。 | Where will the papers be left? | *{机}の{上} / {会議室} / {部長}の{部屋}
+
+== l-rainy-sunday
+kind: listening
+title: {雨}の{日曜日}
+en: A rainy Sunday
+A: {天気予報}によると、{日曜日}は{朝}から{雨}が{降る}らしいよ。 | According to the forecast, it's going to rain from Sunday morning.
+B: えっ、{本当}? {山}に{登る}つもりだったのに。 | What, really? I was planning to climb a mountain.
+A: {雨}の{中}を{登る}のは{危ない}よ。{別}の{日@ひ}にしたら? | Climbing in the rain is dangerous. Why not another day?
+B: そうだね。じゃ、{代わり}に{映画}でも{見る:見}に{行く:行か}ない? | Fair enough. Then shall we go and see a film instead?
+A: いいね。{見る:見}たい{映画}があるの。{駅}の{前}の{映画館}でやってるよ。 | Good idea. There's a film I want to see. It's on at the cinema in front of the station.
+B: {何@なん}{～時}から? | What time?
+A: ちょっと{待つ:待っ}て。……{一}{～時}と{五}{～時}だって。 | Hang on... One o'clock and five o'clock, it says.
+B: じゃ、{一}{～時}のにしよう。その{前}に{昼ご飯}を{食べる:食べ}ようよ。 | Let's go to the one o'clock, then. And let's have lunch before it.
+A: うん。じゃ、{十}{二}{～時}に{駅}で{会う:会お}う。 | OK. Let's meet at the station at twelve.
+q: {男}の{人}は{初め}、{日曜日}に{何@なに}をするつもりでしたか。 | What was the man first planning to do on Sunday? | {映画}を{見る} / *{山}に{登る} / {昼ご飯}を{作る}
+q: {二人}は{何@なん}{～時}の{映画}を{見る:見}ますか。 | Which showing will they see? | {十}{二}{～時} / *{一}{～時} / {五}{～時}
+q: {二人}は{何@なん}{～時}に、どこで{会う:会い}ますか。 | When and where will they meet? | {一}{～時}に{映画館}で / *{十}{二}{～時}に{駅}で / {十}{二}{～時}に{映画館}で
+
+== l-lost-bag
+kind: listening
+title: {忘れ物}
+en: Lost property
+A: どうしましたか。 | What's the matter?
+B: すみません。{電車}の{中}にかばんを{忘れる:忘れ}てしまったんです。 | Excuse me. I left my bag on the train.
+A: {何@なん}{～時}ごろの{電車}ですか。 | Which train was it, about what time?
+B: {九@く}{～時}{半}ごろ、この{駅}で{降りる:降り}ました。 | I got off at this station at about half past nine.
+A: どんなかばんですか。 | What kind of bag is it?
+B: {黒い:黒く}て{大きい}かばんです。{形}は{丸い}です。 | It's a big black bag. It's round.
+A: {中}には{何@なに}が{入る:入っ}ていますか。 | What's inside?
+B: {財布}は{持つ:持っ}ているんですが、{仕事}の{書類}と{傘}が{入る:入っ}ています。 | I've got my wallet on me, but my work papers and an umbrella are in it.
+A: ちょっと{待つ:待っ}てください。{調べる:調べ}てみます。……ありました。これですか。 | Just a moment, I'll check... Here it is. Is this it?
+B: あ、それです。よかった。 | Oh, that's it. What a relief.
+q: {男}の{人}のかばんはどれですか。 | Which is the man's bag? | *{黒い:黒く}て{大きい}かばん / {黒い:黒く}て{小さい}かばん / {白い:白く}て{大きい}かばん
+q: かばんの{中}に{入る:入っ}ていないものはどれですか。 | What is NOT in the bag? | {書類} / {傘} / *{財布}
+q: {男}の{人}は{何@なん}{～時}ごろ{電車}を{降りる:降り}ましたか。 | About what time did the man get off the train? | *{九@く}{～時}{半}ごろ / {十}{～時}ごろ / {八}{～時}{半}ごろ
+
+== l-flat
+kind: listening
+title: {部屋}を{探す}
+en: Looking for a flat
+A: どんな{部屋}をお{探す:探し}ですか。 | What sort of flat are you looking for?
+B: {駅}から{近い}{部屋}がいいんですが、{家賃}はあまり{高い:高く}ないほうがいいです。 | I'd like one near the station, but not too expensive.
+A: こちらはいかがですか。{駅}から{歩く:歩い}て{五}{～分}で、{南}{～向き}の{明るい}{部屋}です。 | How about this one? It's five minutes' walk from the station, and it's a bright, south-facing room.
+B: いいですね。でも、{家賃}が{少し}{高い}ですね。 | Nice. But the rent is a bit high.
+A: では、こちらはどうでしょう。{駅}から{遠い}{代わり}に、{家賃}がずいぶん{安い}んです。{部屋}も{広い}ですよ。 | Then how about this one? It's far from the station, but the rent is much cheaper. And it's roomy.
+B: {駅}からどのくらいかかりますか。 | How long does it take from the station?
+A: {歩く}と{少し}{遠い}ですが、{自転車}なら{十}{五}{～分}ぐらいです。 | It's a bit far on foot, but about fifteen minutes by bike.
+B: {自転車}は{持つ:持っ}ているし、{毎日}の{運動}にもなるから、こちらにします。 | I've got a bike, and it'll be good daily exercise, so I'll take this one.
+q: {男}の{人}はどちらの{部屋}に{決める:決め}ましたか。 | Which flat did the man choose? | {駅}に{近い}{部屋} / *{駅}から{遠い}{部屋} / {家賃}が{高い}{部屋}
+q: {男}の{人}が{選ぶ:選ん}だ{部屋}について、{正しい}のはどれですか。 | Which is true about the flat the man chose? | *{家賃}が{安い:安く}て{広い} / {南}{～向き}で{明るい} / {駅}から{歩く:歩い}て{五}{～分}
+q: どうしてその{部屋}に{決める:決め}ましたか。 | Why did he choose it? | {駅}に{近い}から / *{自転車}があって、{運動}にもなるから / {明るい}から
+
+== l-late
+kind: listening
+title: {遅刻}
+en: Late for work
+A: {今日}はずいぶん{遅い:遅かっ}たですね。{何@なに}かあったんですか。 | You were very late today. Did something happen?
+B: すみません。{事故}のせいで、{電車}が{一}{～時間}も{止まる:止まっ}てしまったんです。 | I'm sorry. Because of an accident, the train was stopped for a whole hour.
+A: それは{大変}でしたね。でも、{遅れる:遅れ}るときは{必ず}{連絡}してくださいね。みんな{心配}していましたよ。 | That sounds awful. But when you're going to be late, please be sure to let us know. Everyone was worried.
+B: {電話}しようとしたんですが、{電車}が{込む:込ん}でいて、かけられなかったんです。 | I tried to phone, but the train was so crowded I couldn't.
+B: でも、{連絡}しなかったわけではないんです。メールは{送る:送っ}たんですが……。 | But it's not that I didn't get in touch. I did send an email...
+A: あ、{本当}だ。{来る:来:き}ていますね。{気付く:気付き}ませんでした。ごめんなさい。 | Oh, you're right. It's here. I didn't notice. Sorry.
+B: いいえ。これからは、{電話}もするようにします。 | Not at all. From now on I'll make sure to phone as well.
+q: {男}の{人}はどうして{遅れる:遅れ}ましたか。 | Why was the man late? | {寝坊}したから / *{事故}で{電車}が{止まる:止まっ}たから / {道}が{込む:込ん}でいたから
+q: {男}の{人}はどうやって{連絡}しましたか。 | How did the man get in touch? | {電話}をかけた / *メールを{送る:送っ}た / {連絡}しなかった
+q: {男}の{人}はこれから{何@なに}をするようにしますか。 | What will the man make sure to do from now on? | *{電話}もする / {早い:早く}{家}を{出る} / {電車}に{乗る:乗ら}ない

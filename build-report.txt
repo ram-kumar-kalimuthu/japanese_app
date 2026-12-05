@@ -101,7 +101,7 @@ EXTRA WORDS USED (content/extra-words.tsv)
 
 
 KANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)
-傘 x10  嫌 x7  邪 x7  暑 x6  泣 x6  授 x5  暖 x5  故 x5  撮 x4  嘘 x4  誰 x4  阪 x3  鍵 x3  価 x3  描 x3  結 x3  眼 x2  鏡 x2  暇 x2  誕 x2  鉛 x2  隣 x2  呂 x2  嬉 x2  佐 x2  藤 x2  環 x2  健 x2  康 x2  玄 x2  士 x2  壊 x2  褒 x1  狭 x1  趣 x1  頑 x1  張 x1  々 x1  携 x1  節 x1  桜 x1  匂 x1  司 x1  脱 x1  句 x1  魔 x1  謝 x1  訳 x1  舎 x1  賃 x1
+傘 x12  授 x12  嫌 x8  故 x8  邪 x7  暑 x6  泣 x6  賃 x6  暖 x5  価 x5  撮 x4  隣 x4  嘘 x4  誰 x4  阪 x3  鍵 x3  描 x3  結 x3  舎 x3  眼 x2  鏡 x2  暇 x2  誕 x2  鉛 x2  呂 x2  嬉 x2  佐 x2  藤 x2  環 x2  健 x2  康 x2  玄 x2  士 x2  壊 x2  褒 x1  狭 x1  趣 x1  頑 x1  張 x1  々 x1  携 x1  節 x1  桜 x1  匂 x1  司 x1  脱 x1  句 x1  魔 x1  謝 x1  訳 x1  遭 x1
 
 VOCAB NOTES (2055)
 会う is N5 but uses N4 kanji (shown with furigana in auto mode)
