@@ -1,0 +1,290 @@
+# N5 grammar points. Examples are NOT written here: every sentence in sentences.txt tagged with
+# a grammar id becomes that point's example, so a drill and its lesson always show the same sentence.
+# Block format: "== id", then key: value lines. choices = the options a fill-in drill offers.
+
+== wa-desu
+title: AはBです
+meaning: A is B
+form: Noun は Noun です
+note: は marks the topic and is read "wa", not "ha". です makes the sentence polite.
+choices: は,が,を,に
+
+== ja-arimasen
+title: AはBじゃありません
+meaning: A is not B
+form: Noun は Noun じゃありません / ではありません
+note: ではありません is more formal; じゃありません is everyday speech. Casual form: じゃない.
+choices: は,が,を,も
+
+== desu-ka
+title: ～ですか
+meaning: question marker
+form: Sentence + か
+note: Add か to the end of a polite sentence to make a question. No question mark is needed in Japanese writing, though you will see one in casual text.
+choices: か,ね,よ,の
+
+== no
+title: AのB
+meaning: B of A, A's B
+form: Noun の Noun
+note: の links two nouns. The first noun describes or owns the second: 私の本 = my book, 日本語の本 = a Japanese-language book.
+choices: の,は,が,を
+
+== mo
+title: ～も
+meaning: also, too
+form: Noun も
+note: も replaces は, が or を. With two nouns, AもBも means "both A and B".
+choices: も,は,を,が
+
+== kosoado
+title: これ・それ・あれ・どれ
+meaning: this one / that one / that one over there / which one
+form: これ・それ・あれ・どれ (stand alone, no noun after)
+note: こ = near me, そ = near you, あ = away from both of us, ど = question.
+choices:
+
+== kono-sono
+title: この・その・あの・どの + Noun
+meaning: this / that / that over there / which + noun
+form: この・その・あの・どの + Noun
+note: Unlike これ, この must be followed by a noun: この本, not この alone.
+choices:
+
+== koko-soko
+title: ここ・そこ・あそこ・どこ
+meaning: here / there / over there / where
+form: Place word + は / です
+note: The same こ・そ・あ・ど pattern, for places.
+choices:
+
+== arimasu-imasu
+title: Place に Noun が あります／います
+meaning: there is (a thing / a living being)
+form: Place に Noun が あります (things) / います (people, animals)
+note: Use あります for things and plants, います for people and animals. に marks where it is.
+choices: に,で,を,へ
+
+== wo
+title: Noun を Verb
+meaning: marks the direct object
+form: Noun を Verb
+note: を is read "o". It also marks a place you move through: 公園を散歩します, 交差点を曲がります.
+choices: を,が,に,で
+
+== ni-time
+title: Time に
+meaning: at / on (a specific time)
+form: Time + に + Verb
+note: Use に with clock times, dates and days of the week. Do not use it with 今日, 明日, 毎日, 今 and similar relative words.
+choices: に,で,を,へ
+
+== ni-he
+title: Place に／へ 行きます
+meaning: to (a destination)
+form: Place に / へ + 行きます・来ます・帰ります
+note: へ is read "e" and stresses direction; に stresses arrival. With movement verbs both are fine.
+choices: へ,に,で,を
+
+== de-place
+title: Place で Verb
+meaning: at / in (where an action happens)
+form: Place で + action verb
+note: Compare 図書館に本があります (exists at) with 図書館で勉強します (an action at).
+choices: で,に,を,へ
+
+== de-means
+title: Means で
+meaning: by, with, in (tool, transport, language)
+form: Noun で + Verb
+note: 電車で = by train, はしで = with chopsticks, 日本語で = in Japanese.
+choices: で,に,を,と
+
+== to
+title: AとB／Person と
+meaning: and (complete list) / with (a person)
+form: Noun と Noun; Person と + Verb
+note: と lists every item. To give examples from a longer list, use や.
+choices: と,や,も,の
+
+== ya
+title: AやB
+meaning: A, B and so on
+form: Noun や Noun
+note: や implies there are other things not mentioned.
+choices: や,と,も,の
+
+== masu
+title: ～ます
+meaning: polite present / future
+form: Verb stem + ます
+note: The ます form covers both habits (I study every day) and future plans (I will go tomorrow).
+choices:
+
+== masen
+title: ～ません
+meaning: polite negative
+form: Verb stem + ません
+note: Often paired with あまり (not much) or 全然 (not at all).
+choices:
+
+== mashita
+title: ～ました／～ませんでした
+meaning: polite past / past negative
+form: Verb stem + ました / ませんでした
+note: どこにも + negative = (not) anywhere.
+choices:
+
+== mashou
+title: ～ましょう／～ませんか
+meaning: let's ~ / won't you ~?
+form: Verb stem + ましょう / ませんか
+note: ませんか is a softer invitation than ましょう.
+choices:
+
+== i-adj
+title: い adjectives
+meaning: describing words ending in い
+form: 高いです / 高くないです / 高かったです / 高い + Noun
+note: Drop the final い: くない (not), かった (was), くなかった (was not). いい is irregular: よくない, よかった.
+choices:
+
+== na-adj
+title: な adjectives
+meaning: describing words that take な before a noun
+form: 静かです / 静かじゃありません / 静かでした / 静かな + Noun
+note: な adjectives conjugate like nouns. きれい and 嫌い end in い but are な adjectives.
+choices:
+
+== tai
+title: ～たい
+meaning: want to (do)
+form: Verb stem + たいです / たくないです
+note: Used for your own wishes. The object can take が or を.
+choices:
+
+== te-kudasai
+title: ～てください
+meaning: please do ~
+form: Verb て form + ください
+note: て form groups: 待つ→待って, 読む→読んで, 書く→書いて, 食べる→食べて, する→して, 来る→来て.
+choices:
+
+== te-imasu
+title: ～ています
+meaning: is ~ing / ongoing state
+form: Verb て form + います
+note: Also used for states: 住んでいます (live), 勤めています (work for), 眼鏡をかけています (wear glasses).
+choices:
+
+== kara-because
+title: ～から
+meaning: because, so
+form: Reason + から, Result
+note: から follows the reason. Plain or polite forms both work before it.
+choices: から,まで,が,で
+
+== kara-made
+title: AからBまで
+meaning: from A to B
+form: Time/Place から Time/Place まで
+note: Works for both time and distance.
+choices: から,まで,に,で
+
+== ga-but
+title: ～が、～／でも
+meaning: but
+form: Sentence が、Sentence / Sentence。でも、Sentence
+note: が joins two clauses; でも starts a new sentence.
+choices: が,から,と,も
+
+== ga-suki
+title: Noun が 好き／嫌い／上手／下手
+meaning: like / dislike / good at / bad at
+form: Person は Noun が 好きです
+note: The thing you like takes が, not を.
+choices: が,を,に,で
+
+== hoshii
+title: Noun が 欲しい
+meaning: want (a thing)
+form: Noun が 欲しいです
+note: 欲しい is for things; for actions use ～たい. It conjugates as an い adjective.
+choices: が,を,に,で
+
+== mae-ato
+title: ～前に／～後で
+meaning: before ~ / after ~
+form: Verb (dictionary) 前に; Verb た form 後で; Noun の 前に / 後で
+note: The verb before 前に is always in dictionary form, even about the past.
+choices:
+
+== naide
+title: ～ないでください
+meaning: please don't ~
+form: Verb ない form + でください
+note: ない form: 吸う→吸わない, 撮る→撮らない, 忘れる→忘れない.
+choices:
+
+== temo-ii
+title: ～てもいいです
+meaning: may, it's OK to ~
+form: Verb て form + もいいです(か)
+note: Ask permission with ～てもいいですか.
+choices:
+
+== tewa-ikenai
+title: ～てはいけません
+meaning: must not ~
+form: Verb て form + はいけません
+note: Strong prohibition, typical of rules and signs.
+choices:
+
+== yori-hou
+title: AはBより～／Aの方が～
+meaning: A is more ~ than B
+form: A は B より Adj / A の方が Adj / AとBとどちらが Adj ですか
+note: Answer a どちら question with ～の方が.
+choices: より,から,まで,と
+
+== ichiban
+title: ～で一番
+meaning: the most ~ in a group
+form: Group で / の中で + 一番 + Adj
+note: Ask with 何が・だれが・どこが 一番 ～ですか.
+choices: で,に,を,と
+
+== ni-iku
+title: Verb stem + に行きます
+meaning: go (somewhere) to do ~
+form: Place へ + Verb stem + に + 行きます・来ます
+note: The purpose takes the ます stem: 買い, 遊び, 返し.
+choices: に,で,へ,を
+
+== yo-ne
+title: ～よ／～ね
+meaning: you know (new info) / isn't it (shared feeling)
+form: Sentence + よ / ね
+note: よ tells the listener something new; ね seeks agreement.
+choices: ね,よ,か,の
+
+== mou-mada
+title: もう／まだ
+meaning: already / not yet
+form: もう + past verb; まだ + negative / まだです
+note: もう～ましたか asks "have you ~ yet?". Answer はい、もう～ました or いいえ、まだです.
+choices:
+
+== dake
+title: ～だけ
+meaning: only, just
+form: Noun / Quantity + だけ
+note: だけ is neutral; しか + negative (N4) stresses "nothing but".
+choices: だけ,も,から,まで
+
+== counters
+title: Counters
+meaning: counting things and people
+form: Noun を Number + Counter + Verb
+note: つ for general things, 人 for people (一人, 二人, 三人), 枚 for flat things, 本 for long things. Watch the sound changes: 一本 いっぽん, 三本 さんぼん.
+choices:

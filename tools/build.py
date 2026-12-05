@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Build the app's data files from open datasets + hand-written content, and check consistency.
+
+Inputs (vendored; refresh with tools/fetch_sources.py)
+  sources/jlpt/n{5,4,3,2}.csv       open-anki-jlpt-decks (MIT; word lists derived from tanos.co.uk, CC BY)
+  sources/kanji/kanjidic.json       KANJIDIC2 fields for jouyou + JLPT kanji (CC BY-SA 4.0)
+  content/vocab-fixes.json          curated corrections
+  content/n5/*.txt                  grammar, sentences, stories (hand-written, this project)
+Outputs
+  app/data/vocab.json, kanji.json, n5.json, meta.json
+  build-report.txt                  every warning; the build fails on any error
+Usage: python3 -I tools/build.py [--src-jlpt DIR] [--src-kanji FILE]
+"""
+import json, re, sys, os, zlib, csv, collections
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JLPT = os.path.join(ROOT, 'sources/jlpt'); KANJI = os.path.join(ROOT, 'sources/kanji/kanjidic.json')
+args = sys.argv[1:]
+if '--src-jlpt' in args: JLPT = args[args.index('--src-jlpt') + 1]
+if '--src-kanji' in args: KANJI = args[args.index('--src-kanji') + 1]
+
+errors, warns = [], []
+def err(m): errors.append(m)
+def warn(m): warns.append(m)
+
+KRE = re.compile(r'[㐀-鿿々豈-﫿]')
+def has_kanji(s): return bool(KRE.search(s))
+def is_kana(s): return bool(s) and all('぀' <= c <= 'ヿ' or c in 'ー～' for c in s)
+def kata2hira(s): return ''.join(chr(ord(c) - 0x60) if 'ァ' <= c <= 'ヶ' else c for c in s)
+def wid(e, r): return 'w' + format(zlib.crc32((e + '|' + r).encode()), 'x').zfill(8)
+
+# ---------------------------------------------------------------- vocab
+def load_vocab():
+    out = {}
+    for lv in (5, 4, 3, 2):
+        for row in csv.DictReader(open(f'{JLPT}/n{lv}.csv', encoding='utf-8')):
+            ex = [x.strip() for x in re.split('[;；]', row['expression']) if x.strip()]
+            rd = row['reading']; suru = bool(re.search(r'[（(]\s*する\s*[)）]', rd))
+            rd = re.sub(r'[（(]\s*する\s*[)）]', '', rd)
+            rds = [x.strip() for x in re.split('[;；]', rd) if x.strip()]
+            mean = row['meaning'].strip()
+            if not ex or not rds or not is_kana(rds[0].replace(' ', '')) or ' ' in ex[0]:
+                warn(f'vocab: skipped unusable source row {row["expression"]!r} / {row["reading"]!r}')
+                continue
+            e0, r0 = ex[0], rds[0]
+            key = f'{e0}|{r0}'
+            if key in out:
+                out[key]['lv'] = max(out[key]['lv'], lv)  # keep the easiest level
+                continue
+            ent = dict(e=e0, r=r0, m=mean, lv=lv, alt=ex[1:], ralt=rds[1:])
+            if suru: ent['suru'] = 1
+            if e0.startswith('～') or e0.endswith('～'): ent['affix'] = 1
+            if re.match(r'^\(?to ', mean.lower()): ent['verb'] = 1
+            out[key] = ent
+    return out
+
+vocab = load_vocab()
+fixes = json.load(open(os.path.join(ROOT, 'content/vocab-fixes.json'), encoding='utf-8'))
+for k in fixes['drop']:
+    if vocab.pop(k, None) is None: err(f'fixes: drop target {k} not found')
+for f in fixes['set']:
+    v = vocab.get(f['match'])
+    if not v: err(f'fixes: set target {f["match"]} not found'); continue
+    v.update(f['set'])
+    if v.get('affix') == 0: v.pop('affix')
+for a in fixes['add']:
+    k = f'{a["e"]}|{a["r"]}'
+    if k in vocab: err(f'fixes: add {k} already exists'); continue
+    vocab[k] = dict(a, alt=[], ralt=[])
+V = []
+seen_ids = {}
+for v in vocab.values():
+    v['id'] = wid(v['e'], v['r'])
+    if v['id'] in seen_ids: err(f'vocab id collision {v["e"]} / {seen_ids[v["id"]]["e"]}')
+    seen_ids[v['id']] = v
+    if not is_kana(v['r']): err(f'vocab {v["e"]}: reading {v["r"]} is not kana')
+    # gloss keys: used at runtime so two words with the same meaning are never offered as wrong answers for each other
+    g = []
+    for part in re.split(r'[;,/]', re.sub(r'\([^)]*\)', '', v['m'].lower())):
+        p = re.sub(r'^(to|a|an|the)\s+', '', part.strip()).strip(' .~-')
+        if p and p not in g: g.append(p)
+    v['g'] = g[:4]
+    V.append(v)
+by_expr = collections.defaultdict(list)
+for v in V:
+    by_expr[v['e']].append(v)
+    for a in v['alt']:
+        if a != v['e']: by_expr[a].append(v)
+AMBIG = {e for e, vs in by_expr.items() if len({x['r'] for x in vs}) > 1 or any(x['ralt'] for x in vs)}
+
+# ---------------------------------------------------------------- kanji
+kd = json.load(open(KANJI, encoding='utf-8'))
+K = {}
+for ch, d in kd.items():
+    if d.get('jlpt_new') in (2, 3, 4, 5):
+        K[ch] = dict(c=ch, lv=d['jlpt_new'], s=d['strokes'], m=d['meanings'] or [],
+                     on=d['readings_on'] or [], kun=d['readings_kun'] or [], f=d.get('freq'))
+def klv(ch): return K[ch]['lv'] if ch in K else 1
+
+for v in V:
+    ks = [c for c in v['e'] if KRE.match(c)]
+    if any(c not in K for c in ks):
+        v['xk'] = 1  # contains a kanji outside the N5–N2 set: always shown with furigana
+    v['klv'] = min([klv(c) for c in ks], default=6)
+    if ks and v['klv'] < v['lv']:
+        warn(f'vocab level: {v["e"]} is N{v["lv"]} but uses N{v["klv"]} kanji (shown with furigana in auto mode)')
+
+for ch, k in K.items():
+    ex = [v for v in V if ch in v['e'] and not v.get('affix')]
+    ex.sort(key=lambda v: (-(v['klv'] >= k['lv']), -v['lv'], len(v['e'])))
+    k['ex'] = [v['id'] for v in ex[:6]]
+    if not k['ex']: warn(f'kanji {ch} (N{k["lv"]}) has no example word in the vocab list')
+
+# ---------------------------------------------------------------- content tokens
+TOK = re.compile(r'\{([^{}]*)\}|\[([^\[\]|]+)\|([^\[\]]+)\]|\(\(([^()]*)\)\)')
+IRREG = {'来る'}
+free_ruby = collections.Counter()
+
+def pick(expr, rd, level, where):
+    cands = by_expr.get(expr) or by_expr.get('～' + expr) or by_expr.get(expr + '～') or []
+    if not cands: err(f'{where}: "{expr}" is not in the vocab table'); return None
+    if rd:
+        c = [v for v in cands if v['r'].lstrip('～') == rd or rd in [x.lstrip('～') for x in v['ralt']]]
+        if not c: err(f'{where}: "{expr}" has no reading {rd} (has {[v["r"] for v in cands]})'); return None
+        return c[0]
+    if len(cands) == 1: return cands[0]
+    pref = fixes['prefer'].get(expr) or fixes['prefer'].get('～' + expr)
+    c = [v for v in cands if pref and v['r'].lstrip('～') == pref]
+    if len(c) == 1: return c[0]
+    err(f'{where}: "{expr}" is ambiguous ({[v["r"] for v in cands]}); write {{{expr}@reading}}'); return None
+
+def split_ruby(surface, reading):
+    """Split 'お茶'/'おちゃ' into [['お',None],['茶','ちゃ']] so ruby sits only over kanji."""
+    lead = 0
+    while lead < len(surface) and not KRE.match(surface[lead]) and lead < len(reading) and surface[lead] == reading[lead]: lead += 1
+    trail = 0
+    while trail < len(surface) - lead and not KRE.match(surface[-1 - trail]) and trail < len(reading) - lead and surface[-1 - trail] == reading[-1 - trail]: trail += 1
+    parts = []
+    if lead: parts.append([surface[:lead], None])
+    mid_s = surface[lead:len(surface) - trail]; mid_r = reading[lead:len(reading) - trail]
+    if mid_s: parts.append([mid_s, mid_r if has_kanji(mid_s) else None])
+    if trail: parts.append([surface[len(surface) - trail:], None])
+    return parts
+
+def word_token(body, level, where):
+    m = re.fullmatch(r'([^@:]+)(?:@([^:]+))?(?::([^:]+)(?::([^:]+))?)?', body)
+    if not m: err(f'{where}: bad token {{{body}}}'); return None
+    expr, rd, surf, sread = m.groups()
+    v = pick(expr, rd, level, where)
+    if not v: return None
+    e = v['e'].strip('～') if expr.strip('～') == v['e'].strip('～') else expr.strip('～')
+    r = (rd or v['r']).strip('～')
+    surf = surf or e
+    if sread:
+        if v['e'] not in IRREG: err(f'{where}: explicit reading only allowed for irregular verbs, not {v["e"]}'); return None
+        reading = sread
+    elif surf == e:
+        reading = r
+    else:
+        # dictionary form e/r -> conjugated surface: strip okurigana, keep the stem reading
+        i = len(e)
+        while i > 0 and not KRE.match(e[i - 1]): i -= 1
+        okuri = e[i:]; stem_e = e[:i]
+        if not r.endswith(okuri): err(f'{where}: cannot align {e}/{r}'); return None
+        stem_r = r[:len(r) - len(okuri)] if okuri else r
+        if not stem_e:  # kana-only word: surface must share its first character
+            if not surf or surf[0] != e[0]: err(f'{where}: "{surf}" does not look like a form of {e}')
+            reading = surf
+        elif not surf.startswith(stem_e):
+            err(f'{where}: "{surf}" does not start with the stem "{stem_e}" of {e}'); return None
+        else:
+            tail = surf[len(stem_e):]
+            if has_kanji(tail): err(f'{where}: "{surf}" adds kanji to {e}'); return None
+            reading = stem_r + tail
+    if not is_kana(reading): err(f'{where}: derived reading {reading!r} is not kana'); return None
+    if v['lv'] < level: warn(f'{where}: uses {v["e"]} (N{v["lv"]}) in N{level} content')
+    for c in surf:
+        if KRE.match(c) and c not in K: warn(f'{where}: kanji {c} in {surf} is outside the N5–N2 kanji set')
+    tok = {'w': v['id'], 'p': split_ruby(surf, reading)}
+    if v['e'] in AMBIG or e in AMBIG: tok['a'] = 1
+    return tok
+
+def parse_line(text, level, where):
+    toks, pos = [], 0
+    for m in TOK.finditer(text):
+        plain = text[pos:m.start()]
+        if plain: toks.append(plain)
+        pos = m.end()
+        if m.group(1) is not None:
+            if '|' in m.group(1): err(f'{where}: use [kanji|reading] for free ruby, not {{{m.group(1)}}}'); continue
+            t = word_token(m.group(1), level, where)
+            if t: toks.append(t)
+        elif m.group(2) is not None:
+            s, r = m.group(2), m.group(3)
+            if not is_kana(r): err(f'{where}: free ruby reading {r!r} is not kana')
+            for c in s:
+                if KRE.match(c) and c not in K: warn(f'{where}: kanji {c} in [{s}] is outside the N5–N2 kanji set')
+            free_ruby[f'{s}|{r}'] += 1
+            toks.append({'p': [[s, r]], 'f': 1})
+        else:
+            b = m.group(4)
+            if not b or has_kanji(b): err(f'{where}: bad blank (({b}))'); continue
+            toks.append({'b': b, 'p': [[b, None]]})
+    tail = text[pos:]
+    if tail: toks.append(tail)
+    for t in toks:
+        if isinstance(t, str):
+            if has_kanji(t): err(f'{where}: kanji outside a token in "{t}" (its reading would be unchecked)')
+            if re.search(r'[{}\[\]]|\(\(|\)\)', t): err(f'{where}: stray markup in "{t}"')
+    return toks
+
+def reading_of(toks): return ''.join(t if isinstance(t, str) else ''.join(r or s for s, r in t['p']) for t in toks)
+def surface_of(toks): return ''.join(t if isinstance(t, str) else ''.join(s for s, _ in t['p']) for t in toks)
+def tts_of(toks):  # surface, except words whose kanji have several readings: speak our reading so audio matches the furigana
+    return ''.join(t if isinstance(t, str) else ''.join((r or s) if (t.get('a') or t.get('f')) else s for s, r in t['p']) for t in toks)
+def line(toks, en):
+    return {'t': toks, 'en': en, 'tts': tts_of(toks), 'rd': reading_of(toks), 'jp': surface_of(toks)}
+
+def build_level(n):
+    base = os.path.join(ROOT, f'content/n{n}')
+    # grammar
+    G, cur = [], None
+    for i, raw in enumerate(open(f'{base}/grammar.txt', encoding='utf-8'), 1):
+        s = raw.rstrip('\n')
+        if s.startswith('#') or not s.strip(): continue
+        if s.startswith('== '):
+            cur = {'id': s[3:].strip(), 'lv': n}; G.append(cur); continue
+        k, _, val = s.partition(':')
+        if cur is None or not _: err(f'grammar.txt:{i}: unexpected line'); continue
+        val = val.strip()
+        cur[k.strip()] = [x.strip() for x in val.split(',') if x.strip()] if k.strip() == 'choices' else val
+    gids = {g['id'] for g in G}
+    if len(gids) != len(G): err('grammar: duplicate ids')
+    # sentences
+    S = []
+    for i, raw in enumerate(open(f'{base}/sentences.txt', encoding='utf-8'), 1):
+        s = raw.strip()
+        if not s or s.startswith('#'): continue
+        parts = [x.strip() for x in s.split(' | ')]
+        if len(parts) != 4: err(f'sentences.txt:{i}: expected 4 fields'); continue
+        sid, gs, jp, en = parts
+        where = f'sentence {sid}'
+        toks = parse_line(jp, n, where)
+        g = [x for x in gs.split(',') if x]
+        for x in g:
+            if x not in gids: err(f'{where}: unknown grammar id {x}')
+        S.append(dict(id=sid, g=g, lv=n, **line(toks, en)))
+    if len({x['id'] for x in S}) != len(S): err('sentences: duplicate ids')
+    for gp in G:
+        ex = [x for x in S if gp['id'] in x['g']]
+        gp['ex'] = [x['id'] for x in ex]
+        if len(ex) < 2: warn(f'grammar {gp["id"]}: only {len(ex)} example sentence(s)')
+        for x in ex:
+            for t in x['t']:
+                if isinstance(t, dict) and 'b' in t and gp.get('choices') and t['b'] not in gp['choices']:
+                    err(f'sentence {x["id"]}: blank (({t["b"]})) is not among {gp["id"]} choices {gp["choices"]}')
+            if any(isinstance(t, dict) and 'b' in t for t in x['t']) and not gp.get('choices'):
+                err(f'sentence {x["id"]}: has a blank but grammar {gp["id"]} has no choices')
+    # stories
+    ST, cur = [], None
+    for i, raw in enumerate(open(f'{base}/stories.txt', encoding='utf-8'), 1):
+        s = raw.rstrip('\n')
+        if s.startswith('#') or not s.strip(): continue
+        where = f'stories.txt:{i}'
+        if s.startswith('== '):
+            cur = {'id': s[3:].strip(), 'lv': n, 'lines': [], 'qs': []}; ST.append(cur); continue
+        if cur is None: err(f'{where}: line before any block'); continue
+        m = re.match(r'^(kind|title|en):\s*(.*)$', s)
+        if m:
+            cur[m.group(1)] = parse_line(m.group(2), n, where) if m.group(1) == 'title' else m.group(2); continue
+        m = re.match(r'^(-|[AB]:|q:)\s*(.*)$', s)
+        if not m: err(f'{where}: unexpected line'); continue
+        tag, body = m.groups()
+        parts = [x.strip() for x in body.split(' | ')]
+        if tag == 'q:':
+            if len(parts) != 3: err(f'{where}: question needs 3 fields'); continue
+            opts = [o.strip() for o in parts[2].split(' / ')]
+            ok = [j for j, o in enumerate(opts) if o.startswith('*')]
+            if len(ok) != 1: err(f'{where}: question needs exactly one *correct option')
+            cur['qs'].append(dict(q=line(parse_line(parts[0], n, where), parts[1]),
+                                  o=[parse_line(o.lstrip('*'), n, where) for o in opts], a=ok[0] if ok else 0))
+        else:
+            if len(parts) != 2: err(f'{where}: line needs Japanese | English'); continue
+            ln = line(parse_line(parts[0], n, where), parts[1])
+            if tag != '-': ln['sp'] = tag[0]
+            cur['lines'].append(ln)
+    for st in ST:
+        if st.get('kind') not in ('reading', 'listening'): err(f'story {st["id"]}: kind must be reading or listening')
+        if not st['qs']: warn(f'story {st["id"]}: no questions')
+    return dict(level=n, grammar=G, sentences=S, stories=ST)
+
+L5 = build_level(5)
+
+# words actually used in content -> marks for "seen in sentences" links
+used = collections.defaultdict(list)
+for s in L5['sentences']:
+    for t in s['t']:
+        if isinstance(t, dict) and 'w' in t and s['id'] not in used[t['w']]: used[t['w']].append(s['id'])
+
+# ---------------------------------------------------------------- write
+out = os.path.join(ROOT, 'app/data'); os.makedirs(out, exist_ok=True)
+VO = []
+def rank(v):  # study order inside a level: words used in lessons first, then by how common their kanji are
+    ks = [K[c]['f'] or 2500 for c in v['e'] if c in K]
+    return (-v['lv'], -len(used.get(v['id'], [])), (sum(ks) / len(ks)) if ks else 1800, v['r'])
+for v in sorted(V, key=rank):
+    o = {k: v[k] for k in ('id', 'e', 'r', 'm', 'lv', 'g')}
+    for k in ('alt', 'ralt'):
+        if v.get(k): o[k] = v[k]
+    for k in ('suru', 'affix', 'verb', 'xk'):
+        if v.get(k): o[k] = 1
+    if used.get(v['id']): o['ex'] = used[v['id']][:6]
+    VO.append(o)
+def dump(name, obj):
+    with open(os.path.join(out, name), 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+dump('vocab.json', VO)
+dump('kanji.json', sorted(K.values(), key=lambda k: (-k['lv'], k['f'] or 9999)))
+dump('n5.json', L5)
+counts = collections.Counter(v['lv'] for v in V); kcounts = collections.Counter(k['lv'] for k in K.values())
+meta = dict(
+    vocab={f'N{l}': counts[l] for l in (5, 4, 3, 2)}, kanji={f'N{l}': kcounts[l] for l in (5, 4, 3, 2)},
+    content={'N5': dict(grammar=len(L5['grammar']), sentences=len(L5['sentences']), stories=len(L5['stories']))},
+    checks=dict(errors=len(errors), warnings=len(warns), free_ruby=sum(free_ruby.values())),
+    licenses=[
+        'Vocabulary: open-anki-jlpt-decks by Jamie Sinclair (MIT), based on JLPT lists by Jonathan Waller, tanos.co.uk (CC BY). JLPT has published no official word lists since 2010, so levels are community estimates.',
+        'Kanji: KANJIDIC2 by the Electronic Dictionary Research and Development Group, CC BY-SA 4.0, via kanji-data by David Gouveia. The kanji data file is shared under CC BY-SA 4.0.',
+        'Grammar points, sentences, reading passages and dialogues: written for this app.'])
+dump('meta.json', meta)
+with open(os.path.join(ROOT, 'build-report.txt'), 'w', encoding='utf-8') as f:
+    f.write(f'ERRORS ({len(errors)})\n' + '\n'.join(errors) + f'\n\nWARNINGS ({len(warns)})\n' + '\n'.join(warns))
+    f.write('\n\nFREE RUBY (reading not derived from vocab; review by hand)\n' + '\n'.join(f'{k} x{c}' for k, c in free_ruby.most_common()))
+print(json.dumps(meta['vocab']), json.dumps(meta['kanji']), json.dumps(meta['content']), f'errors={len(errors)} warnings={len(warns)}')
+for e in errors[:80]: print('ERROR', e)
+sys.exit(1 if errors else 0)

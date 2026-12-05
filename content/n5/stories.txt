@@ -1,0 +1,122 @@
+# N5 reading passages (kind: reading) and listening dialogues (kind: listening).
+# Lines use the same token notation as sentences.txt, so every word is the same vocab entry used everywhere else.
+#   - text | English               a passage line
+#   A: text | English              a dialogue line (speaker A or B; listening uses two voices)
+#   q: question | English | opt / *correct opt / opt
+
+== r-my-day
+kind: reading
+title: {私}の{一日@いちにち}
+en: My day
+- {私}はマリアです。{東京}の{大学}の{留学生}です。 | I'm Maria. I'm an international student at a university in Tokyo.
+- {毎朝}{七}{～時}に{起きる:起き}ます。 | I get up at seven every morning.
+- {朝ご飯}は{パン}と{卵}です。{コーヒー}も{飲む:飲み}ます。 | Breakfast is bread and eggs. I drink coffee too.
+- {八}{～時}{半}に{電車}で{大学}へ{行く:行き}ます。 | At half past eight I go to university by train.
+- {授業}は{九}{～時}から{三}{～時}までです。 | Classes are from nine to three.
+- {授業}の{後}で、{図書館}で{日本語}を{勉強}します。 | After class I study Japanese at the library.
+- {夜}は{家}で{晩ご飯}を{作る:作り}ます。[十一時|じゅういちじ]に{寝る:寝}ます。 | In the evening I cook dinner at home. I go to bed at eleven.
+q: マリアさんは{何@なん}で{大学}へ{行く:行き}ますか。 | How does Maria go to university? | {バス}で / *{電車}で / {自転車}で
+q: {授業}の{後}で、どこで{勉強}しますか。 | Where does she study after class? | *{図書館} / {教室} / {家}
+q: マリアさんは{何@なん}{～時}に{寝る:寝}ますか。 | What time does Maria go to bed? | {十}{～時} / {七}{～時} / *[十一時|じゅういちじ]
+
+== r-family
+kind: reading
+title: {私}の{家族}
+en: My family
+- {私}の{家族}は[四人|よにん]です。{父}と{母}と{妹}と{私}です。 | There are four people in my family: my father, my mother, my younger sister and me.
+- {父}は{会社}に{勤める:勤め}ています。{背}が{高い}です。 | My father works for a company. He is tall.
+- {母}は{料理}が{上手}です。{母}の{カレー}は{一番}おいしいです。 | My mother is good at cooking. Her curry is the best.
+- {妹}は[高校生|こうこうせい]です。{音楽}が{大好き}です。 | My younger sister is a high school student. She loves music.
+- {家}に{猫}が[一匹|いっぴき]います。{名前}はタマです。 | We have one cat at home. Its name is Tama.
+q: {家族}は{何@なん}{～人@にん}ですか。 | How many people are in the family? | {三}{～人@にん} / *[四人|よにん] / {五}{～人@にん}
+q: {お母さん}は{何@なに}が{上手}ですか。 | What is the mother good at? | {音楽} / *{料理} / {勉強}
+q: {家}に{何@なに}がいますか。 | What animal lives in the house? | {犬} / {鳥} / *{猫}
+
+== r-weekend
+kind: reading
+title: {日曜日}
+en: Sunday
+- {先週}の{日曜日}は{天気}がよかったです。 | Last Sunday the weather was nice.
+- {友達}と{公園}へ{行く:行き}ました。 | I went to the park with a friend.
+- {公園}には{花}がたくさん{咲く:咲い}ていました。とてもきれいでした。 | Lots of flowers were blooming in the park. It was very pretty.
+- {昼}は{公園}の{近く}の{レストラン}で{昼ご飯}を{食べる:食べ}ました。 | At noon we ate lunch at a restaurant near the park.
+- {午後}は{喫茶店}で{紅茶}を{飲む:飲み}ました。 | In the afternoon we drank tea at a café.
+- {楽しい}{一日@いちにち}でした。 | It was a fun day.
+q: {日曜日}の{天気}はどうでしたか。 | How was the weather on Sunday? | *よかったです / {雨}でした / {雪}でした
+q: {昼ご飯}はどこで{食べる:食べ}ましたか。 | Where did they eat lunch? | {喫茶店} / *{レストラン} / {家}
+q: {午後}{何@なに}を{飲む:飲み}ましたか。 | What did they drink in the afternoon? | {コーヒー} / {牛乳} / *{紅茶}
+
+== r-letter
+kind: reading
+title: {先生}への{手紙}
+en: A letter to my teacher
+- [山田|やまだ]{先生}、お{元気}ですか。 | Dear Mr. Yamada, how are you?
+- {私}は{今}、[大阪|おおさか]に{住む:住ん}でいます。 | I now live in Osaka.
+- {新しい}{会社}は{駅}から{近い}です。とても{便利}です。 | My new company is near the station. It's very convenient.
+- {仕事}は{忙しい}ですが、{面白い}です。 | Work is busy but interesting.
+- {来月}{東京}へ{行く:行き}ます。{先生}に{会う:会い}たいです。 | I'm going to Tokyo next month. I'd like to see you.
+- [四月|しがつ]{十日}　[林|はやし]　 | April 10, Hayashi
+q: [林|はやし]さんは{今}どこに{住む:住ん}でいますか。 | Where does Hayashi live now? | {東京} / *[大阪|おおさか] / [京都|きょうと]
+q: {会社}はどうですか。 | What is the company like? | {駅}から{遠い}です / *{駅}から{近い}です / {古い}です
+q: [林|はやし]さんは{来月}{何@なに}をしますか。 | What will Hayashi do next month? | *{東京}へ{行く:行き}ます / {旅行}しません / {会社}を{休む:休み}ます
+
+== l-shop
+kind: listening
+title: {店}で
+en: At the shop
+A: いらっしゃいませ。 | Welcome.
+B: すみません、この{傘}はいくらですか。 | Excuse me, how much is this umbrella?
+A: [千円|せんえん]です。 | It's 1,000 yen.
+B: じゃ、あの{青い}{傘}は？ | Then how about that blue umbrella?
+A: あれは[二千円|にせんえん]です。 | That one is 2,000 yen.
+B: じゃ、この{傘}を{ください}。 | Then I'll take this umbrella.
+q: {女}の{人}はどの{傘}を{買う:買い}ますか。 | Which umbrella does the customer buy? | *[千円|せんえん]の{傘} / [二千円|にせんえん]の{傘} / {青い}{傘}
+q: {青い}{傘}はいくらですか。 | How much is the blue umbrella? | [千円|せんえん] / *[二千円|にせんえん] / [三千円|さんぜんえん]
+
+== l-plans
+kind: listening
+title: [週末|しゅうまつ]の[予定|よてい]
+en: Weekend plans
+A: {土曜日}に{何@なに}をしますか。 | What are you doing on Saturday?
+B: {友達}と{映画}を{見る:見}に{行く:行き}ます。 | I'm going to see a movie with a friend.
+A: いいですね。{日曜日}は？ | Nice. And Sunday?
+B: {日曜日}はうちで{勉強}します。{月曜日}に{テスト}がありますから。 | On Sunday I'll study at home, because I have a test on Monday.
+A: そうですか。がんばってください。 | I see. Good luck.
+q: {男}の{人}は{土曜日}に{何@なに}をしますか。 | What will the man do on Saturday? | *{映画}を{見る:見}ます / {勉強}します / {テスト}があります
+q: どうして{日曜日}に{勉強}しますか。 | Why will he study on Sunday? | {暇}ですから / *{月曜日}に{テスト}がありますから / {雨}ですから
+
+== l-station
+kind: listening
+title: {駅}はどこですか
+en: Where is the station?
+A: すみません、{駅}はどこですか。 | Excuse me, where is the station?
+B: この{道}をまっすぐ{行く:行っ}てください。 | Go straight along this road.
+B: [二つ目|ふたつめ]の{交差点}を{左}へ{曲がる:曲がっ}てください。 | Turn left at the second intersection.
+B: {駅}は{銀行}の{隣}です。 | The station is next to the bank.
+A: ありがとうございます。 | Thank you very much.
+q: [二つ目|ふたつめ]の{交差点}をどちらへ{曲がる:曲がり}ますか。 | Which way do you turn at the second intersection? | {右} / *{左} / まっすぐ
+q: {駅}はどこにありますか。 | Where is the station? | {郵便局}の{前} / *{銀行}の{隣} / {公園}の{中}
+
+== l-restaurant
+kind: listening
+title: {レストラン}で
+en: At the restaurant
+A: ご[注文|ちゅうもん]は？ | What would you like to order?
+B: カレーを{一つ}とサラダを{一つ}{ください}。 | One curry and one salad, please.
+A: お{飲み物}は？ | Anything to drink?
+B: {冷たい}{お茶}を{ください}。 | Cold tea, please.
+A: はい、{少し}{待つ:待っ}てください。 | Certainly, please wait a moment.
+q: {女}の{人}は{何@なに}を{飲む:飲み}ますか。 | What will she drink? | {コーヒー} / {熱い}{お茶} / *{冷たい}{お茶}
+q: {何@なに}を{食べる:食べ}ますか。 | What will she eat? | *カレーとサラダ / {パン}と{卵} / {肉}と{野菜}
+
+== l-doctor
+kind: listening
+title: {病院}で
+en: At the clinic
+A: どうしましたか。 | What seems to be the matter?
+B: {昨日}から{頭}が{痛い}です。[熱|ねつ]もあります。 | I've had a headache since yesterday. I have a fever too.
+A: {風邪}ですね。この{薬}を{飲む:飲ん}でください。 | It's a cold. Please take this medicine.
+A: {今日}は{お風呂}に{入る:入ら}ないでください。 | Please don't take a bath today.
+B: わかりました。 | Understood.
+q: {男}の{人}はいつから{頭}が{痛い}ですか。 | Since when has he had a headache? | {今日}から / *{昨日}から / {先週}から
+q: {今日}{何@なに}をしてはいけませんか。 | What must he not do today? | {薬}を{飲む:飲み}ます / *{お風呂}に{入る:入り}ます / {寝る:寝}ます

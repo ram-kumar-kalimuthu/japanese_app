@@ -1,0 +1,159 @@
+# N5 example sentences. One per line:  id | grammar ids | Japanese | English
+# Notation (every kanji must be inside a token, so its reading comes from the shared vocab table):
+#   {食べる:食べ}ます   word 食べる, written here as 食べ (reading derived from the vocab entry)
+#   {私}               word written exactly as in the vocab table
+#   {何@なに}           pick one of the word's listed readings
+#   {来る:来:き}ます     irregular stem (only allowed for 来る)
+#   [四時|よじ]          free ruby for number+counter readings the vocab table can't derive (reported)
+#   ((は))             the particle a drill may blank out
+
+s001 | wa-desu | {私}((は)){学生}です。 | I am a student.
+s002 | wa-desu | [田中|たなか]さん((は)){先生}です。 | Mr. Tanaka is a teacher.
+s003 | wa-desu | これ((は)){本}です。 | This is a book.
+s004 | wa-desu | {私}((は)){日本}{～人@じん}です。 | I am Japanese.
+s005 | ja-arimasen | {私}((は)){先生}じゃありません。 | I am not a teacher.
+s006 | ja-arimasen | それは{私}の{傘}ではありません。 | That is not my umbrella.
+s007 | ja-arimasen | {今日}((は)){休み}じゃありません。 | Today is not a day off.
+s008 | desu-ka | あなたは{学生}です((か))。 | Are you a student?
+s009 | desu-ka | あの{人}はだれです((か))。 | Who is that person?
+s010 | desu-ka | トイレはどこです((か))。 | Where is the toilet?
+s011 | no | これは{私}((の)){かばん}です。 | This is my bag.
+s012 | no | {日本語}((の)){本}を{読む:読み}ます。 | I read a Japanese book.
+s013 | no | {友達}((の)){名前}はマリアです。 | My friend's name is Maria.
+s014 | mo | {私}((も)){学生}です。 | I am a student too.
+s015 | mo | {兄}((も)){姉}((も))[会社員|かいしゃいん]です。 | Both my older brother and older sister are office workers.
+s016 | mo | {今日}((も)){雨}です。 | It is raining today too.
+s017 | kosoado | これはペンです。 | This is a pen.
+s018 | kosoado | それは{何@なん}ですか。 | What is that?
+s019 | kosoado | あれは{私}の{車}です。 | That over there is my car.
+s020 | kosoado | どれがあなたの{傘}ですか。 | Which one is your umbrella?
+s021 | kono-sono | この{本}は{高い}です。 | This book is expensive.
+s022 | kono-sono | その{時計}はいくらですか。 | How much is that watch?
+s023 | kono-sono | あの{店}は{新しい}です。 | That shop over there is new.
+s024 | kono-sono | どの{人}が{先生}ですか。 | Which person is the teacher?
+s025 | koko-soko | ここは{教室}です。 | This is the classroom.
+s026 | koko-soko | {銀行}はあそこです。 | The bank is over there.
+s027 | koko-soko | {駅}はどこですか。 | Where is the station?
+s028 | arimasu-imasu | {机}の{上}((に)){本}があります。 | There is a book on the desk.
+s029 | arimasu-imasu | {庭}((に)){犬}がいます。 | There is a dog in the garden.
+s030 | arimasu-imasu | {部屋}にだれもいません。 | There is nobody in the room.
+s031 | arimasu-imasu | {駅}の{近く}((に)){郵便局}があります。 | There is a post office near the station.
+s032 | arimasu-imasu | {冷蔵庫}の{中}に{卵}がありますか。 | Are there eggs in the fridge?
+s033 | wo | {毎朝}{コーヒー}((を)){飲む:飲み}ます。 | I drink coffee every morning.
+s034 | wo | {新聞}((を)){読む:読み}ます。 | I read the newspaper.
+s035 | wo | {昨日}{映画}((を)){見る:見}ました。 | I watched a movie yesterday.
+s036 | wo | {手紙}((を)){書く:書き}ます。 | I write a letter.
+s037 | ni-time | {六}{～時}((に)){起きる:起き}ます。 | I get up at six o'clock.
+s038 | ni-time | {日曜日}((に)){友達}と{会う:会い}ます。 | I meet a friend on Sunday.
+s039 | ni-time | {授業}は{九}{～時}((に)){始まる:始まり}ます。 | Class starts at nine o'clock.
+s040 | ni-he | {明日}{学校}((へ)){行く:行き}ます。 | I will go to school tomorrow.
+s041 | ni-he | {毎日}{会社}((に)){行く:行き}ます。 | I go to the office every day.
+s042 | ni-he | {何@なん}{～時}にうち((へ)){帰る:帰り}ますか。 | What time will you go home?
+s043 | ni-he | {来年}{日本}((に)){来る:来:き}ます。 | I will come to Japan next year.
+s044 | de-place | {図書館}((で)){勉強}します。 | I study at the library.
+s045 | de-place | {食堂}((で)){昼ご飯}を{食べる:食べ}ます。 | I eat lunch in the cafeteria.
+s046 | de-place | {公園}((で)){子供}が{遊ぶ:遊ん}でいます。 | Children are playing in the park.
+s047 | de-means | {電車}((で)){会社}に{行く:行き}ます。 | I go to the office by train.
+s048 | de-means | {日本語}((で)){話す:話し}てください。 | Please speak in Japanese.
+s049 | de-means | はし((で)){ご飯}を{食べる:食べ}ます。 | I eat rice with chopsticks.
+s050 | to | {パン}((と)){卵}を{食べる:食べ}ました。 | I ate bread and eggs.
+s051 | to | {友達}((と)){映画}を{見る:見}ました。 | I watched a movie with a friend.
+s052 | to | {母}((と)){買い物}に{行く:行き}ます。 | I go shopping with my mother.
+s053 | ya | {机}の{上}に{本}((や)){ノート}があります。 | There are books, notebooks and so on on the desk.
+s054 | ya | {店}で{肉}((や)){野菜}を{買う:買い}ました。 | I bought meat, vegetables and other things at the shop.
+s055 | masu | {毎晩}{十}{～時}に{寝る:寝}ます。 | I go to bed at ten every night.
+s056 | masu | {私}は{毎日}{日本語}を{勉強}します。 | I study Japanese every day.
+s057 | masu | {明日}{友達}が{来る:来:き}ます。 | A friend is coming tomorrow.
+s058 | masen | {私}は{お酒}を{飲む:飲み}ません。 | I don't drink alcohol.
+s059 | masen | {日曜日}は{働く:働き}ません。 | I don't work on Sundays.
+s060 | masen | {肉}はあまり{食べる:食べ}ません。 | I don't eat meat very much.
+s061 | mashita | {昨日}{デパート}で{シャツ}を{買う:買い}ました。 | I bought a shirt at the department store yesterday.
+s062 | mashita | {先週}{山}に{登る:登り}ました。 | I climbed a mountain last week.
+s063 | mashita | {今朝}{朝ご飯}を{食べる:食べ}ませんでした。 | I didn't eat breakfast this morning.
+s064 | mashita | {昨日}は{どこ}にも{行く:行き}ませんでした。 | I didn't go anywhere yesterday.
+s065 | mashou | いっしょに{昼ご飯}を{食べる:食べ}ましょう。 | Let's eat lunch together.
+s066 | mashou | {土曜日}に{映画}を{見る:見}ませんか。 | Would you like to see a movie on Saturday?
+s067 | mashou | ちょっと{休む:休み}ましょう。 | Let's take a little break.
+s068 | i-adj | この{カレー}は{辛い}です。 | This curry is spicy.
+s069 | i-adj | {今日}は{寒い:寒く}ないです。 | It is not cold today.
+s070 | i-adj | {昨日}の{テスト}は{難しい:難しかっ}たです。 | Yesterday's test was difficult.
+s071 | i-adj | {大きい}{犬}がいます。 | There is a big dog.
+s072 | i-adj | {旅行}は{楽しい:楽しかっ}たです。 | The trip was fun.
+s073 | na-adj | この{町}は{静か}です。 | This town is quiet.
+s074 | na-adj | {静か}な{部屋}で{勉強}します。 | I study in a quiet room.
+s075 | na-adj | {地下鉄}は{便利}です。 | The subway is convenient.
+s076 | na-adj | {昨日}は{暇}じゃありませんでした。 | I wasn't free yesterday.
+s077 | na-adj | ここは{有名}な{レストラン}です。 | This is a famous restaurant.
+s078 | tai | {冷たい}{水}が{飲む:飲み}たいです。 | I want to drink cold water.
+s079 | tai | {夏休み}に{海}へ{行く:行き}たいです。 | I want to go to the sea during summer vacation.
+s080 | tai | {今日}は{何@なに}も{食べる:食べ}たくないです。 | I don't want to eat anything today.
+s081 | te-kudasai | ちょっと{待つ:待っ}てください。 | Please wait a moment.
+s082 | te-kudasai | ここに{名前}を{書く:書い}てください。 | Please write your name here.
+s083 | te-kudasai | {窓}を{開ける:開け}てください。 | Please open the window.
+s084 | te-kudasai | もう{少し}ゆっくり{話す:話し}てください。 | Please speak a little more slowly.
+s085 | te-imasu | {今}{雨}が{降る:降っ}ています。 | It is raining now.
+s086 | te-imasu | {弟}は{部屋}で{本}を{読む:読ん}でいます。 | My younger brother is reading a book in his room.
+s087 | te-imasu | {姉}は{銀行}に{勤める:勤め}ています。 | My older sister works at a bank.
+s088 | te-imasu | {私}は{東京}に{住む:住ん}でいます。 | I live in Tokyo.
+s089 | kara-because | {暑い}((から)){窓}を{開ける:開け}ます。 | It's hot, so I'll open the window.
+s090 | kara-because | {頭}が{痛い}((から)){学校}を{休む:休み}ました。 | My head hurt, so I stayed home from school.
+s091 | kara-because | {時間}がありません((から))、タクシーで{行く:行き}ましょう。 | We don't have time, so let's go by taxi.
+s092 | kara-made | {銀行}は{九}{～時}((から)){三}{～時}((まで))です。 | The bank is open from nine to three.
+s093 | kara-made | {駅}((から)){学校}((まで)){歩く:歩き}ます。 | I walk from the station to school.
+s094 | kara-made | {月曜日}((から)){金曜日}((まで)){働く:働き}ます。 | I work from Monday to Friday.
+s095 | ga-but | この{店}は{安い}です((が))、おいしくないです。 | This shop is cheap, but the food isn't good.
+s096 | ga-but | {日本語}は{難しい}です。でも、{面白い}です。 | Japanese is difficult. But it's interesting.
+s097 | ga-but | {昨日}は{晴れ}でした((が))、{今日}は{雨}です。 | It was sunny yesterday, but today it's raining.
+s098 | ga-suki | {私}は{猫}((が)){好き}です。 | I like cats.
+s099 | ga-suki | {兄}は{料理}((が)){上手}です。 | My older brother is good at cooking.
+s100 | ga-suki | {私}は{歌}((が)){下手}です。 | I'm bad at singing.
+s101 | ga-suki | {野菜}((が)){嫌い}ですか。 | Do you dislike vegetables?
+s102 | hoshii | {新しい}{自転車}((が)){欲しい}です。 | I want a new bicycle.
+s103 | hoshii | {誕生日}に{何@なに}が{欲しい}ですか。 | What do you want for your birthday?
+s104 | mae-ato | {寝る}{前}に{歯}を{磨く:磨き}ます。 | I brush my teeth before going to bed.
+s105 | mae-ato | [食事|しょくじ]の{前}に{手}を{洗う:洗い}ます。 | I wash my hands before meals.
+s106 | mae-ato | {授業}の{後}で{図書館}に{行く:行き}ます。 | I go to the library after class.
+s107 | mae-ato | {宿題}をした{後}で、テレビを{見る:見}ます。 | After doing my homework, I watch TV.
+s108 | naide | ここでたばこを{吸う:吸わ}ないでください。 | Please don't smoke here.
+s109 | naide | {写真}を{撮る:撮ら}ないでください。 | Please don't take photos.
+s110 | naide | {宿題}を{忘れる:忘れ}ないでください。 | Please don't forget your homework.
+s111 | temo-ii | ここに{座る:座っ}てもいいですか。 | May I sit here?
+s112 | temo-ii | この{辞書}を{使う:使っ}てもいいですか。 | May I use this dictionary?
+s113 | temo-ii | {窓}を{開ける:開け}てもいいです。 | You may open the window.
+s114 | tewa-ikenai | {教室}で{食べる:食べ}てはいけません。 | You must not eat in the classroom.
+s115 | tewa-ikenai | {夜}{遅い:遅く}{電話}をかけてはいけません。 | You must not phone late at night.
+s116 | yori-hou | {東京}は[大阪|おおさか]((より)){大きい}です。 | Tokyo is bigger than Osaka.
+s117 | yori-hou | {肉}と{魚}とどちらが{好き}ですか。 | Which do you like better, meat or fish?
+s118 | yori-hou | {魚}の{方}が{好き}です。 | I like fish better.
+s119 | yori-hou | {電車}は{バス}((より)){速い}です。 | The train is faster than the bus.
+s120 | ichiban | {家族}((で)){父}が{一番}{背}が{高い}です。 | In my family, my father is the tallest.
+s121 | ichiban | {果物}の{中}で{何@なに}が{一番}{好き}ですか。 | Which fruit do you like the most?
+s122 | ni-iku | {デパート}へ{かばん}を{買う:買い}((に)){行く:行き}ます。 | I'm going to the department store to buy a bag.
+s123 | ni-iku | {友達}の{家}へ{遊ぶ:遊び}((に)){行く:行き}ました。 | I went to my friend's house to hang out.
+s124 | ni-iku | {図書館}へ{本}を{返す:返し}((に)){行く:行き}ます。 | I'm going to the library to return a book.
+s125 | yo-ne | {今日}は{暑い}です((ね))。 | It's hot today, isn't it?
+s126 | yo-ne | この{カレー}、おいしいです((よ))。 | This curry is delicious, you know.
+s127 | yo-ne | {明日}は{休み}です((よ))。 | Tomorrow is a holiday, you know.
+s128 | mou-mada | もう{昼ご飯}を{食べる:食べ}ましたか。 | Have you eaten lunch yet?
+s129 | mou-mada | いいえ、まだです。 | No, not yet.
+s130 | mou-mada | {宿題}はもう{終わる:終わり}ました。 | I've already finished my homework.
+s131 | dake | {一つ}((だけ)){ください}。 | Just one, please.
+s132 | dake | {日曜日}((だけ)){休む:休み}ます。 | I only rest on Sundays.
+s133 | counters | {卵}を{三つ}{買う:買い}ました。 | I bought three eggs.
+s134 | counters | {兄弟}は{何@なん}{～人@にん}いますか。 | How many brothers and sisters do you have?
+s135 | counters | {切手}を{五}{～枚}ください。 | Five stamps, please.
+s136 | counters | {教室}に{学生}が{三}{～人@にん}います。 | There are three students in the classroom.
+s137 | counters | {鉛筆}を[一本|いっぽん]ください。 | One pencil, please.
+s138 | te-imasu | {父}は{眼鏡}をかけています。 | My father wears glasses.
+s139 | i-adj | {駅}は{近い}ですか、{遠い}ですか。 | Is the station near or far?
+s140 | na-adj | {町}は{にぎやか}でした。 | The town was lively.
+s141 | masu | {私}は{毎朝}{シャワー}を{浴びる:浴び}ます。 | I take a shower every morning.
+s142 | wo | {公園}を{散歩}します。 | I take a walk in the park.
+s143 | wo | {次}の{交差点}を{右}へ{曲がる:曲がっ}てください。 | Please turn right at the next intersection.
+s144 | ni-he | {電車}に{乗る:乗り}ます。 | I get on the train.
+s145 | de-place | {駅}で{電車}を{降りる:降り}ます。 | I get off the train at the station.
+s146 | kara-because | {風邪}をひきました((から))、{薬}を{飲む:飲み}ます。 | I caught a cold, so I'll take medicine.
+s147 | te-kudasai | {大きい}{声}で{読む:読ん}でください。 | Please read in a loud voice.
+s148 | mashita | {去年}{家族}と{旅行}しました。 | I traveled with my family last year.
+s149 | desu-ka | {誕生日}はいつですか。 | When is your birthday?
+s150 | desu-ka | これはいくらですか。 | How much is this?

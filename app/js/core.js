@@ -1,0 +1,300 @@
+// Core: data, the one learning record per item, SRS, speech, rendering helpers.
+// Every module reads words, kanji and sentences from the same tables built by tools/build.py,
+// and writes results into the same per-item record, so a word learned in a game counts in flashcards.
+
+export const nav = { gen: 0 };
+export const alive = () => { const g = nav.gen; return () => g === nav.gen; };
+export const D = { vocab: [], byId: new Map(), kanji: [], kByChar: new Map(), lv: {}, meta: {}, sent: new Map(), grammar: new Map() };
+export const LEVELS = [5, 4, 3, 2];
+export const LINE = { 5: '#e8452c', 4: '#1f9a5c', 3: '#2667d8', 2: '#8b46d1' };
+
+// ------------------------------------------------------------------ utils
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const $ = (s, el = document) => el.querySelector(s);
+export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const sample = (a, n) => shuffle(a).slice(0, n);
+export const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+export const dayKey = (n = today()) => new Date(n * 86400000).toISOString().slice(0, 10); // n is already local-shifted
+export const kata2hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const KRE = /[㐀-鿿々]/;
+export const hasKanji = s => KRE.test(s);
+
+// ------------------------------------------------------------------ data
+async function fetchJSON(url, onBytes) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(url + ' ' + res.status);
+  if (!res.body || !onBytes) return res.json();
+  const reader = res.body.getReader(); const chunks = []; let n = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); n += value.length; onBytes(n); }
+  const all = new Uint8Array(n); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+export async function loadData(progress) {
+  let got = 0; const total = 900000; const tick = () => progress(Math.min(98, Math.round(got / total * 100)));
+  const parts = {};
+  const track = name => n => { parts[name] = n; got = Object.values(parts).reduce((a, b) => a + b, 0); tick(); };
+  const [vocab, kanji, n5, meta] = await Promise.all([
+    fetchJSON('data/vocab.json', track('v')), fetchJSON('data/kanji.json', track('k')),
+    fetchJSON('data/n5.json', track('n')), fetchJSON('data/meta.json')]);
+  D.vocab = vocab; D.kanji = kanji; D.meta = meta; D.lv = { 5: n5 };
+  for (const v of vocab) D.byId.set(v.id, v);
+  for (const k of kanji) D.kByChar.set(k.c, k);
+  for (const s of n5.sentences) D.sent.set(s.id, s);
+  for (const g of n5.grammar) D.grammar.set(g.id, g);
+}
+export const wordsAt = lv => D.vocab.filter(v => v.lv === lv);
+export const kanjiAt = lv => D.kanji.filter(k => k.lv === lv);
+export const content = lv => D.lv[lv] || null;
+
+// ------------------------------------------------------------------ store (one record per item)
+const KEY = 'kotobaline.v1';
+const blank = () => ({ v: 1, items: {}, days: {}, gram: {}, stories: {}, settings: { level: 5, furi: 'auto', newPerDay: 10, rate: 0.9, voice: '', showEn: true }, updated: 0 });
+export let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); S.settings = Object.assign(blank().settings, S.settings); } catch (e) { /* storage unavailable: progress lasts this visit only */ }
+const listeners = new Set();
+export const onChange = f => listeners.add(f);
+let saveT = 0;
+export function save() {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+  clearTimeout(saveT); saveT = setTimeout(() => sync.push(), 2500);
+  listeners.forEach(f => f());
+}
+export function replaceStore(obj) { S = Object.assign(blank(), obj); S.settings = Object.assign(blank().settings, obj.settings || {}); save(); }
+export function mergeStores(a, b) { // per-item: keep the record touched last; days: keep the larger counts
+  const out = Object.assign(blank(), a, { items: { ...a.items }, days: { ...a.days }, gram: { ...a.gram }, stories: { ...a.stories } });
+  for (const [k, v] of Object.entries(b.items || {})) if (!out.items[k] || (v.t || 0) > (out.items[k].t || 0)) out.items[k] = v;
+  for (const [k, v] of Object.entries(b.days || {})) { const o = out.days[k] || {}; out.days[k] = { xp: Math.max(o.xp || 0, v.xp || 0), rev: Math.max(o.rev || 0, v.rev || 0), nw: Math.max(o.nw || 0, v.nw || 0) }; }
+  for (const key of ['gram', 'stories']) for (const [k, v] of Object.entries(b[key] || {})) if (!out[key][k] || (v.t || 0) > (out[key][k].t || 0)) out[key][k] = v;
+  if ((b.updated || 0) > (a.updated || 0)) out.settings = Object.assign(blank().settings, b.settings);
+  out.updated = Math.max(a.updated || 0, b.updated || 0);
+  return out;
+}
+// Optional cloud copy through the artifact's private per-person store; the page works fully without it.
+export const sync = {
+  doc: null, busy: false, again: false, state: 'local',
+  async init() {
+    try {
+      const use = window.claude?.use; if (!use) return;
+      const [db, user] = await Promise.all([use('db'), use('user')]);
+      if (!db || !user) return;
+      const id = await user.id(); if (!id) return;
+      this.doc = db.collection('data/users/' + id).doc('progress');
+      const snap = await Promise.race([this.doc.get(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 10000))]);
+      const remote = snap && (typeof snap.data === 'function' ? snap.data() : snap);
+      if (remote && remote.v) { S = mergeStores(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } listeners.forEach(f => f()); }
+      this.state = 'synced'; await this.push();
+    } catch (e) { this.doc = null; this.state = 'local'; }
+  },
+  async push() {
+    if (!this.doc) return;
+    if (this.busy) { this.again = true; return; }
+    this.busy = true;
+    try { await this.doc.set(JSON.parse(JSON.stringify(S))); this.state = 'synced'; } catch (e) { this.state = 'error'; }
+    this.busy = false;
+    if (this.again) { this.again = false; this.push(); }
+  }
+};
+
+// ------------------------------------------------------------------ SRS (SM-2 style, day granularity)
+export const rec = id => S.items[id];
+export function status(id) { const r = S.items[id]; if (!r || !r.r) return r && r.s ? 1 : 0; return r.i >= 21 ? 3 : 2; } // 0 new,1 seen,2 learning,3 mature
+export const isDue = id => { const r = S.items[id]; return !!(r && r.r && r.d <= today()); };
+function day() { const k = dayKey(); return S.days[k] || (S.days[k] = { xp: 0, rev: 0, nw: 0 }); }
+export function addXP(n) { day().xp += n; }
+export const todayStats = () => S.days[dayKey()] || { xp: 0, rev: 0, nw: 0 };
+// grade: 0 again, 1 hard, 2 good, 3 easy. Returns the new interval in days (0 = see again this session)
+export function review(id, grade) {
+  const r = S.items[id] || (S.items[id] = { i: 0, e: 2.5, d: 0, r: 0, l: 0, s: 0, c: 0 });
+  const wasNew = !r.r; r.s++; if (grade > 0) r.c++;
+  if (wasNew) {
+    if (grade === 0) { r.i = 0; }
+    else { r.r = 1; r.i = [0, 1, 1, 4][grade]; day().nw++; }
+  } else {
+    day().rev++;
+    if (grade === 0) { r.l++; r.e = Math.max(1.3, r.e - 0.2); r.i = 0; }
+    else if (grade === 1) { r.e = Math.max(1.3, r.e - 0.15); r.i = Math.max(1, Math.round(r.i * 1.2)); }
+    else if (grade === 2) { r.i = Math.max(1, Math.round(Math.max(1, r.i) * r.e)); }
+    else { r.e += 0.15; r.i = Math.max(4, Math.round(Math.max(1, r.i) * r.e * 1.3)); }
+  }
+  r.d = today() + Math.max(r.i, grade === 0 ? 0 : 1); r.t = Date.now();
+  addXP(grade === 0 ? 1 : 3); save();
+  return r.i;
+}
+// A game answer: counts as exposure; for a card that is due it counts as a review, and a miss on a known card brings it back.
+export function practice(id, ok) {
+  const r = S.items[id];
+  if (r && r.r) { if (isDue(id)) return review(id, ok ? 2 : 0); if (!ok) { r.d = today(); r.l++; } }
+  else { const n = S.items[id] || (S.items[id] = { i: 0, e: 2.5, d: today(), r: 0, l: 0, s: 0, c: 0 }); n.s++; if (ok) n.c++; }
+  S.items[id].t = Date.now(); addXP(ok ? 2 : 0); save();
+}
+export function queue(ids) { // due first (oldest first), then new up to today's allowance
+  const t = today();
+  const due = ids.filter(id => { const r = S.items[id]; return r && r.r && r.d <= t; }).sort((a, b) => S.items[a].d - S.items[b].d);
+  const left = Math.max(0, S.settings.newPerDay - todayStats().nw);
+  const fresh = ids.filter(id => { const r = S.items[id]; return !r || !r.r; }).slice(0, left);
+  return { due, fresh };
+}
+export function streak() {
+  let n = 0, d = today(); if (!(S.days[dayKey(d)]?.xp > 0)) d--;
+  while (S.days[dayKey(d)]?.xp > 0) { n++; d--; }
+  return n;
+}
+
+// ------------------------------------------------------------------ speech
+export const tts = {
+  voices: [], ok: 'speechSynthesis' in window,
+  load() {
+    if (!this.ok) return;
+    const pick = () => { this.voices = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang)); };
+    pick(); speechSynthesis.onvoiceschanged = pick;
+  },
+  voice(alt) {
+    const vs = this.voices; if (!vs.length) return null;
+    const chosen = vs.find(v => v.name === S.settings.voice);
+    const rank = v => (/google|nanami|kyoko|o-ren|haruka|ayumi/i.test(v.name) ? 0 : 1) + (v.localService ? 0 : 0.5);
+    const sorted = vs.slice().sort((a, b) => rank(a) - rank(b));
+    if (alt) return sorted.find(v => v !== (chosen || sorted[0])) || null;
+    return chosen || sorted[0];
+  },
+  speak(text, { alt = false, rate } = {}) {
+    if (!this.ok) { toast('This browser has no speech output.'); return Promise.resolve(); }
+    return new Promise(res => {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP';
+      const v = this.voice(alt); if (v) u.voice = v; else if (!this.warned) { this.warned = 1; toast('No Japanese voice found on this device; audio may sound wrong.'); }
+      u.rate = rate || S.settings.rate; if (alt && !this.voice(true)) u.pitch = 0.7;
+      let done = false; const fin = () => { if (!done) { done = true; clearTimeout(guard); res(); } };
+      const guard = setTimeout(fin, 1500 + text.length * 260 / (u.rate || 1)); // some engines never fire onend
+      u.onend = u.onerror = fin; speechSynthesis.speak(u);
+    });
+  },
+  stop() { if (this.ok) speechSynthesis.cancel(); }
+};
+// Speech to text: the host's dictation where offered, else the browser's own recognizer, else none (self-check).
+export const stt = {
+  dict: null, kind: 'none',
+  init() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) this.kind = 'browser';
+    window.claude?.use?.('dictation').then(d => { if (d) { this.dict = d; this.kind = 'dictation'; } }).catch(() => { });
+  },
+  // must be called straight from a click
+  listen({ onPartial, onDone, onError }) {
+    if (this.dict) {
+      const d = this.dict; let text = '';
+      this.cb = { onPartial, onDone, onError, add: t => { text += t; } , get: () => text };
+      if (!this.wired) {
+        this.wired = true;
+        d.onPartial(({ text: t }) => this.cb.onPartial && this.cb.onPartial(this.cb.get() + t));
+        d.onFinal(({ text: t }) => { this.cb.add(t); this.cb.onPartial && this.cb.onPartial(this.cb.get()); });
+        d.onState(({ state, reason }) => { if (state === 'idle') this.cb.onDone(this.cb.get(), reason); });
+      }
+      d.start().catch(e => onError(e && (e.code || e.message) || 'failed'));
+      return () => d.stop();
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { onError('unsupported'); return () => { }; }
+    const r = new SR(); r.lang = 'ja-JP'; r.interimResults = true; r.maxAlternatives = 3;
+    let best = '';
+    r.onresult = e => { best = [...e.results].map(x => x[0].transcript).join(''); onPartial && onPartial(best); };
+    r.onerror = e => onError(e.error);
+    r.onend = () => onDone(best);
+    try { r.start(); } catch (e) { onError('failed'); }
+    return () => r.stop();
+  }
+};
+// Compare what was heard with a sentence: each token may be heard as its kanji form or its reading.
+export function scoreSpeech(toks, heard) {
+  const h = kata2hira(heard.replace(/[\s、。？！?!,.「」]/g, ''));
+  let pos = 0; const marks = [];
+  const units = [];
+  for (const t of toks) {
+    if (typeof t === 'string') { for (const ch of t.replace(/[\s、。？！?!「」…　]/g, '')) units.push({ show: ch, forms: [ch, ...(ch === 'は' ? ['わ'] : ch === 'へ' ? ['え'] : ch === 'を' ? ['お'] : [])] }); }
+    else { const s = t.p.map(p => p[0]).join(''); const r = t.p.map(p => p[1] || p[0]).join(''); units.push({ show: s, forms: [s, kata2hira(r), kata2hira(s)] }); }
+  }
+  let hit = 0;
+  for (const u of units) {
+    let found = -1, len = 0;
+    for (const f of u.forms) { const i = h.indexOf(kata2hira(f), pos); if (i >= 0 && i - pos <= 4 && (found < 0 || i < found)) { found = i; len = f.length; } }
+    if (found >= 0) { hit++; pos = found + len; marks.push([u.show, 1]); } else marks.push([u.show, 0]);
+  }
+  return { score: units.length ? hit / units.length : 0, marks };
+}
+
+// ------------------------------------------------------------------ rendering
+// Furigana: 'all', 'off', or 'auto' = hide only over kanji from levels easier than the one being studied.
+export function showRuby(base) {
+  const m = S.settings.furi; if (m === 'all') return true; if (m === 'off') return false;
+  const lv = S.settings.level;
+  for (const ch of base) if (KRE.test(ch)) { const k = D.kByChar.get(ch); if (!k || k.lv <= lv) return true; }
+  return false;
+}
+export function ruby(base, reading, force) {
+  if (!reading || !hasKanji(base)) return esc(base);
+  return (force || showRuby(base)) ? `<ruby>${esc(base)}<rt>${esc(reading)}</rt></ruby>` : esc(base);
+}
+export function tokensHTML(toks, { blankAt = -1, plain = false } = {}) {
+  let bi = -1;
+  return toks.map(t => {
+    if (typeof t === 'string') return esc(t);
+    if (t.b) { bi++; if (bi === blankAt) return `<span class="blank" data-blank>？</span>`; }
+    const inner = t.p.map(([s, r]) => ruby(s, r)).join('');
+    return t.w && !plain ? `<span class="w" data-w="${esc(t.w)}">${inner}</span>` : inner;
+  }).join('');
+}
+export function wordHTML(v, force) { // a vocab entry's written form with ruby over its kanji
+  const e = v.e; if (!hasKanji(e)) return esc(e);
+  // split leading/trailing kana the same way the build does
+  let a = 0; while (a < e.length && !KRE.test(e[a]) && e[a] === v.r[a]) a++;
+  let b = 0; while (b < e.length - a && !KRE.test(e[e.length - 1 - b]) && e[e.length - 1 - b] === v.r[v.r.length - 1 - b]) b++;
+  return esc(e.slice(0, a)) + ruby(e.slice(a, e.length - b), v.r.slice(a, v.r.length - b), force || v.xk) + esc(e.slice(e.length - b));
+}
+export const clean = s => s.replace(/^～|～$/g, '');
+export const speakWord = v => tts.speak(clean(v.r));
+export const lvPill = lv => `<span class="pill lvl n${lv}">N${lv}</span>`;
+export const PLAY = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>`;
+export const playBtn = (attr, label = 'Play audio') => `<button class="iconbtn" ${attr} aria-label="${label}">${PLAY}</button>`;
+
+let toastT = 0;
+export function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+// The word popup: the same entry wherever a word is tapped.
+export function wordPop(id) {
+  const v = D.byId.get(id); if (!v) return;
+  const pop = $('#pop'); const st = status(id);
+  const exs = (v.ex || []).slice(0, 2).map(sid => D.sent.get(sid)).filter(Boolean);
+  pop.innerHTML = `<button class="iconbtn x" data-close aria-label="Close">✕</button>
+    <div class="row">${lvPill(v.lv)} <span class="pill">${['New', 'Seen', 'Learning', 'Known'][st]}</span></div>
+    <div class="row" style="margin-top:8px"><span class="jpw">${wordHTML(v, true)}</span>${playBtn('data-say')}</div>
+    <div class="mute">${esc(v.r)}${v.ralt ? ' · ' + v.ralt.map(esc).join(' · ') : ''}${v.alt?.length ? ' · also written ' + v.alt.map(esc).join(', ') : ''}</div>
+    <p style="margin-top:6px">${esc(v.m)}${v.suru ? ' <span class="mute">(+ する)</span>' : ''}</p>
+    ${exs.map(s => `<p class="jp" style="margin:4px 0">${tokensHTML(s.t, { plain: true })}<br><span class="en">${esc(s.en)}</span></p>`).join('')}
+    <div class="row">${[...new Set([...v.e].filter(c => D.kByChar.has(c)))].map(c => `<a class="btn small" href="#kanji-${c.codePointAt(0).toString(16)}">${esc(c)}</a>`).join('')}
+    <a class="btn small" href="#words" data-q="${esc(v.e)}">Dictionary</a></div>`;
+  pop.hidden = false;
+  pop.querySelector('[data-say]').onclick = () => speakWord(v);
+  pop.querySelector('[data-close]').onclick = () => { pop.hidden = true; };
+  pop.querySelector('[data-q]').onclick = () => { sessionStorage.setItem('kl.q', v.e); pop.hidden = true; };
+  pop.querySelectorAll('a[href^="#kanji"]').forEach(a => a.onclick = () => { pop.hidden = true; });
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-w]');
+  if (w && !e.target.closest('.card,.opt,.chip,.tilebtn')) { wordPop(w.dataset.w); return; }
+  if (!e.target.closest('#pop')) $('#pop').hidden = true;
+});
+
+// Distractors that can't also be right: different reading, different spelling, no shared meaning.
+export function confusable(a, b) {
+  if (a.id === b.id || a.r === b.r || a.e === b.e) return true;
+  if ((a.alt || []).includes(b.e) || (b.alt || []).includes(a.e)) return true;
+  return a.g.some(x => b.g.includes(x));
+}
+export function distractors(v, pool, n) {
+  const same = pool.filter(x => !confusable(v, x) && !!x.verb === !!v.verb && !x.affix);
+  const rest = pool.filter(x => !confusable(v, x) && !x.affix);
+  const out = sample(same, n); if (out.length < n) out.push(...sample(rest.filter(x => !out.includes(x)), n - out.length));
+  return out;
+}
+export const gloss = v => v.m.split(/;|, (?![^(]*\))/)[0].trim();
