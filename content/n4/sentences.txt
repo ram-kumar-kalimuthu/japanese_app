@@ -122,3 +122,79 @@ n4-120 | hou-ga-ii | この{映画}は、{子供}は{見る:見}ないほうが�
 n4-121 | tara-dou | {先生}に{聞く:聞い}てみ((たらどうですか))。 | Why don't you ask the teacher?
 n4-122 | tara-dou | {少し}{休む:休ん}だらどうですか。 | Why don't you rest a little?
 n4-123 | tara-dou | {寒い}ですね。セーターを{着る:着}((たらどうですか))。 | It's cold, isn't it? Why don't you put on a sweater?
+n4-124 | tara | {雨}が{降る:降っ}((たら))、{出かける:出かけ}ません。 | If it rains, I won't go out.
+n4-125 | tara | {駅}に{着く:着い}((たら))、{電話}してください。 | Please call me when you get to the station.
+n4-126 | tara | {安い:安かっ}((たら))、{買う:買い}たいです。 | If it's cheap, I'd like to buy it.
+n4-127 | tara | {窓}を{開ける:開け}たら、{雪}が{降る:降っ}ていた。 | When I opened the window, I found it was snowing.
+n4-128 | ba | この{薬}を{飲む:飲め}((ば))、すぐ{治る:治り}ますよ。 | If you take this medicine, you'll soon get better.
+n4-129 | ba | {時間}があれ((ば))、{手伝う:手伝い}ます。 | If I have time, I'll help.
+n4-130 | ba | {駅}へはどう{行く:行け}((ば))いいですか。 | How do I get to the station?
+n4-131 | to-cond | {春}になる((と))、{暖かい:暖かく}なります。 | When spring comes, it gets warm.
+n4-132 | to-cond | このボタンを{押す}((と))、{切符}が{出る:出}ます。 | Press this button and a ticket comes out.
+n4-133 | to-cond | {右}に{曲がる}((と))、{駅}が{見える:見え}ます。 | Turn right and you'll see the station.
+n4-134 | nara | [京都|きょうと]に{行く}((なら))、{秋}がいいですよ。 | If you're going to Kyoto, autumn is a good time.
+n4-135 | nara | {魚}((なら))、あの{店}がおいしいですよ。 | If it's fish you want, that restaurant is good.
+n4-136 | nara | {車}で{来る:来:く}るなら、{お酒}は{飲む:飲ま}ないでくださいね。 | If you're coming by car, please don't drink.
+n4-137 | ba-hodo | {練習}すればする((ほど))、{上手}になります。 | The more you practise, the better you get.
+n4-138 | ba-hodo | この{本}は{読む:読め}ば{読む}((ほど)){面白い:面白く}なる。 | The more you read this book, the more interesting it gets.
+n4-139 | ba-hodo | {野菜}は{新しい:新しけれ}ば{新しい}((ほど))おいしい。 | The fresher vegetables are, the better they taste.
+n4-140 | te-mo | {雨}が{降る:降っ}((ても))、{試合}はあります。 | Even if it rains, the match will go ahead.
+n4-141 | te-mo | {何@なん}{～回}{聞く:聞い}((ても))、{分かる:分かり}ません。 | No matter how many times I hear it, I don't understand.
+n4-142 | te-mo | {高い:高く}((ても))、この{靴}が{欲しい}です。 | Even if they're expensive, I want these shoes.
+n4-143 | ba-yokatta | {試験}の{前}に、もっと{勉強}すれば((よかった))。 | I should have studied more before the exam.
+n4-144 | ba-yokatta | あんなことを{言う:言わ}なければ((よかった))。 | I wish I hadn't said that.
+n4-145 | ba-yokatta | {傘}を{持つ:持っ}てくればよかったです。 | I should have brought an umbrella.
+n4-146 | toki | {子供}の(({時@とき}))、この{町}に{住む:住ん}でいました。 | I lived in this town when I was a child.
+n4-147 | toki | {日本}へ{行く}(({時@とき}))、{空港}でカメラを{買う:買い}ました。 | I bought a camera at the airport on my way to Japan.
+n4-148 | toki | {暇}な(({時@とき}))、よく{料理}をします。 | When I have free time, I often cook.
+n4-149 | aida | {夏休み}の(({間@あいだ}))、ずっと{国}にいました。 | I was back home the whole summer holiday.
+n4-150 | aida | {留守}の(({間@あいだ}に))、{泥棒}が{入る:入っ}た。 | A burglar got in while I was out.
+n4-151 | aida | {電車}を{待つ:待っ}ている{間@あいだ}、{本}を{読む:読ん}でいました。 | I read a book while I was waiting for the train.
+n4-152 | nagara | {音楽}を{聞く:聞き}((ながら))、{勉強}します。 | I study while listening to music.
+n4-153 | nagara | {歩く:歩き}((ながら)){電話}するのは{危ない}です。 | It's dangerous to talk on the phone while you're walking.
+n4-154 | nagara | {父}はいつも{新聞}を{読む:読み}((ながら))、{朝ご飯}を{食べる:食べ}ます。 | My father always reads the newspaper while he eats breakfast.
+n4-155 | tokoro | {今}から{出かける}ところです。 | I'm just about to go out.
+n4-156 | tokoro | {今}、{晩ご飯}を{作る:作っ}ている((ところです))。 | I'm making dinner right now.
+n4-157 | tokoro | {今}、{駅}に{着く:着い}た((ところです))。 | I've just this moment arrived at the station.
+n4-158 | ta-bakari | {先月}、{日本}に{来る:来:き}た((ばかり))です。 | I only came to Japan last month.
+n4-159 | ta-bakari | このパソコンは{買う:買っ}た((ばかり))なのに、もう{壊れる:壊れ}た。 | I've only just bought this computer and it's already broken.
+n4-160 | ta-bakari | {昼ご飯}を{食べる:食べ}た((ばかり))だから、まだ{お腹}がいっぱいです。 | I've only just had lunch, so I'm still full.
+n4-161 | made-ni | {金曜日}((までに))、レポートを{出す:出し}てください。 | Please hand in your report by Friday.
+n4-162 | made-ni | {母}は{六}{～時}((までに)){帰る:帰っ}てきます。 | My mother will be back by six.
+n4-163 | made-ni | {昨日}は{夜}{十}{～時}((まで)){働く:働き}ました。 | Yesterday I worked until ten at night.
+n4-164 | hajimeru-owaru | {急}に{雨}が{降る:降り}(({～始める:始め}))ました。 | Suddenly it started to rain.
+n4-165 | hajimeru-owaru | この{本}は{昨日}{読む:読み}(({～終わる:終わり}))ました。 | I finished reading this book yesterday.
+n4-166 | hajimeru-owaru | {三}{～時間}も{歩く:歩き}(({～続ける:続け}))ました。 | We kept walking for three whole hours.
+n4-167 | ta-koto-ga-aru | [富士山|ふじさん]に{登る:登っ}た((ことがあります))。 | I've climbed Mount Fuji.
+n4-168 | ta-koto-ga-aru | {日本}の{お酒}を{飲む:飲ん}だ((ことがあります))か。 | Have you ever drunk Japanese sake?
+n4-169 | ta-koto-ga-aru | {私}はまだ{一度}も{飛行機}に{乗る:乗っ}たことがありません。 | I've never been on a plane.
+n4-170 | koto-ga-aru | たまに{寝坊}して、{会社}に{遅れる:遅れ}る((ことがあります))。 | Now and then I oversleep and I'm late for work.
+n4-171 | koto-ga-aru | {父}は{日曜日}も{働く}((ことがあります))。 | My father sometimes works on Sundays too.
+n4-172 | koto-ga-aru | {忙しい}{時@とき}は、{昼ご飯}を{食べる:食べ}ないことがあります。 | When I'm busy, I sometimes skip lunch.
+n4-173 | node | {熱}がある((ので))、{今日}は{休む:休ま}せてください。 | I have a fever, so please let me have today off.
+n4-174 | node | {雨}な((ので))、{出かける:出かけ}ませんでした。 | It was raining, so I didn't go out.
+n4-175 | node | {道}が{分かる:分から}なかった((ので))、{人}に{聞く:聞き}ました。 | I didn't know the way, so I asked someone.
+n4-176 | noni | {一生懸命}{勉強}した((のに))、{試験}に{落ちる:落ち}た。 | I studied really hard, and I still failed the exam.
+n4-177 | noni | {約束}した((のに))、[田中|たなか]さんは{来る:来:こ}なかった。 | Tanaka didn't come, even though we'd arranged it.
+n4-178 | noni | {日曜日}な((のに))、{会社}に{行く:行か}なければなりません。 | Even though it's Sunday, I have to go to work.
+n4-179 | shi | この{店}は{安い}((し))、おいしいし、よく{来る:来:き}ます。 | This place is cheap and the food is good, so I come here a lot.
+n4-180 | shi | {今日}は{雨}だ((し))、{寒い}し、{家}にいましょう。 | It's raining and it's cold, so let's stay home today.
+n4-181 | shi | [佐藤|さとう]さんは{親切}だし、{頭}もいいです。 | Sato is kind, and clever too.
+n4-182 | tame-ni | {日本}で{働く}((ために))、{日本語}を{勉強}しています。 | I'm studying Japanese in order to work in Japan.
+n4-183 | tame-ni | {父}は{家族}の((ために))、{毎日}{遅い:遅く}まで{働く:働い}ています。 | My father works late every day for the sake of the family.
+n4-184 | tame-ni | {旅行}に{行く}((ために))、アルバイトをしています。 | I'm working part-time in order to go travelling.
+n4-185 | you-ni | {後ろ}の{人}にも{聞こえる}((ように))、{大きな}{声}で{話す:話し}てください。 | Please speak up so that the people at the back can hear too.
+n4-186 | you-ni | {漢字}が{読む:読め}る((ように))、{毎日}{練習}しています。 | I practise every day so that I'll be able to read kanji.
+n4-187 | you-ni | {忘れる:忘れ}ないように、{紙}に{書く:書い}ておきます。 | I'll write it down so I don't forget.
+n4-188 | you-ni-naru | {日本語}が{少し}{話す:話せ}る((ようになり))ました。 | I've reached the point where I can speak a little Japanese.
+n4-189 | you-ni-naru | {弟}は{一人}で{起きる:起き}られる((ようになり))ました。 | My little brother can get up by himself now.
+n4-190 | you-ni-naru | {最近}、{肉}を{食べる:食べ}なくなりました。 | Recently I've stopped eating meat.
+n4-191 | you-ni-suru | {毎日}{野菜}を{食べる:食べ}るようにしています。 | I make sure I eat vegetables every day.
+n4-192 | you-ni-suru | {授業}に{遅れる:遅れ}ない((ようにし))てください。 | Please make sure you aren't late for class.
+n4-193 | you-ni-suru | {子供}が{触る:触ら}ない((ようにし))てください。 | Please make sure the children don't touch it.
+n4-194 | koto-ni-suru | {今年}の{夏休み}は、{国}に{帰る:帰ら}ない((ことにし))ました。 | I've decided not to go home this summer.
+n4-195 | koto-ni-suru | いろいろ{考える:考え}て、その{会社}に{入る}((ことにし))ました。 | After thinking it over, I decided to join that company.
+n4-196 | koto-ni-suru | {毎朝}{一}{～時間}{歩く}ことにしています。 | I make it a rule to walk for an hour every morning.
+n4-197 | koto-ni-naru | {来月}から、[大阪|おおさか]の{会社}で{働く}((ことになり))ました。 | It's been decided that I'll work at the Osaka office from next month.
+n4-198 | koto-ni-naru | {会議}は{来週}の{月曜日}にする((ことになり))ました。 | The meeting has been set for next Monday.
+n4-199 | koto-ni-naru | {六}{～月}に{結婚}することになりました。 | I'm getting married in June.

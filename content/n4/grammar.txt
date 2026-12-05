@@ -329,3 +329,206 @@ form: Verb た-form + らどうですか · casual: ～たら？ ～たらどう
 note: A suggestion, softer than ～ほうがいい: {先生}に{聞く:聞い}てみたらどうですか. With friends ～たら？ alone is enough: {休む:休ん}だら？ More polite: ～たらいかがですか.
 choices: たらどうですか, たことがありますか, たばかりですか
 see: hou-ga-ii
+
+# ---- conditions
+== tara
+title: ～たら
+meaning: if ~; when ~ (once ~ has happened)
+form: Verb た-form + ら · い-adj ～かったら · な-adj and Noun + だったら
+note: The most widely usable "if": {雨}が{降る:降っ}たら{行く:行き}ません. For something sure to happen it means "when, once": {駅}に{着く:着い}たら{電話}してください. The second half can be a request, a plan or an invitation, which ～ば and ～と often can't take. With a past second half it reports a discovery: {窓}を{開ける:開け}たら{雪}が{降る:降っ}ていた.
+choices: たら, ても, たり, ては
+see: ba, to-cond, nara, tara-dou
+
+== ba
+title: ～ば
+meaning: if ~ (the condition that brings the result)
+form: う-verbs: the last う-sound becomes え + ば ({行く}→{行く:行け}ば) · る-verbs: ～れば ({食べる:食べ}れば) · {来る}→{来る:来:く}れば · する→すれば · い-adj ～ければ ({安い:安けれ}ば) · な-adj and Noun: ～なら(ば)
+note: The focus is on the condition: if this happens, that follows: この{薬}を{飲む:飲め}ば{治る:治り}ます. With いい it asks for advice: どうすればいいですか (what should I do?). When the first half is an action, the second half usually can't be a request or a wish; use ～たら there.
+choices: ば, ても, て, ながら
+see: tara, to-cond, ba-hodo, ba-yokatta, sae-ba
+
+== to-cond
+title: ～と (whenever, if)
+meaning: when ~, (then always) ~; if ~ (a natural result)
+form: Verb dictionary / ない form + と · い-adj + と · な-adj and Noun + だと
+note: The result follows automatically, every time: {春}になると{暖かい:暖かく}なる, このボタンを{押す}と{切符}が{出る:出}ます. It is also used for directions: {右}に{曲がる}と{駅}があります. The second half can't be your own wish, plan or request: ✗{駅}に{着く}と{電話}してください.
+choices: と, のに, ても, ながら
+see: tara, ba
+
+== nara
+title: ～なら
+meaning: if (it's the case that) ~; if it's ~ you mean
+form: Plain form + なら · Noun and な-adj + なら
+note: Takes up what someone has just said, or the situation, and gives advice or an opinion about it: [京都|きょうと]に{行く}なら、{秋}がいいですよ. With a noun it means "if it's ~ (you want)": {魚}なら、あの{店}がおいしいです. The second half can even come first in time: {行く}なら{切符}を{買う:買っ}ておいたほうがいい.
+choices: なら, ので, と, ても
+see: tara, ba
+
+== ba-hodo
+title: ～ば～ほど
+meaning: the more ~, the more ~
+form: Verb ば-form + the same verb + ほど · い-adj ～ければ + the same い-adj + ほど · な-adj なら + な-adj な + ほど
+note: The same word comes twice: {練習}すればするほど{上手}になる (the more you practise, the better you get). The ば part is sometimes left out: {日本語}は{勉強}するほど{面白い}.
+choices: ほど, まで, しか, のに
+see: hodo, ba
+
+== te-mo
+title: ～ても
+meaning: even if ~; even though ~
+form: Verb て-form + も · い-adj ～くても · な-adj and Noun + でも
+note: The result is not what the first half would lead you to expect: {雨}が{降る:降っ}ても{行く:行き}ます. With a question word it means "no matter ~": {何@なん}{～回}{聞く:聞い}ても{分かる:分かり}ません. ～ても simply states the contrast; ～のに is about something that really happened and adds surprise or complaint.
+choices: ても, たら, て, たり
+see: noni, tatoe-temo, ikura-temo, to-shite-mo
+
+== ba-yokatta
+title: ～ばよかった
+meaning: I should have ~; I wish I had ~
+form: Verb ば-form + よかった · Verb ない → なければよかった
+note: Regret about the past: もっと{勉強}すればよかった. The negative wishes you hadn't: あんなことを{言う:言わ}なければよかった. ～たらよかった means the same and is a little more casual.
+choices: よかった, いいです, ほど
+see: ba, hou-ga-ii
+
+# ---- time
+== toki
+title: ～{時@とき}
+meaning: when ~, at the time ~
+form: Plain form + {時@とき} · い-adj + {時@とき} · な-adj な + {時@とき} · Noun の + {時@とき}
+note: The tense before {時@とき} shows the order. Dictionary form: the second half comes first or at the same moment: {日本}へ{行く}{時@とき}、{空港}でカメラを{買う:買い}ました (on the way). た-form: the second half comes after: {日本}へ{行く:行っ}た{時@とき}、カメラを{買う:買い}ました (once in Japan).
+choices: {時@とき}, まで, から, のに
+see: aida, mae-ato
+
+== aida
+title: ～{間@あいだ}／～{間@あいだ}に
+meaning: while ~, during ~ (the whole time) / at some point during ~
+form: Verb ている or dictionary form + {間@あいだ}(に) · Noun の + {間@あいだ}(に)
+note: {間@あいだ} alone fills the whole stretch of time: {夏休み}の{間@あいだ}、ずっと{国}にいました. {間@あいだ}に marks one moment inside it: {留守}の{間@あいだ}に{泥棒}が{入る:入っ}た. うちに adds the idea of "before it changes".
+choices: {間@あいだ}, {間@あいだ}に, まで, までに
+see: uchi-ni, nagara, toki
+
+== nagara
+title: ～ながら
+meaning: while ~ing (doing two things at once)
+form: Verb stem + ながら
+note: One person does two things at the same time, and the main action comes second: {音楽}を{聞く:聞き}ながら{勉強}します (the studying is what matters). For two different people, use {間@あいだ}: {母}が{寝る:寝}ている{間@あいだ}.
+choices: ながら, ずに, たい, に
+see: aida, nagara-mo, tsutsu
+
+== tokoro
+title: ～ところだ
+meaning: about to ~ / in the middle of ~ing / have just ~ed
+form: Verb dictionary form + ところ (about to) · Verb ている + ところ (in the middle of) · Verb た + ところ (just did)
+note: The form before ところ picks the moment: {今}から{出かける}ところです (just about to go out), {今}{料理}を{作る:作っ}ているところです (cooking right now), {今}{駅}に{着く:着い}たところです (have just this moment arrived). ～たところ is "this very moment"; ～たばかり can be days or months ago.
+choices: ところです, はずです, つもりです, ことがあります
+see: ta-bakari, tokoro-ni, ta-tokoro, tokoro-datta
+
+== ta-bakari
+title: ～たばかり
+meaning: have only just ~ed (it hasn't been long)
+form: Verb た-form + ばかり
+note: The speaker feels little time has passed, even if it was months ago: {先月}{日本}に{来る:来:き}たばかりです. That's why ～たばかりなのに (even though I only just ~) is so common: {買う:買っ}たばかりなのに{壊れる:壊れ}た. For "this very moment", use ～たところ.
+choices: ばかり, はず, つもり, こと
+see: tokoro, te-bakari, bakari-da
+
+== made-ni
+title: ～までに
+meaning: by ~ (a deadline)
+form: Time / Verb dictionary form + までに
+note: まで is "until": the action goes on up to that point ({五}{～時}まで{働く:働き}ます). までに is "by": the action happens once, some time before it ({五}{～時}までに{帰る:帰り}ます).
+choices: までに, まで, から, だけ
+see: kara-made
+
+== hajimeru-owaru
+title: ～{始める}／～{終わる}／～{続ける}
+meaning: start ~ing / finish ~ing / keep ~ing
+form: Verb stem + {～始める} / {～終わる} / {～続ける}
+note: They join another verb's stem: {雨}が{降る:降り}{～始める:始め}た, この{本}はもう{読む:読み}{～終わる:終わり}ました, {三}{～時間}{歩く:歩き}{～続ける:続け}た. The new verb conjugates like any る- or う-verb. ～{出す} (N3) is a sudden start.
+choices: {～始める:始め}, {～終わる:終わり}, {～続ける:続け}
+see: dasu, kakeru
+
+== ta-koto-ga-aru
+title: ～たことがある
+meaning: have ~ed before (experience)
+form: Verb た-form + ことがあります · never: ～たことがありません
+note: Something you have done at some point in your life: [富士山|ふじさん]に{登る:登っ}たことがあります. It is not for recent or regular actions: ✗{今朝}{朝ご飯}を{食べる:食べ}たことがあります.
+choices: ことがあります, ばかりです, ところです, はずです
+see: koto-ga-aru
+
+== koto-ga-aru
+title: ～ことがある (sometimes)
+meaning: sometimes ~, there are times when ~
+form: Verb dictionary / ない form + ことがあります
+note: Something that happens now and then: {朝}{起きる:起き}られないことがあります. It often comes with ときどき or たまに. Compare ～たことがある: I have ~ed before.
+choices: ことがあります, ことにします, ところです, つもりです
+see: ta-koto-ga-aru
+
+# ---- reasons, purpose and decisions
+== node
+title: ～ので
+meaning: because ~, since ~ (softer than から)
+form: Plain form + ので · な-adj and Noun + なので
+note: Presents the reason as a plain fact, so it sounds softer and more polite than から, which makes it good for excuses and requests: {熱}があるので、{休む:休ま}せてください. In speech it often becomes んで. Nouns and な-adjectives take な: {雨}なので.
+choices: ので, のに, けど, と
+see: kara-because, noni, te-reason
+
+== noni
+title: ～のに
+meaning: even though ~, despite ~ (with surprise or complaint)
+form: Plain form + のに · な-adj and Noun + なのに
+note: What happened goes against what you expected, and the speaker feels surprised, let down or annoyed: {一生懸命}{勉強}したのに、{試験}に{落ちる:落ち}た. It can't be followed by your own request, plan or invitation. ～ても is a neutral "even if"; ～のに is about something that really happened.
+choices: のに, ので, から, と
+see: te-mo, kuse-ni, ni-mo-kakawarazu
+
+== shi
+title: ～し
+meaning: and (what's more) ~ (giving several reasons)
+form: Plain form + し · な-adj and Noun + だし
+note: Lists reasons or points, usually two or three, and hints there are more: この{店}は{安い}し、おいしいし、よく{来る:来:き}ます. A single し suggests "among other things": {雨}だし、{家}にいよう.
+choices: し, ても, のに, たり
+see: node
+
+== tame-ni
+title: ～ために (purpose)
+meaning: in order to ~, for (the sake of) ~
+form: Verb dictionary form + ために · Noun の + ために
+note: A purpose the subject controls: {日本}で{働く}ために{日本語}を{勉強}しています. With a noun it is "for the sake of": {家族}のために{働く}. If the verb is something you can't control (a potential form, an intransitive verb), use ように instead. ため can also give a cause.
+choices: ために, ように, ので, のに
+see: you-ni, tame-cause
+
+== you-ni
+title: ～ように (so that)
+meaning: so that ~, in order that ~ (a result you hope for)
+form: Verb dictionary form / ない form / potential + ように
+note: The goal is a state, not an action you simply carry out: {後ろ}の{人}にも{聞こえる}ように、{大きな}{声}で{話す:話し}てください. It typically follows potential forms, ない-forms and verbs you can't control. For an action you control, use ために: ✗{日本}へ{行く}ように{お金}をためる.
+choices: ように, ために, ので, のに
+see: tame-ni, you-ni-iu, masu-you-ni
+
+== you-ni-naru
+title: ～ようになる
+meaning: come to ~, reach the point where ~ (a change)
+form: Verb dictionary form / potential + ようになる · not any more: ～なくなる
+note: A change in ability or habit that came about over time: {日本語}が{話す:話せ}るようになりました, {子供}が{野菜}を{食べる:食べ}るようになった. For "not any more", ～なくなる is the usual form: {肉}を{食べる:食べ}なくなった.
+choices: ようになり, ようにし, ことになり, ことにし
+see: you-ni-suru, te-iku-kuru
+
+== you-ni-suru
+title: ～ようにする
+meaning: make sure to ~, try to ~ (as a habit)
+form: Verb dictionary / ない form + ようにする · ～ようにしている (a habit you keep up)
+note: A conscious effort to do something regularly: {毎日}{野菜}を{食べる:食べ}るようにしています. With ない it is avoiding something: {夜}{遅い:遅く}{食べる:食べ}ないようにしています. ～ようにしてください politely asks for a habit: {遅れる:遅れ}ないようにしてください.
+choices: ようにし, ようになり, ことにし
+see: you-ni-naru, koto-ni-suru
+
+== koto-ni-suru
+title: ～ことにする
+meaning: decide to ~
+form: Verb dictionary / ない form + ことにする · ～ことにしている (a rule you have set yourself)
+note: The speaker's own decision: {来年}、{日本}に{行く}ことにしました. ～ことにしている is a personal rule you keep: {毎朝}{歩く}ことにしています. Compare ～ことになる, where the decision is made by others or by circumstances.
+choices: ことにし, ようにし, ようになり, ことがあり
+see: koto-ni-naru, koto-ni-natte-iru, you-ni-suru
+
+== koto-ni-naru
+title: ～ことになる
+meaning: it has been decided that ~; it turns out that ~
+form: Verb dictionary / ない form + ことになる
+note: A decision made by someone else, or something that came about: {来月}から[大阪|おおさか]の{会社}で{働く}ことになりました. People also use it for their own news, to sound modest: {結婚}することになりました. ～ことになっている is a standing rule.
+choices: ことになり, ようになり, ことがあり
+see: koto-ni-suru, koto-ni-natte-iru
