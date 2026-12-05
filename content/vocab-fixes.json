@@ -177,7 +177,8 @@
   {"e": "反する", "r": "はんする", "m": "to go against, to be contrary to", "lv": 2},
   {"e": "応える", "r": "こたえる", "m": "to respond to; to live up to (expectations)", "lv": 2},
   {"e": "込める", "r": "こめる", "m": "to put (feelings) into; to load", "lv": 2},
-  {"e": "反面", "r": "はんめん", "m": "the other side; on the other hand", "lv": 2}
+  {"e": "反面", "r": "はんめん", "m": "the other side; on the other hand", "lv": 2},
+  {"e": "社員", "r": "しゃいん", "m": "company employee, staff member", "lv": 3}
  ],
  "kana": [
   "所為|せい", "唯|たった", "可愛そう|かわいそう", "お洒落|おしゃれ", "掻く|かく", "咥える|くわえる", "胡椒|こしょう", "鼠|ねずみ",

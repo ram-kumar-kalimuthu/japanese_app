@@ -29,9 +29,9 @@ n3-024 | tabi-ni | {旅行}のたびに、{家族}に{お土産}を{買う:買�
 n3-025 | goto-ni | このバスは{一}{～時間}((ごとに)){出る:出}ます。 | This bus leaves every hour.
 n3-026 | goto-ni | この{公園}は{季節}((ごとに)){景色}が{変わる:変わり}ます。 | The scenery in this park changes with each season.
 n3-027 | goto-ni | {雨}が{降る}ごとに{暖かい:暖かく}なっていく。 | It gets warmer with each rainfall.
-n3-028 | oki-ni | この{薬}は{一}{～日}((おきに)){飲む:飲ん}でください。 | Take this medicine every other day.
+n3-028 | oki-ni | この{薬}は{一日@いちにち}((おきに)){飲む:飲ん}でください。 | Take this medicine every other day.
 n3-029 | oki-ni | {道}には{十}メートル((おきに)){木}が{植える:植え}てある。 | Trees are planted every ten metres along the road.
-n3-030 | oki-ni | {兄}は{一}{～週間}おきに{髪}を{切る:切り}に{行く}。 | My older brother gets his hair cut every other week.
+n3-030 | oki-ni | {兄}は[一|いっ]{～週間}おきに{髪}を{切る:切り}に{行く}。 | My older brother gets his hair cut every other week.
 n3-031 | kara-ni-kakete | {三}{～月}から[四月|しがつ]((にかけて))、{桜}が{咲く:咲き}ます。 | Cherry blossoms bloom from March through April.
 n3-032 | kara-ni-kakete | {今夜}から{明日}の{朝}((にかけて))、{強い}{雨}が{降る}でしょう。 | Heavy rain is expected from tonight through tomorrow morning.
 n3-033 | kara-ni-kakete | {首}から{肩}にかけて{痛い}です。 | It hurts from my neck down to my shoulders.
@@ -163,7 +163,7 @@ n3-158 | temo-kamawanai | {少し}{遅れる:遅れ}ても(({構う:構わ}な�
 n3-159 | temo-kamawanai | すみません、この{席}に{座る:座っ}ても{構う:構い}ませんか。 | Excuse me, would you mind if I sat here?
 n3-160 | te-moraenai-ka | すみません、{少し}{待つ:待っ}て((いただけませんか))。 | Excuse me, could you wait a moment?
 n3-161 | te-moraenai-ka | この{書類}を{日本語}に{訳す:訳し}て((いただけませんか))。 | Could you translate this document into Japanese?
-n3-162 | te-moraenai-ka | {重い}から、ちょっと{手伝う:手伝っ}てもらえない? | It's heavy. Could you give me a hand?
+n3-162 | te-moraenai-ka | {重い}から、ちょっと{手伝う:手伝っ}てもらえない？ | It's heavy. Could you give me a hand?
 n3-163 | te-tamaranai | {今日}は{暑い:暑く}て((たまらない))。 | It's unbearably hot today.
 n3-164 | te-tamaranai | {国}の{家族}に{会う:会い}たくて((たまらない))。 | I'm dying to see my family back home.
 n3-165 | te-tamaranai | {試験}の{結果}が{心配}でたまらない。 | I'm terribly worried about the exam results.
@@ -213,7 +213,7 @@ n3-208 | rashii-typical | {今日}は{暖かい:暖かく}て、{春}らしい{�
 n3-209 | rashii-typical | {遅刻}するなんて、{真面目}な{彼}らしくない。 | Being late isn't like him at all. He's so conscientious.
 n3-210 | rashii-typical | {学生}なら{学生}らしく、もっと{勉強}しなさい。 | If you're a student, act like one and study more.
 n3-211 | tte | {明日}は{先生}が{休む}んだ((って))。 | I heard the teacher's off tomorrow.
-n3-212 | tte | [佐藤|さとう]さん((って))、どんな{人}? | What's this Sato like?
+n3-212 | tte | [佐藤|さとう]さん((って))、どんな{人}？ | What's this Sato like?
 n3-213 | tte | {日本}って、{本当}に{電車}が{時間}どおりに{来る}んだね。 | Trains in Japan really do come on time, don't they.
 n3-214 | to-iu-no-wa | 「{特急}」((というのは))、{止まる}{駅}が{少ない}{電車}のことです。 | A tokkyu is a train that stops at only a few stations.
 n3-215 | to-iu-no-wa | 「{留守}」((というのは))、{家}にいないという{意味}です。 | "Rusu" means not being at home.
@@ -224,7 +224,7 @@ n3-219 | to-iu-koto-da | {全部}{売れる:売れ}たということは、{人�
 n3-220 | janai-ka | {何@なん}{～時}だと{思う:思っ}ているんだ。{遅い}((じゃないか))。 | What time do you think it is? You're late!
 n3-221 | janai-ka | {上手}に{書く:書ける}((じゃないか))。 | Hey, you can write well!
 n3-222 | janai-ka | {一度}{失敗}したくらいで、やめることはないじゃないか。 | You don't have to give up just because you failed once!
-n3-223 | kke | {会議}は{何@なん}{～時}からだった((っけ))? | What time was the meeting again?
+n3-223 | kke | {会議}は{何@なん}{～時}からだった((っけ))？ | What time was the meeting again?
 n3-224 | kke | あの{人}の{名前}、{何@なん}だ((っけ))。 | What was that person's name again?
 n3-225 | kke | {明日}って{休み}でしたっけ。 | Is tomorrow a day off, did you say?
 n3-226 | ka-shira | {明日}は{晴れる}((かしら))。 | I wonder if it'll be sunny tomorrow.

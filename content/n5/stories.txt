@@ -13,7 +13,7 @@ en: My day
 - {毎朝}{七}{～時}に{起きる:起き}ます。 | I get up at seven every morning.
 - {朝ご飯}は{パン}と{卵}です。{コーヒー}も{飲む:飲み}ます。 | Breakfast is bread and eggs. I drink coffee too.
 - {八}{～時}{半}に{電車}で{大学}へ{行く:行き}ます。 | At half past eight I go to university by train.
-- {授業}は{九}{～時}から{三}{～時}までです。 | Classes are from nine to three.
+- {授業}は{九@く}{～時}から{三}{～時}までです。 | Classes are from nine to three.
 - {授業}の{後}で、{図書館}で{日本語}を{勉強}します。 | After class I study Japanese at the library.
 - {夜}は{家}で{晩ご飯}を{作る:作り}ます。[十一時|じゅういちじ]に{寝る:寝}ます。 | In the evening I cook dinner at home. I go to bed at eleven.
 q: マリアさんは{何@なん}で{大学}へ{行く:行き}ますか。 | How does Maria go to university? | {バス}で / *{電車}で / {自転車}で

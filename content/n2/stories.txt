@@ -1,2 +1,167 @@
 # N2 reading passages and listening dialogues (same format as content/n5/stories.txt).
 # Dialogues: A is the woman (main voice), B the man (second, lower voice).
+
+== r-working-from-home
+kind: reading
+title: {家}で{働く}ということ
+en: Working from home
+- {最近}、{会社}に{行く:行か}ずに{家}で{働く}{人}が{増える:増え}ている。 | These days more and more people work from home instead of going to the office.
+- インターネットの{発達}に{伴う:伴っ}て、どこでも{仕事}ができるようになったからだ。 | That's because, with the spread of the internet, work can be done anywhere.
+- {家}で{働く}と、{通勤}に{時間}がかからない{上}に、{自分}のペースで{仕事}ができる。 | Working from home saves commuting time, and you can work at your own pace.
+- {家族}と{過ごす}{時間}が{増える:増え}たという{人}も{多い}。 | Many people also say they spend more time with their families.
+- その{一方}で、{問題}もある。 | On the other hand, there are problems too.
+- {同僚}と{直接}{話す}{機会}が{減る}ため、{寂しい}と{感じる}{人}が{少ない:少なく}ない。 | With fewer chances to talk to colleagues face to face, quite a few people feel lonely.
+- また、{仕事}と{生活}の{区別}がつきにくく、{夜}{遅い:遅く}まで{働く:働い}てしまうこともある。 | It's also hard to separate work from home life, and people sometimes end up working late into the night.
+- {家}で{働く}からといって、{楽}になるわけではないのだ。 | Working from home doesn't automatically make life easier.
+- {大切}なのは、{自分}に{合う:合っ}た{働く:働き}{方@かた}を{選ぶ}ことにほかならない。 | What really matters is choosing the way of working that suits you.
+q: {家}で{働く}{人}が{増える:増え}た{理由}は{何@なん}ですか。 | Why are more people working from home? | {会社}が{狭い:狭く}なったから / *どこでも{仕事}ができるようになったから / {通勤}が{禁止}されたから
+q: {家}で{働く}ことの{問題}として{正しい}のはどれですか。 | Which is given as a problem with working from home? | {通勤}に{時間}がかかる / {家族}と{過ごす}{時間}が{減る} / *{寂しい}と{感じる}{人}がいる
+q: この{文}を{書く:書い}た{人}が{一番}{言う:言い}たいことは{何@なん}ですか。 | What is the writer's main point? | {家}で{働く}ほうが{必ず}{楽}だ / *{自分}に{合う:合っ}た{働く:働き}{方@かた}を{選ぶ}ことが{大切}だ / {会社}に{行く}べきだ
+
+== r-shop-notice
+kind: reading
+title: {営業}{時間}{変更}のお{知らせ}
+en: Notice of new opening hours
+- いつもご{利用}いただき、ありがとうございます。 | Thank you very much for shopping with us.
+- {来月}から、{営業}{時間}を{次}のとおり{変更}いたします。 | From next month, our opening hours will change as follows.
+- {平日}は{午前}{十}{～時}から{午後}{八}{～時}まで、{土曜日}と{日曜日}は{午前}{九@く}{～時}から{午後}{六}{～時}までとなります。 | Weekdays: 10 a.m. to 8 p.m. Saturdays and Sundays: 9 a.m. to 6 p.m.
+- {店員}の{不足}に{伴う}{変更}です。 | The change is due to a shortage of staff.
+- お{客}{～様}には{大変}ご{迷惑}をおかけしますが、ご{理解}くださいますようお{願い}{申し上げる:申し上げ}ます。 | We apologise for any inconvenience and ask for your understanding.
+- なお、{商品}の{配達}は{今}までどおり{毎日}{行う:行い}ます。 | Deliveries will continue every day as before.
+- ご{質問}がございましたら、{店員}までお{尋ねる:尋ね}ください。 | If you have any questions, please ask a member of staff.
+q: {平日}は{何@なん}{～時}まで{開く@あく:開い}ていますか。 | Until what time is the shop open on weekdays? | {午後}{六}{～時} / *{午後}{八}{～時} / {午後}{十}{～時}
+q: {営業}{時間}を{変更}する{理由}は{何@なん}ですか。 | Why are the hours changing? | {客}が{減る:減っ}たから / *{働く}{人}が{足りる:足り}ないから / {商品}が{足りる:足り}ないから
+q: {変わる:変わら}ないものはどれですか。 | What is NOT changing? | {平日}の{営業}{時間} / {土曜日}の{営業}{時間} / *{配達}
+
+== r-volunteering
+kind: reading
+title: ボランティアを{通す:通し}て
+en: What volunteering taught me
+- {大学}{二}{～年}の{夏}、{友達}に{誘う:誘わ}れたのをきっかけに、{地震}の{被害}を{受ける:受け}た{町}でボランティアをした。 | In the summer of my second year at university, a friend invited me, and I volunteered in a town hit by an earthquake.
+- {初め}は、{自分}に{何@なに}ができるのか{不安}でならなかった。 | At first I was terribly worried about what I could possibly do.
+- {仕事}は{家}の{片付け}や{食事}の{準備}など、{簡単}なことばかりだった。 | The work was all simple things like clearing up houses and preparing meals.
+- ところが、{町}の{人}たちは{私}たちの{手}を{握る:握っ}て、{何@なん}{～度}も「ありがとう」と{言う:言っ}てくれた。 | But the people there took our hands and thanked us again and again.
+- その{時}、{私}は{涙}を{流す:流さ}ずにはいられなかった。 | At that moment I couldn't hold back my tears.
+- {実際}にその{町}に{行く:行っ}て{初めて}、ニュースだけでは{分かる:分から}ないことがあると{知る:知っ}た。 | Only by actually going there did I learn that there are things the news can't tell you.
+- {大きな}ことはできなくても、{誰}かの{役に立つ}ことはできる。 | Even if you can't do anything big, you can still help someone.
+- この{経験}を{通す:通し}て{学ぶ:学ん}だことは、{一生}{忘れる:忘れ}{～難い:がたい}ものになった。 | What I learned through this experience is something I'll never forget.
+q: この{人}がボランティアをしたきっかけは{何@なん}ですか。 | What led this person to volunteer? | *{友達}に{誘う:誘わ}れたこと / ニュースを{見る:見}たこと / {大学}の{授業}
+q: ボランティアの{仕事}はどんなものでしたか。 | What was the volunteer work like? | {家}を{建てる}{仕事} / *{片付け}や{食事}の{準備} / {病院}の{仕事}
+q: この{人}がその{町}に{行く:行っ}て{分かる:分かっ}たことは{何@なん}ですか。 | What did this person realise by going there? | *ニュースだけでは{分かる:分から}ないことがある / ボランティアは{簡単}だ / {大きな}ことをしなければ{意味}がない
+
+== r-food-waste
+kind: reading
+title: {捨てる:捨て}られる{食べ物}
+en: Food that gets thrown away
+- まだ{食べる:食べ}られる{食べ物}が、{毎日}たくさん{捨てる:捨て}られている。 | Every day, large amounts of food that could still be eaten are thrown away.
+- {店}では、{期限}が{近い}{商品}は{売る:売れ}にくいため、{捨てる:捨て}ざるを{得る@える:得}ないことが{多い}。 | In shops, products near their date don't sell, so they often have to be thrown out.
+- {問題}は{店}に{限る:限ら}ない。{家庭}でも、{買う:買い}すぎた{野菜}や{残る:残っ}た{料理}が{捨てる:捨て}られている。 | It isn't just shops. At home, too, vegetables bought in excess and leftover meals get thrown away.
+- {世界}には、{食べ物}が{足りる:足り}なくて{困る:困っ}ている{人}が{大勢}いるにもかかわらず、だ。 | And this despite the many people around the world who don't have enough to eat.
+- {食べ物}を{無駄}にするのは、もったいないばかりか、{環境}にも{悪い}{影響}を{与える}。 | Wasting food isn't just a shame; it harms the environment too.
+- では、{私}たちには{何@なに}ができるだろうか。 | So what can we do?
+- {必要}な{分@ぶん}だけ{買う}。{残る:残っ}たら、{次}の{日@ひ}に{食べる}。 | Buy only what we need. Eat the leftovers the next day.
+- {一人}{一人}の{小さな}{努力}が、{大きな}{変化}につながるに{違いない}。 | Each person's small efforts are sure to add up to a big change.
+q: {店}で{食べ物}が{捨てる:捨て}られる{理由}は{何@なん}ですか。 | Why does food get thrown away in shops? | {味}が{悪い}から / *{期限}が{近い}と{売る:売れ}にくいから / {値段}が{高い}から
+q: {家庭}で{捨てる:捨て}られているものはどれですか。 | What gets thrown away at home? | *{買う:買い}すぎた{野菜} / {古い}{服} / {新しい}{商品}
+q: {私}たちにできることとして、この{文}が{挙げる:挙げ}ているのはどれですか。 | Which of these does the text suggest we can do? | {店}で{買う:買わ}ない / *{必要}な{分@ぶん}だけ{買う} / {毎日}{料理}を{作る}
+
+== r-hometown
+kind: reading
+title: {故郷@こきょう}の{駅}
+en: The station in my hometown
+- {東京}で{働く:働き}{始める:始め}てからというもの、{故郷@こきょう}に{帰る}のは{一}{～年}に{一度}だけになった。 | Ever since I started working in Tokyo, I've only gone home once a year.
+- {小さな}{駅}に{降りる:降り}ると、{空気}のにおいまで{懐かしい}。 | When I get off at the little station, even the smell of the air brings back memories.
+- {駅}の{前}の{店}は{少ない:少なく}なり、{町}は{帰る}たびに{静か}になっていく。 | There are fewer shops in front of the station now, and the town gets quieter every time I return.
+- {子供}のころ{毎日}{遊ぶ:遊ん}だ{公園}にも、{今}は{誰}もいない。 | The park where I played every day as a child is empty now.
+- それでも、{母}の{顔}を{見る:見}ると、{時間}が{止まる:止まっ}たかのように{感じる}。 | Still, when I see my mother's face, it feels as if time has stood still.
+- {母}は「{体}に{気をつける:気をつけ}なさいよ」と{言う:言い}ながら、{私}の{好き}な{料理}を{作る:作っ}てくれる。 | Telling me to look after myself, my mother cooks my favourite dishes.
+- {東京}に{戻る}{電車}の{中}で{窓}の{外}を{見る:見}るにつけ、{故郷@こきょう}のよさを{思う}。 | On the train back to Tokyo, every time I look out of the window I think how good my hometown is.
+- {便利}な{都会}の{生活}にはない{何@なに}かが、{故郷@こきょう}にはあるのだ。 | My hometown has something that convenient city life lacks.
+q: この{人}はどのくらい{故郷@こきょう}に{帰る:帰り}ますか。 | How often does this person go home? | {毎月} / *{一}{～年}に{一度} / {毎週}
+q: {故郷@こきょう}の{町}はどう{変わる:変わり}ましたか。 | How has the hometown changed? | {店}が{増える:増え}た / *{静か}になった / {人}が{増える:増え}た
+q: {東京}に{戻る}{電車}の{中}で、この{人}は{何@なに}を{思う:思い}ますか。 | What does this person think about on the train back to Tokyo? | {東京}のほうがいい / *{故郷@こきょう}はいい / もう{帰る:帰り}たくない
+
+== l-interview
+kind: listening
+title: {面接}
+en: A job interview
+B: では、この{会社}を{志望}した{理由}を{教える:教え}てください。 | So, please tell us why you applied to this company.
+A: はい。{大学}で{環境}について{学ぶ}うちに、{環境}に{優しい}{製品}を{作る}{仕事}がしたいと{思う}ようになりました。 | As I studied the environment at university, I came to want a job making environmentally friendly products.
+B: なるほど。{学生}{時代}に{力}を{入れる:入れ}たことは{何@なん}ですか。 | I see. What did you put the most effort into as a student?
+A: {留学生}を{支える}サークルの{活動}です。{活動}を{通す:通し}て、{人}をまとめる{難しい:難しさ}を{学ぶ:学び}ました。 | A club that supported international students. Through it I learned how hard it is to bring people together.
+B: {入社}したら、{最初}は{工場@こうじょう}で{働く:働い}てもらうことになりますが、{大丈夫}ですか。 | If you join us, you'd start out working at the factory. Is that all right?
+A: はい。{実際}に{作る}{現場}を{知る:知ら}ないことには、いい{製品}は{作る:作れ}ないと{思う:思い}ます。 | Yes. I don't think you can make good products without knowing how they're actually made.
+B: {最後}に、{何@なに}か{質問}はありますか。 | Finally, do you have any questions?
+A: {入社}までに{勉強}しておくべきことがあれば、{教える:教え}ていただけますか。 | If there's anything I should study before joining, could you tell me?
+B: {英語}ですね。{海外}の{工場@こうじょう}とのやり{取る:取り}が{多い}ので。 | English. We deal a lot with factories overseas.
+q: {女}の{人}がこの{会社}を{選ぶ:選ん}だ{理由}は{何@なん}ですか。 | Why did the woman choose this company? | {給料}がいいから / *{環境}に{優しい}{製品}を{作る:作り}たいから / {海外}で{働く:働き}たいから
+q: {入社}したら、{女}の{人}は{最初}にどこで{働く:働き}ますか。 | Where will the woman work first if she joins? | {海外} / *{工場@こうじょう} / {大学}
+q: {男}の{人}は、{入社}までに{何@なに}を{勉強}するといいと{言う:言い}ましたか。 | What did the man say she should study before joining? | {環境} / {製品}の{作る:作り}{方@かた} / *{英語}
+
+== l-order
+kind: listening
+title: {注文}の{問い合わせ}
+en: A query about an order
+A: お{電話}ありがとうございます。お{客}{～様}センターでございます。 | Thank you for calling. Customer centre.
+B: すみません、{先週}{注文}した{商品}がまだ{届く:届か}ないんですが。 | Excuse me, the item I ordered last week still hasn't arrived.
+A: {申し訳}ございません。{注文}{番号}をお{願い}できますか。 | I'm very sorry. Could I have your order number?
+B: えーと、{三}{五}{八}{二}です。 | Er, it's 3582.
+A: {確認}いたします。……{大変}{申し訳}ございません。{商品}が{足りる:足り}なくて、お{送る:送り}するのが{遅れる:遅れ}ております。 | Let me check... I'm terribly sorry. We've run short of that item, so we're late sending it out.
+B: いつ{届く}んですか。{来週}の{誕生日}に{間に合う:間に合わ}ないと{困る}んですが。 | When will it come? It's no good unless it arrives in time for a birthday next week.
+A: {商品}が{届く:届き}{次第}、すぐにお{送る:送り}いたします。{金曜日}までには{届く}{予定}です。 | We'll send it the moment the stock comes in. It should reach you by Friday.
+B: もし{間に合う:間に合わ}なかったら、キャンセルできますか。 | If it doesn't make it in time, can I cancel?
+A: はい、その{場合}は{料金}はいただきません。ただ、{届く}{日@ひ}のお{約束}はいたしかねます。 | Yes, in that case there's no charge. I'm afraid, though, that I can't promise a delivery date.
+B: {分かる:分かり}ました。じゃ、{待つ:待ち}ます。 | All right. Then I'll wait.
+q: {商品}が{届く:届か}ない{理由}は{何@なん}ですか。 | Why hasn't the item arrived? | {住所}が{違う:違っ}ていたから / *{商品}が{足りる:足り}ないから / {注文}{番号}が{違う:違っ}ていたから
+q: {商品}はいつごろ{届く}{予定}ですか。 | When is the item expected to arrive? | {誕生日}の{後} / *{金曜日}まで / {今日}
+q: {男}の{人}はこれからどうしますか。 | What will the man do now? | すぐキャンセルする / {別}の{店}で{買う} / *{商品}が{届く}のを{待つ}
+
+== l-welcome-party
+kind: listening
+title: {歓迎}パーティーの{相談}
+en: Planning a welcome party
+A: {来月}{入る:入っ}てくる{新しい}{社員}の{歓迎}パーティー、どうしようか。 | What shall we do about the welcome party for the new staff starting next month?
+B: {去年}はレストランだったけど、{費用}をめぐって{文句}が{出る:出}たんだよね。 | Last year it was at a restaurant, but there were complaints about the cost.
+A: そうそう。{高い}{上}に{料理}も{少ない:少なかっ}たって。 | That's right. People said it was expensive and there wasn't much food.
+B: {今年}は{会社}の{会議室}でやるとしたら、どうかな。 | How about if we held it in a meeting room at the office this year?
+A: {安い}にしても、ちょっと{寂しい}んじゃない？{新しい}{人}たちにしたら、{会社}の{外}のほうが{楽しい}と{思う}よ。 | It'd be cheaper, but isn't that a bit dreary? I think the new people would enjoy somewhere outside the office more.
+B: じゃあ、{予算}に{応じる:応じ}て{料理}が{選ぶ:選べ}る{店}を{探す:探し}てみようか。 | Then shall I look for a place where we can choose the food to fit our budget?
+A: いいね。{肉}にしろ{魚}にしろ、{量}が{多い}ところがいいな。 | Good idea. Meat or fish, somewhere with big portions would be best.
+B: {分かる:分かっ}た。{金曜日}までに{三つ}ぐらい{探す:探し}て、{連絡}するよ。 | OK. I'll find about three places and let you know by Friday.
+q: {去年}のパーティーは{何@なに}が{問題}でしたか。 | What was the problem with last year's party? | {場所}が{遠い:遠かっ}た / *{高い}のに{料理}が{少ない:少なかっ}た / {新しい}{社員}が{来る:来:こ}なかった
+q: {女}の{人}が{会議室}に{反対}する{理由}は{何@なん}ですか。 | Why is the woman against using the meeting room? | {費用}が{高い}から / *{新しい}{人}たちが{楽しむ:楽しめ}ないと{思う}から / {狭い}から
+q: {男}の{人}はこれから{何@なに}をしますか。 | What will the man do next? | {会議室}を{予約}する / *{店}を{探す} / {新しい}{社員}に{連絡}する
+
+== l-clinic
+kind: listening
+title: {検査}の{結果}
+en: Test results
+A: {検査}の{結果}ですが、{胃}が{少し}{弱い:弱く}なっていますね。 | About your test results: your stomach has become a little weak.
+B: {手術}が{必要}ですか。 | Do I need an operation?
+A: いえ、{手術}はしないで{済む}と{思う:思い}ます。ただ、{生活}を{変える:変え}ないことには、よくなりませんよ。 | No, I think we can avoid an operation. But it won't get better unless you change your lifestyle.
+B: {仕事}が{忙しい:忙しく}て、{食事}の{時間}も{決まる:決まっ}ていないんです。 | Work is so busy that I don't eat at regular times.
+A: {夜}{遅い:遅く}に{食べる}のは、{胃}によくありません。このままだと、もっと{悪い:悪く}なるおそれがあります。 | Eating late at night is bad for your stomach. At this rate it may get worse.
+B: {分かる:分かり}ました。{お酒}もやめたほうがいいですか。 | I see. Should I give up alcohol too?
+A: しばらくは{飲む:飲ま}ないでください。{薬}を{二}{～週間}{分@ぶん}{出す:出し}ておきます。 | Please don't drink for a while. I'll give you two weeks' worth of medicine.
+B: {薬}がなくなったら、どうすればいいですか。 | What should I do when it runs out?
+A: {二}{～週間}{後@ご}に、もう{一度}{来る:来:き}てください。 | Come back in two weeks.
+q: {男}の{人}は{手術}をしますか。 | Will the man have an operation? | *しない / する / まだ{分かる:分から}ない
+q: {医者}は、{何@なに}がよくないと{言う:言っ}ていますか。 | What does the doctor say is bad for him? | {運動}しないこと / *{夜}{遅い:遅く}に{食べる}こと / {寝る}{時間}が{短い}こと
+q: {男}の{人}は、{次}はいつ{病院}に{来る:来:き}ますか。 | When will the man come back to the clinic? | [一|いっ]{～週間}{後@ご} / *{二}{～週間}{後@ご} / {三}{～週間}{後@ご}
+
+== l-working-abroad
+kind: listening
+title: {海外}で{働く}
+en: Working abroad
+B: {実は}、{来年}から{海外}で{働く}ことになったんだ。 | Actually, I'm going to be working abroad from next year.
+A: えっ、すごいじゃない。でも、{言葉}は{大丈夫}？ | Wow, that's great! But will you be OK with the language?
+B: {英語}は{少し}{話す:話せ}るものの、{仕事}で{使う}となると{不安}だよ。 | I can speak a little English, but using it at work worries me.
+A: {行く}からには、その{国}の{言葉}も{勉強}しないとね。 | If you're going, you'll have to learn the local language too.
+B: うん。{行く:行か}ないで{後悔}するくらいなら、{挑戦}してみようと{思う:思っ}たんだ。 | Yeah. I thought I'd rather give it a go than regret not going.
+A: {家族}は{何@なん}て{言う:言っ}てるの？ | What does your family say?
+B: {母}は{心配}でならないみたい。{毎日}{電話}するって{約束}させられたよ。 | My mother is worried sick. She made me promise to call every day.
+A: {毎日}？{忙しい:忙しく}て、それどころじゃないでしょう。 | Every day? You'll be far too busy for that.
+B: まあ、{週}に{一度}は{電話}するつもりだけどね。 | Well, I plan to call at least once a week.
+q: {男}の{人}は{英語}がどのくらいできますか。 | How good is the man's English? | とても{上手}だ / *{少し}{話す:話せ}る / {全然}{話す:話せ}ない
+q: {男}の{人}が{海外}で{働く}ことにした{理由}は{何@なん}ですか。 | Why did the man decide to work abroad? | {給料}がいいから / *{後悔}したくないから / {家族}に{勧める:勧め}られたから
+q: {男}の{人}はどのくらい{家族}に{電話}するつもりですか。 | How often does the man plan to call his family? | {毎日} / *{週}に{一度} / {月}に{一度}

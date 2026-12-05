@@ -253,6 +253,49 @@ def word_token(body, level, where):
 def is_tok(x): return isinstance(x, dict)
 def parts_of(toks): return [p for x in toks for p in ([[x, None]] if isinstance(x, str) else x['p'])]
 
+# numbers: joining the readings of a numeral and a counter is wrong where the sound changes (一週間 is いっしゅうかん, 三本 さんぼん)
+NUM = set('一二三四五六七八九十百千万何')
+ROWS = {'k': 'かきくけこ', 's': 'さしすせそ', 't': 'たちつてと', 'h': 'はひふへほ'}
+P_ROW, B_ROW = dict(zip('はひふへほ', 'ぱぴぷぺぽ')), dict(zip('はひふへほ', 'ばびぶべぼ'))
+GEM = {'一': ('いち', 'いっ', 'ksth'), '六': ('ろく', 'ろっ', 'kh'), '八': ('はち', 'はっ', 'sh'), '十': ('じゅう', 'じゅっ', 'ksth'), '百': ('ひゃく', 'ひゃっ', 'kh')}
+DAYS = {'二': 'ふつか', '三': 'みっか', '四': 'よっか', '五': 'いつか', '六': 'むいか', '七': 'なのか', '八': 'ようか', '九': 'ここのか', '十': 'とおか', '二十': 'はつか'}
+INNER = {('三', '百'): 'さんびゃく', ('何', '百'): 'なんびゃく', ('六', '百'): 'ろっぴゃく', ('八', '百'): 'はっぴゃく', ('三', '千'): 'さんぜん', ('何', '千'): 'なんぜん', ('八', '千'): 'はっせん'}
+def tok_sr(t): return ''.join(s for s, _ in t['p']), ''.join(r or s for s, r in t['p'])
+def is_num(t): return is_tok(t) and 'w' in t and tok_sr(t)[0] in NUM and (tok_sr(t)[0] != '何' or tok_sr(t)[1] == 'なん')
+def row(c): return next((k for k, v in ROWS.items() if c in v), '')
+def counter_reading(run, cs, cr):
+    """The right reading of number + counter when it differs from the joined readings, else None."""
+    ns = ''.join(tok_sr(t)[0] for t in run); last, lr = ns[-1], tok_sr(run[-1])[1]
+    head = ''.join(tok_sr(t)[1] for t in run)[:-len(lr)]
+    if cs == '人' and cr == 'にん': return {'一': 'ひとり', '二': 'ふたり'}.get(ns) or (head + 'よにん' if lr == 'よん' else None)
+    if cs == '日': return DAYS.get(ns) or (head + 'よっか' if last == '四' and len(ns) > 1 else 'ついたち or いちにち' if ns == '一' else None)
+    fix = {('時', 'じ'): {'よん': 'よ', 'なな': 'しち', 'きゅう': 'く'}, ('月', 'がつ'): {'よん': 'し', 'なな': 'しち', 'きゅう': 'く'},
+           ('年', 'ねん'): {'よん': 'よ'}, ('円', 'えん'): {'よん': 'よ'}}.get((cs, cr), {})
+    if lr in fix: return head + fix[lr] + cr
+    if lr.endswith('ん') and last in '三何四' and cs == '分' and cr == 'ふん': return head + lr + 'ぷん'
+    if lr.endswith('ん') and last in '三何' and cr[:1] in B_ROW: return head + lr + (P_ROW if cs in ('泊', '発') else B_ROW)[cr[0]] + cr[1:]
+    if last in GEM and lr == GEM[last][0] and row(cr[:1]) and row(cr[:1]) in GEM[last][2]: return head + GEM[last][1] + P_ROW.get(cr[0], cr[0]) + cr[1:]
+    return None
+def check_numbers(toks, where):
+    i = 0
+    while i < len(toks):
+        if not is_num(toks[i]): i += 1; continue
+        j = i
+        while j < len(toks) and is_num(toks[j]): j += 1
+        run, nxt = toks[i:j], toks[j] if j < len(toks) else None
+        for a, b in zip(run, run[1:]):
+            if (tok_sr(a)[0], tok_sr(b)[0]) in INNER: err(f'{where}: {tok_sr(a)[0]}{tok_sr(b)[0]} reads {INNER[(tok_sr(a)[0], tok_sr(b)[0])]}; write it with free ruby')
+        ns = ''.join(tok_sr(t)[0] for t in run)
+        if isinstance(nxt, str) and nxt[:1] == 'つ': err(f'{where}: write {{{ns}つ}} as one word (it is not read {tok_sr(run[-1])[1]}つ)')
+        elif isinstance(nxt, str) and nxt[:1] in 'かカヶケヵ' and ns[-1] in GEM and 'k' in GEM[ns[-1]][2]: err(f'{where}: {ns}{nxt[:1]} reads {GEM[ns[-1]][1]}{nxt[:1]}...; write the number with free ruby')
+        elif is_tok(nxt) and 'w' in nxt:
+            cs, cr = tok_sr(nxt); right = counter_reading(run, cs.lstrip('～'), cr.lstrip('～'))
+            if right:
+                c, r0 = cs.lstrip('～'), cr.lstrip('～')
+                hint = '{一日@いちにち} or [一日|ついたち]' if c == '日' and ns == '一' else f'[{ns}|{right[:-len(r0)]}] before the counter' if right.endswith(r0) else f'[{ns}{c}|{right}]'
+                err(f'{where}: {ns}{c} reads {right}, not {"".join(tok_sr(t)[1] for t in run)}{r0}; write {hint}')
+        i = j
+
 def parse_line(text, level, where, in_blank=False):
     toks, pos = [], 0
     for m in TOK.finditer(text):
@@ -288,6 +331,12 @@ def parse_line(text, level, where, in_blank=False):
         if isinstance(t, str):
             if has_kanji(t): err(f'{where}: kanji outside a token in "{t}" (its reading would be unchecked)')
             if re.search(r'[{}\[\]]|\(\(|\)\)', t): err(f'{where}: stray markup in "{t}"')
+    check_numbers(toks, where)
+    for i, t in enumerate(toks):  # Japanese text takes full-width ？ and ！ (the sentence builder strips only those)
+        if isinstance(t, str):
+            for m in re.finditer(r'[?!]', t):
+                prev = t[m.start() - 1] if m.start() else (surface_of([toks[i - 1]])[-1:] if i else '')
+                if prev and (is_kana(prev) or has_kanji(prev) or prev in '、。」'): err(f'{where}: use full-width ？/！ after Japanese text in "{t}"')
     return toks
 
 def surface_of(toks): return ''.join(t if isinstance(t, str) else ''.join(s for s, _ in t['p']) for t in toks)

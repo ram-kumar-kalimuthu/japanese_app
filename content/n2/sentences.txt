@@ -90,7 +90,7 @@ n2-088 | ni-sotte | {川}((に{沿う:沿っ}て))、{桜}の{木}が{並ぶ:並
 n2-089 | ni-sotte | {会議}で{決まる:決まっ}た{計画}((に{沿う:沿っ}て))、{仕事}を{進める}。 | We carry out the work in line with the plan agreed at the meeting.
 n2-090 | ni-sotte | {客}の{希望}に{沿う:沿っ}たプランを{用意}します。 | We'll prepare a plan that matches your wishes.
 n2-091 | ni-mukete | {来月}の{試合}((に{向ける:向け}て))、{毎日}{練習}している。 | We're practising every day for next month's match.
-n2-092 | ni-mukete | {二}つの{国}は、{問題}の{解決}((に{向ける:向け}て)){話す:話し}{合う:合い}を{始める:始め}た。 | The two countries began talks aimed at solving the problem.
+n2-092 | ni-mukete | {二つ}の{国}は、{問題}の{解決}((に{向ける:向け}て)){話す:話し}{合う:合い}を{始める:始め}た。 | The two countries began talks aimed at solving the problem.
 n2-093 | ni-mukete | {世界}に{向ける:向け}て、{日本}の{文化}を{紹介}する。 | We introduce Japanese culture to the world.
 n2-094 | wo-komete | {母}は{心}((を{込める:込め}て)){お弁当}を{作る:作っ}てくれた。 | My mother made my packed lunch with love.
 n2-095 | wo-komete | {感謝}の{気持ち}((を{込める:込め}て))、{先生}に{手紙}を{書く:書い}た。 | I wrote my teacher a letter full of gratitude.
@@ -304,7 +304,7 @@ n2-302 | ka-no-you-ni | {彼女}は{私}に{気付く:気付か}なかった((�
 n2-303 | ka-no-you-ni | まるで{夏}が{来る:来:き}たかのような{暑い:暑さ}だ。 | It's so hot it feels as if summer has come.
 n2-304 | tokoro-datta | もう{少し}で{車}にひかれる((ところだった))。 | I very nearly got hit by a car.
 n2-305 | tokoro-datta | {友達}が{電話}をくれなかったら、{寝坊}する((ところだった))。 | If my friend hadn't phoned, I'd have overslept.
-n2-306 | tokoro-datta | {危ない}! もう{少し}で{階段}から{落ちる}ところだった。 | Whoa! I nearly fell down the stairs.
+n2-306 | tokoro-datta | {危ない}！もう{少し}で{階段}から{落ちる}ところだった。 | Whoa! I nearly fell down the stairs.
 n2-307 | to-ieba | {日本}の{夏}((といえば))、やはり{花火}だ。 | When you think of summer in Japan, it has to be fireworks.
 n2-308 | to-ieba | {旅行}((といえば))、{先月}{行く:行っ}た{温泉}はよかったなあ。 | Speaking of trips, that hot spring we went to last month was great.
 n2-309 | to-ieba | {冬}のスポーツというと、スキーを{思い出す}。 | When it comes to winter sports, I think of skiing.

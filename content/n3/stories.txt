@@ -103,11 +103,11 @@ kind: listening
 title: {雨}の{日曜日}
 en: A rainy Sunday
 A: {天気予報}によると、{日曜日}は{朝}から{雨}が{降る}らしいよ。 | According to the forecast, it's going to rain from Sunday morning.
-B: えっ、{本当}? {山}に{登る}つもりだったのに。 | What, really? I was planning to climb a mountain.
-A: {雨}の{中}を{登る}のは{危ない}よ。{別}の{日@ひ}にしたら? | Climbing in the rain is dangerous. Why not another day?
-B: そうだね。じゃ、{代わり}に{映画}でも{見る:見}に{行く:行か}ない? | Fair enough. Then shall we go and see a film instead?
+B: えっ、{本当}？{山}に{登る}つもりだったのに。 | What, really? I was planning to climb a mountain.
+A: {雨}の{中}を{登る}のは{危ない}よ。{別}の{日@ひ}にしたら？ | Climbing in the rain is dangerous. Why not another day?
+B: そうだね。じゃ、{代わり}に{映画}でも{見る:見}に{行く:行か}ない？ | Fair enough. Then shall we go and see a film instead?
 A: いいね。{見る:見}たい{映画}があるの。{駅}の{前}の{映画館}でやってるよ。 | Good idea. There's a film I want to see. It's on at the cinema in front of the station.
-B: {何@なん}{～時}から? | What time?
+B: {何@なん}{～時}から？ | What time?
 A: ちょっと{待つ:待っ}て。……{一}{～時}と{五}{～時}だって。 | Hang on... One o'clock and five o'clock, it says.
 B: じゃ、{一}{～時}のにしよう。その{前}に{昼ご飯}を{食べる:食べ}ようよ。 | Let's go to the one o'clock, then. And let's have lunch before it.
 A: うん。じゃ、{十}{二}{～時}に{駅}で{会う:会お}う。 | OK. Let's meet at the station at twelve.

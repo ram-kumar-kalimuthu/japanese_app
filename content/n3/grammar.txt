@@ -79,7 +79,7 @@ see: oki-ni, tabi-ni
 title: ～おきに
 meaning: every other ~; at intervals of ~
 form: Number + counter + おきに
-note: With days and other things you count one by one, the number is the gap: {一}{～日}おきに = every other day. With time or distance it is simply the interval: {五}メートルおきに = every five metres.
+note: With days and other things you count one by one, the number is the gap: {一日@いちにち}おきに = every other day. With time or distance it is simply the interval: {五}メートルおきに = every five metres.
 choices: おきに, ぶりに, {以来}, {最中}に
 see: goto-ni
 
@@ -426,7 +426,7 @@ see: temo-ii
 title: ～てもらえないか／～ていただけませんか
 meaning: could you ~? (a polite request)
 form: Verb て + もらえない(でしょう)か / いただけない(でしょう)か
-note: Asking whether you could receive a favour is softer than ～てください: {少し}{待つ:待っ}ていただけませんか. With friends: ちょっと{手伝う:手伝っ}てもらえない?
+note: Asking whether you could receive a favour is softer than ～てください: {少し}{待つ:待っ}ていただけませんか. With friends: ちょっと{手伝う:手伝っ}てもらえない？
 choices: いただけませんか, あげませんか, さしあげませんか, やりませんか
 see: te-morau
 
@@ -467,7 +467,7 @@ see: hodo
 title: ～なんて／～なんか
 meaning: things like ~; to think that ~! (surprise or contempt)
 form: Noun + なんて / なんか · Plain form + なんて
-note: (1) Makes light of something: {宿題}なんか{嫌い}だ. (2) Surprise: {彼}が{料理}を{作る}なんて (to think he cooks!). なんか also softens a suggestion: {お茶}なんかどう? Casual.
+note: (1) Makes light of something: {宿題}なんか{嫌い}だ. (2) Surprise: {彼}が{料理}を{作る}なんて (to think he cooks!). なんか also softens a suggestion: {お茶}なんかどう？ Casual.
 choices: なんて, ばかり, しか, さえ
 
 == koso
@@ -589,7 +589,7 @@ choices: じゃないか, かもしれない, そうだ, らしい
 title: ～っけ
 meaning: was it ~? (trying to remember)
 form: Plain form / だ / た + っけ · ～でしたっけ (polite)
-note: Checks something you've forgotten, with someone else or yourself: {会議}は{何@なん}{～時}からだっけ? It is casual; ～でしたっけ is polite.
+note: Checks something you've forgotten, with someone else or yourself: {会議}は{何@なん}{～時}からだっけ？ It is casual; ～でしたっけ is polite.
 choices: っけ, かな, ね, よ
 
 == ka-shira
