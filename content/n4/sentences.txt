@@ -60,3 +60,65 @@ n4-058 | causative-passive | パーティーで{歌}を{歌う:歌わ}されて�
 n4-059 | tari | {日曜日}は{掃除}をしたり{洗濯}をし((たり))します。 | On Sundays I do things like cleaning and laundry.
 n4-060 | tari | {昨日}は{本}を{読む:読ん}だり、{音楽}を{聞く:聞い}((たり))しました。 | Yesterday I read, listened to music and so on.
 n4-061 | tari | {今日}は{雨}が{降る:降っ}たり{止む:止ん}だりしています。 | Today it keeps raining on and off.
+n4-062 | te-shimau | {電車}の{中}に{傘}を{忘れる:忘れ}((てしまい))ました。 | I left my umbrella on the train.
+n4-063 | te-shimau | {宿題}はもう{全部}やってしまいました。 | I've already finished all my homework.
+n4-064 | te-shimau | {大切}な{時計}を{壊す:壊し}((てしまい))ました。 | I broke a watch that meant a lot to me.
+n4-065 | te-shimau | ごめん、ケーキ、{全部}{食べる:食べ}ちゃった。 | Sorry, I ate all the cake.
+n4-066 | te-oku | {友達}が{来る:来:く}るから、{飲み物}を{買う:買っ}((ておき))ます。 | Friends are coming over, so I'll buy some drinks beforehand.
+n4-067 | te-oku | {旅行}の{前}に、ホテルを{予約}し((ておき))ました。 | I booked a hotel before the trip.
+n4-068 | te-oku | パーティーの{前}に、{部屋}を{掃除}し((ておき))ます。 | I'll clean the room before the party.
+n4-069 | te-aru | {机}の{上}に{花}が{飾る:飾っ}((てあり))ます。 | There are flowers arranged on the desk.
+n4-070 | te-aru | {入口}に{店}の{名前}が{書く:書い}((てあり))ます。 | The shop's name is written at the entrance.
+n4-071 | te-aru | ホテルはもう{予約}してありますから、{心配}しないでください。 | The hotel is already booked, so don't worry.
+n4-072 | te-miru | {一度}、{着物}を{着る:着}((てみ))たいです。 | I'd like to try wearing a kimono some time.
+n4-073 | te-miru | この{靴}、{はく:はい}((てみ))てもいいですか。 | May I try these shoes on?
+n4-074 | te-miru | {分かる:分から}ない{言葉}は、{辞書}で{調べる:調べ}てみてください。 | Try looking up the words you don't know in a dictionary.
+n4-075 | te-iku-kuru | {雨}だから、{傘}を{持つ:持っ}ていきます。 | It's raining, so I'll take an umbrella.
+n4-076 | te-iku-kuru | ちょっと{店}でパンを{買う:買っ}((てき))ます。 | I'll just pop out to the shop and buy some bread.
+n4-077 | te-iku-kuru | だんだん{寒い:寒く}なっ((てき))ましたね。 | It's gradually getting colder, isn't it?
+n4-078 | te-iku-kuru | これから、{日本}に{住む}{外国人}は{増える:増え}ていくでしょう。 | From now on, the number of foreigners living in Japan will probably keep growing.
+n4-079 | te-kara | {手}を{洗う:洗っ}((てから))、{食べる:食べ}ましょう。 | Let's wash our hands before we eat.
+n4-080 | te-kara | {日本}に{来る:来:き}((てから))、もう{三}{～年}になります。 | It's already been three years since I came to Japan.
+n4-081 | te-kara | {宿題}をし((てから))、テレビを{見る:見}ます。 | I watch TV after I've done my homework.
+n4-082 | te-reason | {頭}が{痛い:痛く}((て))、{学校}を{休む:休み}ました。 | I had a headache, so I stayed home from school.
+n4-083 | te-reason | {試験}に{落ちる:落ち}((て))、とても{悲しい}です。 | I failed the exam, and I'm really sad.
+n4-084 | te-reason | {病気}((で))、{会社}を{休む:休み}ました。 | I was off work because I was ill.
+n4-085 | naide-without | {朝ご飯}を{食べる:食べ}((ないで))、{学校}に{行く:行き}ました。 | I went to school without eating breakfast.
+n4-086 | naide-without | {傘}を{持つ:持た}((ないで)){出かける:出かけ}て、{雨}に{降る:降ら}れた。 | I went out without an umbrella and got caught in the rain.
+n4-087 | naide-without | {辞書}を{使う:使わ}ずに、この{本}を{読む:読ん}だ。 | I read this book without using a dictionary.
+n4-088 | nakute | バスが{来る:来:こ}((なくて))、{困る:困り}ました。 | The bus didn't come, and I didn't know what to do.
+n4-089 | nakute | {問題}が{分かる:分から}((なくて))、{先生}に{聞く:聞き}ました。 | I couldn't work out the question, so I asked the teacher.
+n4-090 | nakute | {昨日}は{寝る:寝}られなくて、{今日}はとても{眠い}です。 | I couldn't sleep last night, so I'm really sleepy today.
+n4-091 | te-hoshii | {両親}には、いつまでも{元気}でい((てほしい))です。 | I want my parents to stay healthy forever.
+n4-092 | te-hoshii | {誕生日}のパーティーに、[田中|たなか]さんにも{来る:来:き}((てほしい))です。 | I'd like Tanaka to come to my birthday party too.
+n4-093 | te-hoshii | ここでたばこを{吸う:吸わ}ないでほしいです。 | I'd rather you didn't smoke here.
+n4-094 | tagaru | {子供}たちが{動物園}に{行く:行き}((たがっ))ています。 | The children want to go to the zoo.
+n4-095 | tagaru | {弟}は{新しい}{自転車}を{欲しい:欲し}がっています。 | My little brother wants a new bike.
+n4-096 | tagaru | {妹}は{外国}に{住む:住み}((たがっ))ていますが、{母}は{反対}しています。 | My sister wants to live abroad, but my mother is against it.
+n4-097 | ageru-kureru | {友達}が{私}に{誕生日}のプレゼントを((くれ))ました。 | A friend gave me a birthday present.
+n4-098 | ageru-kureru | {私}は{妹}に{古い}かばんを((あげ))ました。 | I gave my old bag to my younger sister.
+n4-099 | ageru-kureru | {私}は{父}に{時計}を((もらい))ました。 | I got a watch from my father.
+n4-100 | te-ageru | {妹}に{宿題}を{教える:教え}((てあげ))ました。 | I helped my little sister with her homework.
+n4-101 | te-ageru | {道}が{分かる:分から}ない{人}に、{駅}までの{道}を{教える:教え}((てあげ))ました。 | I showed someone who was lost the way to the station.
+n4-102 | te-ageru | {祖母}の{荷物}を{持つ:持っ}((てあげ))ました。 | I carried my grandmother's bags for her.
+n4-103 | te-kureru | {友達}が{駅}まで{車}で{送る:送っ}((てくれ))ました。 | A friend drove me to the station.
+n4-104 | te-kureru | [田中|たなか]さんが{引っ越す:引っ越し}を{手伝う:手伝っ}((てくれ))ました。 | Tanaka helped me move house.
+n4-105 | te-kureru | ちょっと{窓}を{閉める:閉め}てくれませんか。 | Could you close the window?
+n4-106 | te-morau | {私}は{友達}に{写真}を{撮る:撮っ}((てもらい))ました。 | I had a friend take my photo.
+n4-107 | te-morau | {昨日}、{医者}に{見る:見}((てもらい))ました。 | I went to see a doctor yesterday.
+n4-108 | te-morau | {日本}{～人@じん}の{友達}に{作文}を{直す:直し}((てもらい))ました。 | I had a Japanese friend correct my essay.
+n4-109 | te-itadaku | {先生}に{作文}を{見る:見}((ていただき))ました。 | My teacher kindly looked over my essay.
+n4-110 | te-itadaku | {社長}が{駅}まで{送る:送っ}((てください))ました。 | The company president kindly took me to the station.
+n4-111 | te-itadaku | すみません、もう{一度}{説明}していただけませんか。 | Excuse me, could you explain that once more?
+n4-112 | nakereba | {毎日}{薬}を{飲む:飲ま}((なければなりません))。 | I have to take medicine every day.
+n4-113 | nakereba | {明日}は{朝}{六}{～時}に{起きる:起き}((なければなりません))。 | I have to get up at six tomorrow morning.
+n4-114 | nakereba | もう{遅い}から、そろそろ{帰る:帰ら}なくちゃ。 | It's late, so I'd better be getting home.
+n4-115 | nakute-mo-ii | {明日}は{休み}だから、{早い:早く}{起きる:起き}((なくてもいいです))。 | Tomorrow's a holiday, so you don't have to get up early.
+n4-116 | nakute-mo-ii | {名前}は{書く:書か}((なくてもいいです))よ。 | You don't need to write your name.
+n4-117 | nakute-mo-ii | {靴}を{脱ぐ:脱が}なくても{構う:構い}ません。 | You don't have to take your shoes off.
+n4-118 | hou-ga-ii | {顔}が{赤い}ですよ。{早い:早く}{寝る:寝}た((ほうがいい))ですよ。 | Your face is red. You'd better go to bed early.
+n4-119 | hou-ga-ii | {夜}{遅い:遅く}{一人}で{歩く:歩か}ない((ほうがいい))です。 | You'd better not walk alone late at night.
+n4-120 | hou-ga-ii | この{映画}は、{子供}は{見る:見}ないほうがいいと{思う:思い}ます。 | I don't think children should see this film.
+n4-121 | tara-dou | {先生}に{聞く:聞い}てみ((たらどうですか))。 | Why don't you ask the teacher?
+n4-122 | tara-dou | {少し}{休む:休ん}だらどうですか。 | Why don't you rest a little?
+n4-123 | tara-dou | {寒い}ですね。セーターを{着る:着}((たらどうですか))。 | It's cold, isn't it? Why don't you put on a sweater?

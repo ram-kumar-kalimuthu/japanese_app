@@ -35,7 +35,7 @@ title: ～か／～かどうか
 meaning: whether ~ (or not); questions inside a sentence
 form: Plain form + かどうか · Question word … plain form + か · な-adj and Noun: drop だ
 note: A yes-or-no question inside a sentence takes かどうか: {明日}{来る:来:く}るかどうか{分かる:分かり}ません. A question with a question word takes only か: {何@なに}を{買う:買っ}たか{教える:教え}てください. だ drops before か: {本当}かどうか.
-choices: かどうか, ので, のに, と
+choices: かどうか, ので, のに, から
 see: kana
 
 == kana
@@ -166,3 +166,166 @@ form: Verb た-form + り … + りする · い-adj ～かったり · な-adj 
 note: Gives a few examples from a longer list: {日曜日}は{掃除}をしたり{洗濯}をしたりします. Opposites show something going back and forth: {雨}が{降る:降っ}たり{止む:止ん}だりしている. The last たり needs する; ✗{掃除}をしたり{洗濯}をしました.
 choices: たり, て, ながら, ので
 see: yara
+
+# ---- て-form patterns
+== te-shimau
+title: ～てしまう／～ちゃう
+meaning: finish ~ completely; end up ~ing (and regret it)
+form: Verb て-form + しまう · casual: ～ちゃう／～じゃう ({食べる:食べ}ちゃう, {飲む:飲ん}じゃう)
+note: Two uses: something is completely done ({宿題}は{全部}やってしまった), or something happened that you regret ({傘}を{忘れる:忘れ}てしまった). In speech the casual ～ちゃった and ～じゃった are everywhere.
+choices: てしまい, ておき, てあり, てみ
+see: te-oku
+
+== te-oku
+title: ～ておく
+meaning: do ~ in advance (to be ready); leave ~ as it is
+form: Verb て-form + おく · casual: ～とく ({買う:買っ}とく)
+note: Doing something now so that you are ready later: {旅行}の{前}に{ホテル}を{予約}しておきます. It can also mean leaving something in a state on purpose: {窓}を{開ける:開け}ておいてください (leave the window open). In speech ～ておく often becomes ～とく.
+choices: ておき, てみ, てあげ, てくれ
+see: te-aru, te-shimau
+
+== te-aru
+title: ～てある
+meaning: has been ~ed (and stays that way, on purpose)
+form: Transitive verb て-form + ある · the thing takes が
+note: A state that someone created on purpose: {窓}が{開ける:開け}てある (someone opened it, and it is open). An intransitive verb with ～ている just reports the state: {窓}が{開く@あく:開い}ている. ～てある often follows ～ておく: {予約}しておいた, so now it is {予約}してある.
+choices: てあり, てい, ておき, てしまい
+see: te-oku, te-imasu
+
+== te-miru
+title: ～てみる
+meaning: try ~ (and see what it's like)
+form: Verb て-form + みる
+note: Doing something to find out how it is: この{服}を{着る:着}てみてもいいですか. It is for trying something out, not for struggling to do something hard; that is ～ようとする.
+choices: てみ, ておき, てしまい, てい
+see: you-to-suru
+
+== te-iku-kuru
+title: ～ていく／～てくる
+meaning: go/come ~ing; (change) keep ~ing from now on / have been ~ing up to now
+form: Verb て-form + いく／くる
+note: First, movement: {傘}を{持つ:持っ}ていく (take an umbrella with you), {パン}を{買う:買っ}てくる (go and buy bread and come back). Second, change over time: ～てくる is change up to now ({寒い:寒く}なってきた: it has got colder), ～ていく is change from now on (これから{暖かい:暖かく}なっていく).
+choices: てき, てい, てあげ, てみ
+see: you-ni-naru
+
+== te-kara
+title: ～てから
+meaning: after ~ing; since ~
+form: Verb て-form + から
+note: The first action is finished before the second starts: {手}を{洗う:洗っ}てから{食べる:食べ}ましょう. ～た{後}で only says "after"; ～てから stresses the order. It can also mean "since": {日本}に{来る:来:き}てから{三}{～年}になります.
+choices: てから, ても, たり, ては
+see: mae-ato, te-kara-de-nai-to
+
+== te-reason
+title: ～て／～くて／～で (reason)
+meaning: because ~ (a cause and what it led to)
+form: Verb て-form · い-adj ～くて · な-adj and Noun + で
+note: The て-form can give a cause, usually of a feeling or of something you couldn't control: {試験}に{落ちる:落ち}て{悲しい}, {頭}が{痛い:痛く}て{学校}を{休む:休み}ました. The second half can't be a request, an invitation or a plan: use から or ので there. ✗{暑い:暑く}て{窓}を{開ける:開け}てください.
+choices: て, で, ても, たり
+see: kara-because, node
+
+== naide-without
+title: ～ないで／～ずに (without)
+meaning: without ~ing; instead of ~ing
+form: Verb ない-form + で · Verb ない-stem + ずに (する→せずに)
+note: The first action did not happen: {朝ご飯}を{食べる:食べ}ないで{学校}に{行く:行っ}た. ～ずに means the same and sounds more written: {辞書}を{使う:使わ}ずに{読む:読ん}だ. Don't confuse it with ～なくて, which gives a reason, or with ～ないでください (please don't).
+choices: ないで, なくて, ながら, ても
+see: nakute, naide
+
+== nakute
+title: ～なくて (because ~ not)
+meaning: because ~ didn't / doesn't
+form: Verb ない-form → なくて · い-adj ～くなくて · な-adj and Noun + じゃなくて
+note: A reason that is something not happening, usually followed by a feeling or a result: {バス}が{来る:来:こ}なくて{困る:困り}ました. ～ないで means "without": {傘}を{持つ:持た}ないで{出かける:出かけ}た (went out without an umbrella).
+choices: なくて, ないで, ながら, ても
+see: naide-without, te-reason
+
+== te-hoshii
+title: ～てほしい
+meaning: want someone to ~
+form: Person に + Verb て-form + ほしい · Verb ない-form + でほしい
+note: {欲しい} on its own wants a thing; ～てほしい wants an action from someone else: {母}にはいつまでも{元気}でいてほしい. Said straight to someone it can sound demanding, so requests usually take ～てくれませんか or ～てください.
+choices: てほしい, てみたい, てもいい
+see: hoshii, te-kureru
+
+== tagaru
+title: ～がる／～たがる
+meaning: (someone else) seems to want ~ / seems to feel ~
+form: い-adj without い + がる ({寒い:寒}がる, {欲しい:欲し}がる) · Verb stem + たがる ({行く:行き}たがる)
+note: {欲しい}, ～たい and words for feelings describe your own feelings. For someone else, Japanese adds がる (shows signs of): {弟}は{新しい}ゲームを{欲しい:欲し}がっている. It is usually in the ている form. Don't use it about people above you; it sounds like you are judging them.
+choices: たがっ, すぎ, ながら
+see: tai, hoshii
+
+# ---- giving and receiving
+== ageru-kureru
+title: あげる／くれる／もらう
+meaning: give (to others) / give (to me or my side) / receive
+form: Giver は Receiver に Thing を あげる · Giver が {私}に Thing を くれる · Receiver は Giver に (or から) Thing を もらう
+note: Japanese chooses the verb by direction. あげる: from me (or my side) to others, or between other people. くれる: toward me or my family: {友達}が{私}に{本}をくれた. もらう: from the receiver's side: {私}は{友達}に{本}をもらった. ✗{友達}が{私}に{本}をあげた. Polite forms: さしあげる, くださる, いただく.
+choices: くれ, あげ, もらい
+see: te-ageru, te-kureru, te-morau
+
+== te-ageru
+title: ～てあげる
+meaning: do ~ for someone (as a favour)
+form: Verb て-form + あげる · more polite: ～てさしあげる
+note: Doing something for someone else: {妹}に{本}を{読む:読ん}であげた. Saying it to the person you are helping can sound like you are doing them a big favour, so offers use ～ましょうか instead: {荷物}を{持つ:持ち}ましょうか.
+choices: てあげ, てくれ, てもらい
+see: ageru-kureru, te-kureru
+
+== te-kureru
+title: ～てくれる
+meaning: (someone) does ~ for me or for us
+form: Giver が + Verb て-form + くれる · polite: ～てくださる · request: ～てくれませんか
+note: Something done for the speaker or the speaker's side, with a feeling of thanks: {友達}が{駅}まで{送る:送っ}てくれた. Leaving out くれる makes the sentence sound cold, as if you didn't care. ～てくれませんか is a friendly request; ～てくださいませんか is more polite.
+choices: てくれ, てあげ, てもらい
+see: te-morau, te-itadaku, te-moraenai-ka
+
+== te-morau
+title: ～てもらう
+meaning: have someone do ~ for me; get someone to ~
+form: Receiver は + Giver に + Verb て-form + もらう · polite: ～ていただく
+note: The same favour as ～てくれる, told from the receiver's side: {私}は{友達}に{駅}まで{送る:送っ}てもらった. It often suggests that you asked for it. The person who helps takes に.
+choices: てもらい, てくれ, てあげ
+see: te-kureru, te-itadaku, te-moraenai-ka
+
+== te-itadaku
+title: ～ていただく／～てくださる
+meaning: (polite) have someone do ~ / someone kindly does ~
+form: Verb て-form + いただく (humble ～てもらう) · Verb て-form + くださる (honorific ～てくれる)
+note: For favours from teachers, customers and anyone you speak to politely: {先生}に{作文}を{見る:見}ていただきました tells the same favour as {先生}が{作文}を{見る:見}てくださいました. Polite requests: ～ていただけませんか, ～てくださいませんか.
+choices: ていただき, てください, てさしあげ
+see: te-morau, te-kureru, te-moraenai-ka
+
+# ---- must, needn't, should
+== nakereba
+title: ～なければならない／～なくてはいけない
+meaning: must ~, have to ~
+form: Verb ない-form: ない → なければなりません／なくてはいけません · casual: ～なきゃ, ～なくちゃ
+note: Both mean "must". なければならない sounds more like a rule or duty, なくてはいけない more like a personal need, but they mostly swap freely. In speech they shrink to ～なきゃ and ～なくちゃ: もう{行く:行か}なきゃ.
+choices: なければなりません, なくてもいいです, ないでください
+see: nakute-mo-ii, tewa-ikenai
+
+== nakute-mo-ii
+title: ～なくてもいい
+meaning: don't have to ~, needn't ~
+form: Verb ない-form: ない → なくてもいいです／なくても{構う:構い}ません
+note: The opposite of ～なければならない: {明日}は{来る:来:こ}なくてもいいです. To ask: ～なくてもいいですか. If the answer is "no, you must", it is いいえ、～なければなりません.
+choices: なくてもいいです, なければなりません, ないでください
+see: nakereba, temo-ii
+
+== hou-ga-ii
+title: ～ほうがいい
+meaning: you'd better ~, it's best to ~
+form: Verb た-form + ほうがいいです · Verb ない-form + ほうがいいです
+note: Advice. The positive normally takes the た-form even about the future: {早い:早く}{寝る:寝}たほうがいいですよ. The negative takes ない: {無理}しないほうがいいです. To a teacher or a boss it can sound pushy, so soften it with と{思う:思い}ます.
+choices: ほうがいい, ことがある, ばかり, ところ
+see: tara-dou, beki, koto-da
+
+== tara-dou
+title: ～たらどうですか
+meaning: why don't you ~? how about ~ing?
+form: Verb た-form + らどうですか · casual: ～たら？ ～たらどう？
+note: A suggestion, softer than ～ほうがいい: {先生}に{聞く:聞い}てみたらどうですか. With friends ～たら？ alone is enough: {休む:休ん}だら？ More polite: ～たらいかがですか.
+choices: たらどうですか, たことがありますか, たばかりですか
+see: hou-ga-ii

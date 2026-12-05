@@ -272,7 +272,8 @@
   {"match": "止める|やめる", "set": {"m": "to stop (doing), to give up"}},
   {"match": "止める|とめる", "set": {"m": "to stop (something), to park"}},
   {"match": "すっと|すっと", "set": {"lv": 2, "m": "smoothly, quickly; (feel) refreshed"}},
-  {"match": "ずっと|ずっと", "set": {"lv": 4}}
+  {"match": "ずっと|ずっと", "set": {"lv": 4}},
+  {"match": "～人|～じん", "set": {"m": "person from ~ (日本人: Japanese person)"}}
  ],
  "add": [
   {"e": "日本語", "r": "にほんご", "m": "Japanese (language)", "lv": 5},
