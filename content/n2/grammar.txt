@@ -276,3 +276,171 @@ form: Noun + にかけては
 note: Praises someone's ability in one field, often with {誰}にも{負ける:負け}ない or {一番}だ: {料理}にかけては、{母}は{誰}にも{負ける:負け}ない.
 choices: にかけては, にわたっては, のもとでは, にとっては
 see: ni-totte
+
+# ---- regardless, not only
+== ni-kakawarazu
+title: ～にかかわらず
+meaning: regardless of ~, whether or not ~
+form: Noun + にかかわらず · Verb dictionary + Verb ない + にかかわらず · ～かどうかにかかわらず
+note: Whatever the differences, the result is the same. It follows words that cover a range or a pair: {天気}, {年齢}, {経験}の{有無}, {行く}{行く:行か}ないにかかわらず. Don't confuse it with にもかかわらず (despite).
+choices: にかかわらず, にもかかわらず, をきっかけに, に{応じる:応じ}て
+see: ni-mo-kakawarazu, wo-towazu
+
+== ni-mo-kakawarazu
+title: ～にもかかわらず
+meaning: despite ~, even though ~
+form: Plain form + にもかかわらず · Noun / な-adj (である) + にもかかわらず
+note: A formal のに: the result goes against what you would expect: {雨}にもかかわらず、{大勢}の{人}が{集まる:集まっ}た. Unlike のに it suits formal writing, and it can sound surprised or critical.
+choices: にもかかわらず, にかかわらず, をきっかけに, に{応じる:応じ}て
+see: ni-kakawarazu, noni
+
+== wo-towazu
+title: ～を{問う:問わ}ず
+meaning: regardless of ~, no matter ~
+form: Noun + を{問う:問わ}ず
+note: Close to にかかわらず, with nouns that cover a range or a pair: {年齢}, {性別}, {経験}, {季節}. {経験}を{問う:問わ}ず{募集}する (no experience needed). It is common in job ads and notices.
+choices: を{問う:問わ}ず, にもかかわらず, をきっかけに, を{込める:込め}て
+see: ni-kakawarazu
+
+== wa-tomokaku
+title: ～はともかく(として)
+meaning: setting ~ aside, ~ aside
+form: Noun + はともかく(として)
+note: Puts one point aside for now and turns to what matters more: {味}はともかく、{値段}が{安い}; {結果}はともかく、よく{頑張る:頑張っ}た. Compare はもちろん, which includes the first point.
+choices: はともかく, はもちろん, をはじめ, にかけては
+see: wa-betsu-to-shite, wa-mochiron
+
+== wa-betsu-to-shite
+title: ～は{別}として
+meaning: apart from ~, except for ~
+form: Noun + は{別}として · ～かどうかは{別}として
+note: Leaves one case out of the discussion because it is special: {日曜日}は{別}として、{毎日}{忙しい}; {好き}かどうかは{別}として、{上手}だ. Close to はともかく.
+choices: は{別}として, はもちろん, をはじめ, にかけては
+see: wa-tomokaku
+
+== ni-kagitte
+title: ～に{限る:限っ}て
+meaning: (of all times) just when ~; (of all people) ~ would never
+form: Noun + に{限る:限っ}て
+note: (1) Bad luck at just the wrong moment: {急ぐ:急い}でいる{時}に{限る:限っ}て{電車}が{遅れる:遅れ}る. (2) Trust in someone: うちの{子}に{限る:限っ}て、そんなことはしない (my child would never).
+choices: に{限る:限っ}て, に{限る:限ら}ず, はもちろん, をはじめ
+see: ni-kagirazu
+
+== ni-kagirazu
+title: ～に{限る:限ら}ず
+meaning: not only ~ (others too)
+form: Noun + に{限る:限ら}ず
+note: The statement goes beyond the first group: {子供}に{限る:限ら}ず{大人}も{楽しむ:楽しめ}る; {日本}に{限る:限ら}ず{多い:多く}の{国}で. The second half often has も.
+choices: に{限る:限ら}ず, に{限る:限っ}て, を{問う:問わ}ず, にかけては
+see: ni-kagitte, nomi-narazu
+
+== nomi-narazu
+title: ～のみならず
+meaning: not only ~ but also (formal)
+form: Noun + のみならず · Plain form + のみならず
+note: A written-style ～だけでなく; the second half usually has も: この{問題}は{日本}のみならず、{世界}の{問題}でもある.
+choices: のみならず, に{限る:限っ}て, はともかく, にかけては
+see: bakari-de-naku, ni-kagirazu
+
+== ue-ni
+title: ～{上}(に)
+meaning: on top of ~, besides ~ (and what's more)
+form: Plain form + {上}(に) · な-adj な + {上}(に) · Noun の + {上}(に)
+note: Adds a second point that goes the same way, good with good or bad with bad: この{店}は{安い}{上}に{料理}もおいしい. ✗{安い}{上}にまずい: for a contrast use けれど or のに.
+choices: {上}に, {上}で, ついでに, {次第}
+see: bakari-ka, ue-de
+
+== bakari-ka
+title: ～ばかりか
+meaning: not only ~ but even ...
+form: Plain form + ばかりか · Noun + ばかりか
+note: Adds something more surprising, often with も or まで: {彼}は{謝る:謝ら}ないばかりか、{文句}まで{言う:言っ}た. Don't confuse it with ばかりに (just because).
+choices: ばかりか, ばかりに, {上}で, に{限る:限っ}て
+see: ue-ni, bakari-ni
+
+== wa-mochiron
+title: ～はもちろん
+meaning: ~ of course, and also ...
+form: Noun + はもちろん
+note: The first item is obvious; the point is that the second is included too: この{歌}は{日本}はもちろん、{海外}でも{人気}がある. With a negative: {漢字}はもちろん、ひらがなも{書く:書け}ない (not even hiragana, let alone kanji).
+choices: はもちろん, はともかく, に{限る:限っ}て, ばかりに
+see: wa-tomokaku
+
+# ---- cause and reason
+== kara-koso
+title: ～からこそ
+meaning: precisely because ~
+form: Plain form + からこそ
+note: Stresses that this reason and no other is why, often a reason people might not expect: {好き}だからこそ、{厳しい}ことを{言う}. The end often has のだ.
+choices: からこそ, {上}で, とたんに, ついでに
+see: koso, dake-ni
+
+== dake-ni
+title: ～だけに
+meaning: precisely because ~ (so it's all the more ...)
+form: Plain form + だけに · な-adj な / Noun + だけに
+note: Given the special circumstances, the result is all the more so: {期待}していただけに、{残念}だ (I'd hoped so much that it's all the more disappointing); {初めて}の{試合}だっただけに{緊張}した.
+choices: だけに, だけあって, ばかりか, のみならず
+see: dake-atte, kara-koso
+
+== dake-atte
+title: ～だけあって／～だけのことはある
+meaning: as you'd expect of ~ (and it deserves praise)
+form: Plain form + だけあって · Noun + だけあって · ～だけのことはある
+note: The result matches a special quality, and the speaker is impressed: プロだけあって、{上手}だ; {高い}だけのことはある (it's worth the price). だけに can be good or bad; だけあって is nearly always praise.
+choices: だけあって, ばかりか, のみならず, ばかりに
+see: dake-ni
+
+== ijou-wa
+title: ～{以上}(は)
+meaning: now that ~, since ~ (you must / I will)
+form: Plain form + {以上}(は) · Noun である + {以上}(は)
+note: Given the situation, there is a duty or a firm resolve: {約束}した{以上}、{守る}べきだ; {学生}である{以上}、{勉強}するのは{当然}だ. からには means the same.
+choices: {以上}は, とたんに, ばかりに, ついでに
+see: kara-ni-wa
+
+== kara-ni-wa
+title: ～からには
+meaning: now that ~, since ~ (then naturally ...)
+form: Plain form + からには
+note: Having started or decided something, you must see it through: やると{決める:決め}たからには、{最後}までやる. The second half is a duty, a resolve or a strong wish.
+choices: からには, とたんに, ばかりに, ついでに
+see: ijou-wa
+
+== mono-dakara
+title: ～ものだから／～もので
+meaning: because ~ (explaining or excusing)
+form: Plain form + ものだから · な-adj な / Noun な + ものだから · ～もので (polite)
+note: Gives a reason as an excuse or a personal explanation: {道}が{込む:込ん}でいたものだから、{遅れる:遅れ}てしまいました. Not for requests or orders: ✗{寒い}ものだから{窓}を{閉める:閉め}てください.
+choices: ものだから, からには, {以上}は, ついでに
+see: mono-kara
+
+== bakari-ni
+title: ～ばかりに
+meaning: just because ~ (a small cause led to something bad)
+form: Plain form + ばかりに · Noun である + ばかりに
+note: Regret: one thing, often the speaker's own fault, caused a bad result: {余計}なことを{言う:言っ}たばかりに、{友達}を{怒る:怒ら}せてしまった. With ～たい: {会う:会い}たいばかりに (wanting so much to see someone that ...).
+choices: ばかりに, ばかりか, からには, {以上}は
+see: bakari-ka
+
+== koto-dakara
+title: ～のことだから
+meaning: knowing ~, ~ being the kind of person they are
+form: Noun (a person) + のことだから
+note: A guess based on what someone is like: まじめな{彼}のことだから、{約束}は{守る}だろう. The second half is a guess (だろう, はずだ, きっと).
+choices: のことだから, のもとで, のみならず, のおかげで
+
+== sei-ka
+title: ～せいか
+meaning: perhaps because ~
+form: Plain form + せいか · な-adj な / Noun の + せいか
+note: A possible cause, usually of something bad: {年@とし}のせいか、{疲れる:疲れ}やすくなった. ～せいで states the cause as certain; せいか adds "maybe". {気}のせいか means "maybe it's just me".
+choices: せいか, せいで, からには, ばかりか
+see: sei-de
+
+== koto-ni
+title: ～ことに(は)
+meaning: (I find it) ~ that ... (the speaker's feeling first)
+form: Verb た + ことに · い-adj + ことに · な-adj な + ことに
+note: Puts the speaker's feeling about the news first: {残念}なことに、{試合}は{中止}になった; {驚く:驚い}たことに、{彼}は{全部}{知る:知っ}ていた. It takes feeling words such as {嬉しい}, {悲しい}, {驚く}, {困る}.
+choices: ことに, ことで, ものの, ばかりに

@@ -104,3 +104,66 @@ n2-102 | no-moto-de | {彼}は{高校}を{卒業}して、{親}のもとを{離�
 n2-103 | ni-kakete-wa | {料理}((にかけては))、{母}は{誰}にも{負ける:負け}ない。 | When it comes to cooking, nobody beats my mother.
 n2-104 | ni-kakete-wa | {足}の{速い:速さ}((にかけては))、{彼}がクラスで{一番}だ。 | When it comes to running fast, he's the best in the class.
 n2-105 | ni-kakete-wa | {数学}にかけては、{兄}にかなう{人}はいない。 | When it comes to maths, nobody can match my brother.
+n2-106 | ni-kakawarazu | このクラスは{年齢}((にかかわらず))、{誰}でも{参加}できます。 | Anyone can join this class, whatever their age.
+n2-107 | ni-kakawarazu | {行く}か{行く:行か}ないか((にかかわらず))、{金曜日}までに{連絡}してください。 | Whether or not you're going, please let us know by Friday.
+n2-108 | ni-kakawarazu | {性別}や{年齢}にかかわらず、{誰}でも{応援}できる。 | Anyone can join in the cheering, whatever their sex or age.
+n2-109 | ni-mo-kakawarazu | {雨}((にもかかわらず))、{大勢}の{人}が{集まる:集まっ}た。 | Despite the rain, a large crowd gathered.
+n2-110 | ni-mo-kakawarazu | {彼}は{熱}がある((にもかかわらず))、{会社}に{来る:来:き}た。 | He came to work even though he had a fever.
+n2-111 | ni-mo-kakawarazu | {何@なん}{～度}も{注意}したにもかかわらず、{彼}はまた{同じ}{間違い}をした。 | Despite being warned again and again, he made the same mistake.
+n2-112 | wo-towazu | この{歌手}は{年齢}((を{問う:問わ}ず)){人気}がある。 | This singer is popular with people of all ages.
+n2-113 | wo-towazu | この{仕事}は{経験}((を{問う:問わ}ず))、{誰}でもできます。 | Anyone can do this job, with or without experience.
+n2-114 | wo-towazu | この{店}は{季節}を{問う:問わ}ず、{客}が{多い}。 | This shop is busy whatever the season.
+n2-115 | wa-tomokaku | この{店}は、{味}((はともかく)){値段}が{安い}。 | Whatever you think of the taste, this place is cheap.
+n2-116 | wa-tomokaku | {結果}((はともかく))、{最後}までよく{頑張る:頑張っ}た。 | Whatever the result, you did well to keep going to the end.
+n2-117 | wa-tomokaku | {冗談}はともかく、{本当}のことを{教える:教え}てください。 | Joking aside, please tell me the truth.
+n2-118 | wa-betsu-to-shite | {日曜日}((は{別}として))、{毎日}{仕事}で{忙しい}。 | Apart from Sundays, I'm busy with work every day.
+n2-119 | wa-betsu-to-shite | {好き}かどうか((は{別}として))、{彼}の{歌}は{上手}だ。 | Whether or not you like him, he sings well.
+n2-120 | wa-betsu-to-shite | {医者}は{別}として、{普通}の{人}には{難しい}{話}だ。 | Doctors aside, it's a hard subject for ordinary people.
+n2-121 | ni-kagitte | {傘}を{持つ:持っ}ていない{日@ひ}((に{限る:限っ}て))、{雨}が{降る}。 | It always rains on the one day I don't have an umbrella.
+n2-122 | ni-kagitte | {急ぐ:急い}でいる{時}((に{限る:限っ}て))、{電車}が{遅れる:遅れ}る。 | The train is always late just when I'm in a hurry.
+n2-123 | ni-kagitte | うちの{子}に{限る:限っ}て、そんなことをするはずがない。 | My child, of all people, would never do such a thing.
+n2-124 | ni-kagirazu | このゲームは{子供}((に{限る:限ら}ず))、{大人}も{楽しむ:楽しめ}る。 | Adults can enjoy this game as well as children.
+n2-125 | ni-kagirazu | {日本}((に{限る:限ら}ず))、{多い:多く}の{国}で{子供}の{数@かず}が{減る:減っ}ている。 | Not just in Japan but in many countries, the number of children is falling.
+n2-126 | ni-kagirazu | {彼}は{勉強}に{限る:限ら}ず、スポーツも{得意}だ。 | He's good not only at studying but at sport as well.
+n2-127 | nomi-narazu | {環境}{問題}は{日本}((のみならず))、{世界}{全体}の{問題}でもある。 | Environmental problems are not just Japan's problem but the whole world's.
+n2-128 | nomi-narazu | {彼}は{歌}((のみならず))、ダンスも{上手}だ。 | He's not only a good singer but a good dancer too.
+n2-129 | nomi-narazu | この{薬}は{大人}のみならず、{子供}にも{使う:使え}る。 | This medicine can be used by children as well as adults.
+n2-130 | ue-ni | この{店}は{安い}(({上}に))、{料理}もおいしい。 | This restaurant is cheap, and the food is good too.
+n2-131 | ue-ni | {道}に{迷う:迷っ}た(({上}に))、{雨}まで{降る:降っ}てきた。 | I got lost, and on top of that it started to rain.
+n2-132 | ue-ni | {彼女}は{頭}がいい{上}に、{性格}もいい。 | She's clever, and she's a lovely person too.
+n2-133 | bakari-ka | {彼}は{謝る:謝ら}ない((ばかりか))、{文句}まで{言う:言っ}た。 | Not only did he not apologise, he even complained.
+n2-134 | bakari-ka | {風}((ばかりか))、{雨}まで{強い:強く}なってきた。 | Not only the wind but even the rain has got stronger.
+n2-135 | bakari-ka | この{本}は{子供}ばかりか、{大人}にも{人気}がある。 | This book is popular not only with children but with adults too.
+n2-136 | wa-mochiron | この{歌}は{日本}((はもちろん))、{海外}でも{人気}がある。 | This song is popular in Japan, of course, and abroad as well.
+n2-137 | wa-mochiron | {土曜日}や{日曜日}((はもちろん))、{平日}も{客}が{多い}。 | The place is busy at weekends, of course, and on weekdays too.
+n2-138 | wa-mochiron | {弟}は{漢字}はもちろん、ひらがなもまだ{書く:書け}ない。 | My little brother can't even write hiragana yet, let alone kanji.
+n2-139 | kara-koso | {君}のことを{思う}((からこそ))、{厳しい}ことを{言う}のだ。 | I'm being hard on you precisely because I care about you.
+n2-140 | kara-koso | {毎日}{練習}した((からこそ))、{試合}に{勝つ:勝て}たのだ。 | It was precisely because we practised every day that we won.
+n2-141 | kara-koso | {大切}な{友達}だからこそ、{本当}のことを{言う:言っ}た。 | I told her the truth precisely because she's a dear friend.
+n2-142 | dake-ni | {期待}していた((だけに))、{負ける:負け}たときは{残念}だった。 | I'd had such high hopes that losing was all the more disappointing.
+n2-143 | dake-ni | {初めて}の{試合}だった((だけに))、とても{緊張}した。 | It was my first match, so I was all the more nervous.
+n2-144 | dake-ni | {彼}は{若い}だけに、{覚える}のが{速い}。 | He's young, so of course he picks things up quickly.
+n2-145 | dake-atte | {十}{～年}も{日本}に{住む:住ん}でいる((だけあって))、{彼}の{日本語}は{上手}だ。 | As you'd expect from someone who's lived in Japan for ten years, his Japanese is good.
+n2-146 | dake-atte | さすがプロ((だけあって))、{料理}がとてもおいしい。 | The food is excellent, as you'd expect from a professional.
+n2-147 | dake-atte | この{靴}は{高い}だけのことはある。{全然}{疲れる:疲れ}ない。 | These shoes are worth what they cost. My feet don't get tired at all.
+n2-148 | ijou-wa | {約束}した(({以上}は))、{守る}べきだ。 | Now that you've promised, you should keep your word.
+n2-149 | ijou-wa | {試合}に{出る}(({以上}は))、{勝つ}つもりで{頑張る:頑張り}たい。 | Since I'm playing in the match, I want to go all out to win.
+n2-150 | ijou-wa | {学生}である{以上}、{勉強}するのは{当然}だ。 | As a student, it's only natural to study.
+n2-151 | kara-ni-wa | やると{決める:決め}た((からには))、{最後}までやるつもりだ。 | Now that I've decided to do it, I intend to see it through.
+n2-152 | kara-ni-wa | {日本}に{来る:来:き}た((からには))、{日本語}を{話す:話せ}るようになりたい。 | Now that I've come to Japan, I want to be able to speak Japanese.
+n2-153 | kara-ni-wa | {引き受ける:引き受け}たからには、{責任}を{持つ:持っ}てやります。 | Now that I've taken it on, I'll see it through properly.
+n2-154 | mono-dakara | {道}が{込む:込ん}でいた((ものだから))、{遅れる:遅れ}てしまいました。 | The roads were jammed, so I'm late, I'm afraid.
+n2-155 | mono-dakara | あまりに{安い}((ものだから))、つい{買う:買っ}てしまった。 | It was so cheap that I just couldn't resist buying it.
+n2-156 | mono-dakara | {急ぐ:急い}でいたもので、{連絡}するのを{忘れる:忘れ}てしまいました。 | I was in a hurry, so I forgot to get in touch. Sorry.
+n2-157 | bakari-ni | {余計}なことを{言う:言っ}た((ばかりに))、{友達}を{怒る:怒ら}せてしまった。 | Just because I said something I shouldn't have, I made my friend angry.
+n2-158 | bakari-ni | {鍵}をかけ{忘れる:忘れ}た((ばかりに))、{泥棒}に{入る:入ら}れた。 | Just because I forgot to lock the door, we got burgled.
+n2-159 | bakari-ni | {彼女}に{会う:会い}たいばかりに、{雨}の{中}を{二}{～時間}も{待つ:待っ}た。 | I wanted so badly to see her that I waited two hours in the rain.
+n2-160 | koto-dakara | {時間}にルーズな{彼}((のことだから))、きっと{遅れる:遅れ}てくるだろう。 | Knowing how bad he is with time, he's sure to turn up late.
+n2-161 | koto-dakara | {優しい}{母}((のことだから))、{話す:話せ}ば{分かる:分かっ}てくれるはずだ。 | My mother is so kind that she's bound to understand if I talk to her.
+n2-162 | koto-dakara | {頭}のいい{彼女}のことだから、{試験}は{大丈夫}だろう。 | She's so bright, I'm sure the exam will go fine.
+n2-163 | sei-ka | {年@とし}の((せいか))、{最近}{疲れる:疲れ}やすい。 | Maybe it's my age, but I get tired easily these days.
+n2-164 | sei-ka | {昨日}よく{寝る:寝}なかった((せいか))、{頭}が{痛い}。 | My head aches, maybe because I didn't sleep well last night.
+n2-165 | sei-ka | {気}のせいか、{彼}は{元気}がないように{見える}。 | Maybe it's just me, but he doesn't look too well.
+n2-166 | koto-ni | {残念}な((ことに))、{雨}で{試合}は{中止}になった。 | Unfortunately, the match was called off because of rain.
+n2-167 | koto-ni | {驚く:驚い}た((ことに))、{彼}はその{話}を{全部}{知る:知っ}ていた。 | To my surprise, he already knew the whole story.
+n2-168 | koto-ni | {嬉しい}ことに、{娘}が{大学}に{合格}した。 | To my delight, my daughter got into university.
