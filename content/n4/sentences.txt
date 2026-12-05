@@ -198,3 +198,70 @@ n4-196 | koto-ni-suru | {毎朝}{一}{～時間}{歩く}ことにしています
 n4-197 | koto-ni-naru | {来月}から、[大阪|おおさか]の{会社}で{働く}((ことになり))ました。 | It's been decided that I'll work at the Osaka office from next month.
 n4-198 | koto-ni-naru | {会議}は{来週}の{月曜日}にする((ことになり))ました。 | The meeting has been set for next Monday.
 n4-199 | koto-ni-naru | {六}{～月}に{結婚}することになりました。 | I'm getting married in June.
+n4-200 | sou-da-look | このケーキは{おいしい:おいし}((そう))ですね。 | This cake looks delicious.
+n4-201 | sou-da-look | {雨}が{降る:降り}((そう))です。{傘}を{持つ:持っ}ていきましょう。 | It looks like it's going to rain. Let's take umbrellas.
+n4-202 | sou-da-look | [田中|たなか]さんは{元気}そうな{顔}をしていました。 | Tanaka was looking well.
+n4-203 | sou-da-hearsay | ニュースによると、{明日}は{雪}が{降る}((そうです))。 | According to the news, it's going to snow tomorrow.
+n4-204 | sou-da-hearsay | [田中|たなか]さんは{来月}{結婚}する((そうです))よ。 | I hear Tanaka is getting married next month.
+n4-205 | sou-da-hearsay | あの{店}は{有名}だそうです。 | I hear that shop is famous.
+n4-206 | you-da | {電気}が{消える:消え}ているから、{誰}もいない((ようです))。 | The lights are off, so it seems nobody's in.
+n4-207 | you-da | この{犬}は{雪}の((ように)){白い}ですね。 | This dog is as white as snow, isn't it?
+n4-208 | you-da | {夢}のような{話}ですね。 | It sounds like a dream.
+n4-209 | mitai | {頭}が{痛い}。{風邪}を{引く:引い}た((みたい))。 | My head hurts. I think I've caught a cold.
+n4-210 | mitai | {父}はゲームをしている{時@とき}、{子供}((みたい))です。 | When my father is playing games, he's like a child.
+n4-211 | mitai | [東京|とうきょう]みたいな{大きな}{町}には{住む:住み}たくないです。 | I don't want to live in a big city like Tokyo.
+n4-212 | rashii | [山田|やまだ]さんは{会社}をやめる((らしい))です。 | Apparently Yamada is quitting the company.
+n4-213 | rashii | {駅}の{前}に{新しい}{店}ができた((らしい))ですよ。 | Apparently a new shop has opened in front of the station.
+n4-214 | rashii | あの{二人}は{来年}{結婚}するらしい。 | Apparently those two are getting married next year.
+n4-215 | oto-ga-suru | {隣}の{部屋}から{変}な{音}((が))します。 | There's a strange noise coming from the next room.
+n4-216 | oto-ga-suru | {台所}からいい{匂い}((が))しますね。 | Something smells good in the kitchen.
+n4-217 | oto-ga-suru | この{料理}は{少し}{変}な{味}がします。 | This dish tastes a bit strange.
+n4-218 | naru | {春}になって、{暖かい:暖かく}((なり))ました。 | Spring's here, and it's got warmer.
+n4-219 | naru | {音}を{小さい:小さく}((し))てください。 | Please turn the sound down.
+n4-220 | naru | {将来}は{医者}になりたいです。 | I want to be a doctor in the future.
+n4-221 | ni-suru | {私}はコーヒー((に))します。 | I'll have coffee.
+n4-222 | ni-suru | {誕生日}のプレゼントは{時計}((に))しました。 | I chose a watch for the birthday present.
+n4-223 | ni-suru | {会議}は{金曜日}にしましょう。 | Let's make the meeting Friday.
+n4-224 | sugiru | {昨日}は{お酒}を{飲む:飲み}((すぎ))ました。 | I drank too much yesterday.
+n4-225 | sugiru | この{靴}は{高い:高}((すぎ))て、{買う:買え}ません。 | These shoes are too expensive for me to buy.
+n4-226 | sugiru | この{問題}は{難しい:難し}すぎて、{分かる:分かり}ません。 | This question is too hard for me.
+n4-227 | yasui-nikui | このペンはとても{書く:書き}((やすい))です。 | This pen is very easy to write with.
+n4-228 | yasui-nikui | この{本}は{字}が{小さい:小さく}て、{読む:読み}((にくい))です。 | The print in this book is small, so it's hard to read.
+n4-229 | yasui-nikui | {雨}の{日@ひ}は{道}が{滑る:滑り}やすいので、{気をつける:気をつけ}てください。 | The roads get slippery on rainy days, so be careful.
+n4-230 | hodo-nai | {今年}の{夏}は{去年}((ほど)){暑い:暑く}ないです。 | This summer isn't as hot as last year.
+n4-231 | hodo-nai | {私}は{兄}((ほど)){背}が{高い:高く}ありません。 | I'm not as tall as my older brother.
+n4-232 | hodo-nai | {電車}はバスほど{時間}がかからない。 | The train doesn't take as long as the bus.
+n4-233 | sa-noun | [富士山|ふじさん]の{高い:高}((さ))を{知る:知っ}ていますか。 | Do you know how high Mount Fuji is?
+n4-234 | sa-noun | この{箱}の{大きい:大き}((さ))はどのくらいですか。 | How big is this box?
+n4-235 | sa-noun | {日本}に{来る:来:き}て、{人}の{親切}さに{驚く:驚き}ました。 | When I came to Japan, I was surprised at how kind people were.
+n4-236 | no-nominal | {隣}の{部屋}で{子供}が{泣く:泣い}ている((の))が{聞こえる:聞こえ}ました。 | I heard a child crying in the next room.
+n4-237 | no-nominal | {私}の{趣味}は{本}を{読む}((こと))です。 | My hobby is reading.
+n4-238 | no-nominal | {歌}を{歌う}のが{好き}です。 | I like singing.
+n4-239 | kata | この{漢字}((の)){読む:読み}{方@かた}を{教える:教え}てください。 | Please tell me how to read this kanji.
+n4-240 | kata | {切符}((の)){買う:買い}{方@かた}が{分かる:分かり}ません。 | I don't know how to buy a ticket.
+n4-241 | kata | {母}にカレーの{作る:作り}{方@かた}を{習う:習い}ました。 | My mother taught me how to make curry.
+n4-242 | ni-tsuite | {日本}の{歴史}((について)){調べる:調べ}ています。 | I'm researching Japanese history.
+n4-243 | ni-tsuite | {将来}((について))、{両親}と{話す:話し}ました。 | I talked with my parents about the future.
+n4-244 | ni-tsuite | {日本}の{文化}についての{本}を{読む:読み}ました。 | I read a book about Japanese culture.
+n4-245 | shika | {財布}に{百}{～円}((しか))ありません。 | I've only got a hundred yen in my wallet.
+n4-246 | shika | この{話}は、[田中|たなか]さんに((しか)){話す:話し}ていません。 | I've only told Tanaka about this.
+n4-247 | shika | {朝}はコーヒー((しか)){飲む:飲み}ません。 | In the morning I only drink coffee.
+n4-248 | nanika-daremo | {留守}の{間@あいだ}に、{誰}((か)){来る:来:き}ましたか。 | Did anyone come while I was out?
+n4-249 | nanika-daremo | {昨日}は{一日@いちにち}{～中@じゅう}、{何@なに}((も)){食べる:食べ}ませんでした。 | I didn't eat anything all day yesterday.
+n4-250 | nanika-daremo | {夏休み}は、どこにも{行く:行か}ないつもりです。 | I'm not planning to go anywhere in the summer holidays.
+n4-251 | nado | スーパーで{肉}や{魚}((など))を{買う:買い}ました。 | I bought meat, fish and so on at the supermarket.
+n4-252 | nado | {机}の{上}に{本}やノート((など))があります。 | There are books, notebooks and so on on the desk.
+n4-253 | nado | {日曜日}は{掃除}や{洗濯}などをします。 | On Sundays I do the cleaning, the laundry and so on.
+n4-254 | sonkeigo | {社長}は{今}、{会議室}に((いらっしゃい))ます。 | The president is in the meeting room now.
+n4-255 | sonkeigo | {先生}は{何@なん}と((おっしゃい))ましたか。 | What did the teacher say?
+n4-256 | sonkeigo | {部長}、{何@なに}を(({召し上がる:召し上がり}))ますか。 | What will you have, sir?
+n4-257 | sonkeigo | この{写真}を{ご覧になる:ご覧になり}ましたか。 | Have you seen this photo?
+n4-258 | o-ni-naru | {社長}はもうお{戻る:戻り}((になり))ました。 | The president has already come back.
+n4-259 | o-ni-naru | {先生}はこの{本}をお{書く:書き}((になり))ました。 | The professor wrote this book.
+n4-260 | o-ni-naru | こちらで{少し}お{待つ:待ち}ください。 | Please wait here a moment.
+n4-261 | kenjougo | はじめまして。{私}は[山田|やまだ]と(({申す:申し}))ます。 | How do you do? My name is Yamada.
+n4-262 | kenjougo | {明日}{三}{～時}にそちらへ(({参る:参り}))ます。 | I'll come to your office at three tomorrow.
+n4-263 | kenjougo | {父}は{今}{出かける:出かけ}て((おり))ます。 | My father is out at the moment.
+n4-264 | o-suru | {重い}でしょう。{荷物}をお{持つ:持ち}((し))ます。 | That looks heavy. Let me carry your bag.
+n4-265 | o-suru | {会議室}までご{案内}((し))ます。 | I'll show you to the meeting room.
+n4-266 | o-suru | {後}でお{電話}いたします。 | I'll call you later.

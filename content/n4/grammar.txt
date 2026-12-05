@@ -532,3 +532,183 @@ form: Verb dictionary / ない form + ことになる
 note: A decision made by someone else, or something that came about: {来月}から[大阪|おおさか]の{会社}で{働く}ことになりました. People also use it for their own news, to sound modest: {結婚}することになりました. ～ことになっている is a standing rule.
 choices: ことになり, ようになり, ことがあり
 see: koto-ni-suru, koto-ni-natte-iru
+
+# ---- how things look and seem
+== sou-da-look
+title: ～そうだ (looks like)
+meaning: looks ~, seems ~; looks as if it's about to ~
+form: い-adj without い + そう ({おいしい:おいし}そう; いい → よさそう) · な-adj + そう · Verb stem + そう ({降る:降り}そう) · not: ～なさそう, Verb ～そうもない
+note: An impression from what you can see: このケーキは{おいしい:おいし}そうです. With a verb it means something looks about to happen: {雨}が{降る:降り}そうです. Before a noun it becomes ～そうな: {元気}そうな{子供}. It isn't used for what is obvious at a glance: ✗この{花}は{赤い:赤}そうです.
+choices: そう, すぎ, さ
+see: sou-da-hearsay, sou-mo-nai, you-da
+
+== sou-da-hearsay
+title: ～そうだ (I hear)
+meaning: I hear that ~, they say that ~
+form: Plain form + そうだ · な-adj and Noun + だそうだ
+note: Passes on what you heard or read, often with the source first: ニュースによると、{明日}は{雪}が{降る}そうです. Compare the joins: {雨}が{降る:降り}そうだ (it looks like rain) and {雨}が{降る}そうだ (I hear it will rain). らしい is similar but less direct.
+choices: そうです, つもりです, ところです, ことがあります
+see: sou-da-look, rashii, ni-yoru-to, to-iu-koto-da
+
+== you-da
+title: ～ようだ／～ような／～ように
+meaning: it seems ~ (judging from what you notice); like ~, as if ~
+form: Plain form + ようだ · な-adj な + ようだ · Noun の + ようだ · ～ような + Noun · ～ように + Verb or adjective
+note: A guess from what you have noticed: {電気}が{消える:消え}ているから、{誰}もいないようです. It also compares: {雪}のように{白い} (as white as snow), {夢}のような{話} (a story like a dream). みたい means the same in casual speech.
+choices: ようです, ように, そうです, つもりです
+see: mitai, marude, rashii
+
+== mitai
+title: ～みたいだ
+meaning: seems ~, looks like ~; like ~ (casual)
+form: Plain form + みたいだ · Noun and な-adj + みたいだ (no の or な before it)
+note: The casual version of ようだ, very common in speech: {風邪}を{引く:引い}たみたい (I think I've caught a cold). It also compares and gives examples: {子供}みたいだね (you're like a child), [東京|とうきょう]みたいな{大きな}{町}. Watch the joins: {子供}みたい, but {子供}のよう.
+choices: みたい, そう, ばかり, はず
+see: you-da, marude, ppoi
+
+== rashii
+title: ～らしい
+meaning: apparently ~, it seems ~ (from what you've heard or seen)
+form: Plain form + らしい · Noun and な-adj + らしい (no だ)
+note: A conclusion from things heard or read, with the speaker keeping some distance: [山田|やまだ]さんは{会社}をやめるらしい (apparently Yamada is quitting). After a noun it can also mean "typical of": {男}らしい (N3).
+choices: らしい, つもり, ところ, ばかり
+see: rashii-typical, sou-da-hearsay, you-da
+
+== oto-ga-suru
+title: ～がする (sounds, smells, tastes)
+meaning: there's a ~ (sound, smell, taste) you can perceive
+form: {音}／{声}／{匂い}／{味} + がする
+note: Reports what your senses pick up, not something you do: {隣}の{部屋}から{音}がします, {台所}からいい{匂い}がする. The thing perceived takes が. {気}がする (have a feeling, N3) works the same way.
+choices: が, を, に, で
+see: ki-ga-suru
+
+# ---- change, degree and comparison
+== naru
+title: ～くなる／～になる and ～くする／～にする
+meaning: become ~ / make (something) ~
+form: い-adj ～く + なる／する · な-adj and Noun + に + なる／する
+note: なる is change that happens: {暖かい:暖かく}なりました, {医者}になりたい. する is change someone causes: {部屋}を{暖かい:暖かく}しました, {音}を{小さい:小さく}してください. い-adjectives take く; な-adjectives and nouns take に.
+choices: なり, し, あり
+see: you-ni-naru, ni-suru
+
+== ni-suru
+title: ～にする (choose)
+meaning: decide on ~, I'll have ~ (choosing one thing)
+form: Noun + にする
+note: Picking one thing from several, especially when ordering: {私}はコーヒーにします. To ask: {何@なに}にしますか. ～にしました reports the choice.
+choices: に, を, が, で
+see: naru, koto-ni-suru
+
+== sugiru
+title: ～すぎる
+meaning: too ~, ~ too much
+form: Verb stem + すぎる ({食べる:食べ}すぎる) · い-adj without い + すぎる ({高い:高}すぎる; いい → よすぎる) · な-adj + すぎる
+note: More than is good: {昨日}は{飲む:飲み}すぎました. It is a る-verb: ～すぎて, ～すぎない. The stem works as a noun: {食べる:食べ}すぎ (eating too much).
+choices: すぎ, そう, ながら
+see: yasui-nikui
+
+== yasui-nikui
+title: ～やすい／～にくい
+meaning: easy to ~ / hard to ~
+form: Verb stem + やすい／にくい
+note: How easy something is to do, or how easily it happens: このペンは{書く:書き}やすい, この{本}は{字}が{小さい:小さく}て{読む:読み}にくい. They work like い-adjectives: {読む:読み}にくかった.
+choices: やすい, にくい, たい
+see: sugiru, gachi
+
+== hodo-nai
+title: AはBほど～ない
+meaning: A is not as ~ as B
+form: Noun + ほど + negative
+note: Compares by saying A doesn't reach B's level: {今年}の{夏}は{去年}ほど{暑い:暑く}ない. The sentence must be negative; for "A is more ~ than B", use より: {去年}より{暑い}.
+choices: ほど, まで, から, だけ
+see: yori-hou, hodo
+
+== sa-noun
+title: ～さ (nouns from adjectives)
+meaning: -ness, the degree of ~ ({高い:高}さ: height)
+form: い-adj without い + さ ({高い:高}さ, {大きい:大き}さ) · な-adj + さ ({便利}さ)
+note: Turns an adjective into a noun for its degree or quality: {山}の{高い:高}さ (the height of the mountain), {親切}さ (kindness). いい becomes よさ.
+choices: さ, そう, すぎ
+see: no-nominal
+
+# ---- nouns, quantity and topics
+== no-nominal
+title: ～の／～こと (making a verb a noun)
+meaning: (the act of) ~ing; that ~
+form: Plain form + の／こと + は, が, を
+note: Turns a verb phrase into a noun: {歌}を{歌う}のが{好き}です. Only の works with seeing and hearing: {子供}が{泣く:泣い}ているのが{聞こえる:聞こえ}た. Only こと works before です and in ことができる: {趣味}は{本}を{読む}ことです. With {好き} and {嫌い} both are fine.
+choices: の, こと, もの
+see: koto-ga-dekiru, no-wa-da
+
+== kata
+title: ～{方@かた}
+meaning: how to ~, the way of ~ing
+form: Verb stem + {方@かた} · the object takes の: {漢字}の{書く:書き}{方@かた}
+note: Makes a noun for the way something is done: この{漢字}の{読む:読み}{方@かた}を{教える:教え}てください. The object becomes の, not を: ✗{漢字}を{書く:書き}{方@かた}.
+choices: の, を, が, に
+see: no-nominal
+
+== ni-tsuite
+title: ～について
+meaning: about ~, on (the subject of) ~
+form: Noun + について · before a noun: ～についての + Noun
+note: The topic of talking, thinking, writing or studying: {日本}の{歴史}について{調べる:調べ}ています. Before a noun it becomes についての: {日本}の{文化}についての{本}.
+choices: について, にとって, によって, として
+see: ni-kanshite, wo-megutte
+
+== shika
+title: ～しか～ない
+meaning: only ~, nothing but ~ (and that's not much)
+form: Noun (+ particle) + しか + negative
+note: Like だけ, but always with a negative verb, and it stresses that the amount is small: {財布}に{百}{～円}しかありません. だけ is neutral: {百}{～円}だけあります. が and を drop before しか; other particles stay: {友達}にしか{言う:言っ}ていない.
+choices: しか, だけ, まで, ほど
+see: dake, shika-nai
+
+== nanika-daremo
+title: {何@なに}か／{誰}も (question words + か／も)
+meaning: something, someone / (with a negative) nothing, nobody
+form: Question word + か: {何@なに}か, {誰}か, どこか, いつか · Question word + も + negative: {何@なに}も, {誰}も, どこも
+note: か makes "some-": {誰}か{来る:来:き}ましたか. も with a negative makes "no-": {誰}も{来る:来:き}ませんでした. Other particles go before か or も: どこかに{行く:行き}たい, どこにも{行く:行か}なかった. いつも means "always", not "never".
+choices: か, も, が
+see: mo
+
+== nado
+title: ～など
+meaning: things like ~, ~ and so on
+form: Noun + など · Noun や Noun など
+note: Gives examples and hints that there are more: {肉}や{魚}などを{買う:買い}ました. In speech なんか is common. It also softens an offer: {お茶}などいかがですか.
+choices: など, しか, まで
+see: ya, nante
+
+# ---- polite language
+== sonkeigo
+title: Honorific verbs (いらっしゃる, おっしゃる…)
+meaning: respectful verbs for what others (customers, teachers, bosses) do
+form: {行く}／{来る}／いる → いらっしゃる · {言う} → おっしゃる · {食べる}／{飲む} → {召し上がる} · {見る} → {ご覧になる} · する → なさる · {知る:知っ}ている → {ご存じ}だ · くれる → くださる
+note: These raise the person you're talking about, so never use them for yourself or your own family. いらっしゃる, おっしゃる, なさる and くださる have irregular ます-forms: いらっしゃいます, おっしゃいます, なさいます, くださいます.
+choices: いらっしゃい, おっしゃい, なさい, {召し上がる:召し上がり}
+see: o-ni-naru, kenjougo
+
+== o-ni-naru
+title: お～になる
+meaning: (honorific) someone you respect does ~
+form: お + Verb stem + になる ({書く}→お{書く:書き}になる) · ご + する noun + になる · request: お + Verb stem + ください
+note: Makes most verbs respectful when there is no special verb: {社長}はもうお{戻る:戻り}になりました. Verbs that have their own honorific form (いらっしゃる, おっしゃる…) use that instead. The request form is common in shops and on signs: お{待つ:待ち}ください.
+choices: になり, し, ください
+see: sonkeigo, o-suru
+
+== kenjougo
+title: Humble verbs ({参る}, {申す}…)
+meaning: modest verbs for what you yourself do, used toward people you respect
+form: {行く}／{来る} → {参る} · {言う} → {申す} · いる → おる · する → いたす · {食べる}／{飲む}／もらう → いただく · {見る} → {拝見}する · {聞く}／{訪ねる} → {伺う}
+note: These lower the speaker (or the speaker's side), which shows respect to the listener: {私}は[山田|やまだ]と{申す:申し}ます. They are standard in business and on the phone. Never use them for the person you are talking to.
+choices: {参る:参り}, {申す:申し}, おり, いたし
+see: sonkeigo, o-suru
+
+== o-suru
+title: お～する
+meaning: (humble) I'll do ~ (for you)
+form: お + Verb stem + する ({持つ}→お{持つ:持ち}する) · ご + する noun + する ({案内}→ご{案内}する)
+note: The humble partner of お～になる, for something you do for someone you respect: {荷物}をお{持つ:持ち}します, {会議室}までご{案内}します. More humble still: お～いたします.
+choices: し, になり, ください
+see: o-ni-naru, kenjougo
