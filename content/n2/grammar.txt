@@ -770,3 +770,90 @@ meaning: there's something ~ about it
 form: Verb dictionary / い-adj / な-adj な + ものがある
 note: The speaker feels a quality strongly in something: {彼}の{歌}には{人}の{心}を{動かす}ものがある; この{景色}には{何@なに}か{懐かしい}ものがある.
 choices: ものがある, ことがある, わけがある, ことにする
+
+# ---- describing, and other patterns
+== ppanashi
+title: ～っぱなし
+meaning: leaving ~ (as it is); ~ing nonstop
+form: Verb ます stem + っぱなし
+note: (1) Leaving something in a state it shouldn't stay in: {窓}を{開ける:開け}っぱなしにする; {電気}をつけっぱなしで{寝る:寝}る. (2) A state that goes on without a break: {朝}から{立つ:立ち}っぱなしだ. ～まま (N3) is neutral; っぱなし usually sounds careless or tiring.
+choices: っぱなし, がち, つつ, たて
+see: mama
+
+== gatai
+title: ～{～難い:がたい}
+meaning: hard to ~ (hard to accept or bring oneself to)
+form: Verb ます stem + {～難い:がたい}
+note: Not physically hard, but hard to accept, believe or forgive: {信じる:信じ}{～難い:がたい}{話}; {彼}の{行動}は{理解}し{～難い:がたい}. For physical difficulty use ～にくい: ✗この{本}は{字}が{小さい:小さく}て{読む:読み}{～難い:がたい}.
+choices: {～難い:がたい}, やすい, がち, っぱなし
+see: zurai
+
+== zurai
+title: ～{～辛い:づらい}
+meaning: hard to ~ (awkward, uncomfortable)
+form: Verb ます stem + {～辛い:づらい}
+note: Doing it is hard because it is physically or emotionally uncomfortable: この{靴}は{歩く:歩き}{～辛い:づらい}; {先生}には{言う:言い}{～辛い:づらい}. ～にくい is the neutral, objective version.
+choices: {～辛い:づらい}, やすい, がち, っぱなし
+see: gatai
+
+== ka-no-you-ni
+title: ～かのように／～かのような
+meaning: as if ~ (though it isn't so)
+form: Plain form + かのように · Noun / な-adj (である) + かのように · ～かのような + Noun
+note: Describes something as if it were true when it isn't: {彼}は{何@なに}も{知る:知ら}ないかのように{笑う:笑っ}ていた; まるで{夏}が{来る:来:き}たかのような{暑い:暑さ}. Often with まるで.
+choices: かのように, ばかりに, ついでに, とたんに
+see: marude
+
+== tokoro-datta
+title: ～ところだった
+meaning: almost ~, nearly ~ (but it didn't happen)
+form: Verb dictionary + ところだった
+note: Something, usually bad, very nearly happened: もう{少し}で{車}にひかれるところだった. Often with もう{少し}で or あやうく.
+choices: ところだった, ところだ, ばかりだった, はずだった
+see: tokoro
+
+== to-ieba
+title: ～といえば／～というと
+meaning: speaking of ~; when you think of ~
+form: Noun + といえば / というと / といったら
+note: Picks up a topic and gives the first thing it brings to mind: {日本}の{夏}といえば、{花火}だ. It can also pick up a word someone just said: {旅行}といえば、…
+choices: といえば, といっても, というより, としても
+see: to-ittemo
+
+== kara-miru-to
+title: ～から{見る:見}ると／～からすると
+meaning: from the point of view of ~; judging from ~
+form: Noun + から{見る:見}ると / から{見る:見}て / からすると
+note: (1) From someone's point of view: {子供}から{見る:見}ると、{大人}の{世界}は{不思議}だ. (2) Judging from evidence: あの{顔}から{見る:見}ると、{試験}はうまくいったらしい.
+choices: から{見る:見}ると, からには, からといって, からこそ
+see: ni-shitara
+
+== ni-shitara
+title: ～にしたら／～にすれば
+meaning: from ~'s point of view, for ~ (in their shoes)
+form: Noun (a person) + にしたら / にすれば / にしてみれば
+note: Imagines how someone else sees it: {親}にしたら、{子供}が{一人}で{外国}に{行く}のは{心配}だろう. にとって is a plain point of view; にしたら puts yourself in someone's shoes.
+choices: にしたら, にしては, にしろ, にかけては
+see: ni-totte, kara-miru-to
+
+== yara
+title: ～やら～やら
+meaning: ~ and ~ and so on (a jumble, often too much)
+form: Noun / Verb dictionary / い-adj + やら + ～やら
+note: Lists a few examples from a messy or overwhelming mix: {部屋}には{本}やら{服}やらが{散らかる:散らかっ}ている; {嬉しい}やら{恥ずかしい}やら (happy and embarrassed at once).
+choices: やら, なら, ほど, こそ
+see: tari
+
+== dake-mashi
+title: ～だけましだ
+meaning: at least ~ (it could be worse)
+form: Plain form + だけましだ · な-adj な + だけましだ
+note: Things are bad, but one point makes them less bad: {試合}には{負ける:負け}たが、{けが}をしなかっただけましだ.
+choices: だけましだ, ばかりだ, どころではない, ものではない
+
+== nai-de-sumu
+title: ～ずに{済む}／～ないで{済む}
+meaning: get by without ~, be spared ~
+form: Verb ない stem + ずに{済む} · Verb ない + で{済む}
+note: Something you expected to have to do turns out unnecessary, often with relief: {雨}が{止む:止ん}だので、{傘}を{買う:買わ}ずに{済む:済ん}だ. する becomes せずに{済む}.
+choices: に{済む:済ん}だ, にはいられなかった, に{終わる:終わっ}た, ばかりだった

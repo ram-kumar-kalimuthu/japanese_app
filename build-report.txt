@@ -1,7 +1,7 @@
 ERRORS (0)
 
 
-WARNINGS (68)
+WARNINGS (69)
 vocab: skipped unusable source row '十' / '(〜を) とお'
 vocab: skipped unusable source row 'パート (タイム)' / 'パート (タイム)'
 vocab: skipped unusable source row '～(て) しまう' / '～(て) しまう'
@@ -39,7 +39,6 @@ vocab: skipped unusable source row '朗らか(な)' / 'ほがらか(な)'
 vocab: skipped unusable source row 'ミリ (メートル)' / 'ミリ (メートル)'
 kanji 隻 (N2) has no example word in the vocab list
 grammar uchi-ni: see aida is not written yet
-grammar mama: see ppanashi is not written yet
 grammar you-ni-iu: see you-ni is not written yet
 grammar you-to-suru: see you-to-omou is not written yet
 grammar tsumori-de: see tsumori is not written yet
@@ -70,6 +69,8 @@ grammar bakari-da: see ta-bakari is not written yet
 grammar wo-megutte: see ni-tsuite is not written yet
 grammar ni-mo-kakawarazu: see noni is not written yet
 grammar to-shite-mo: see te-mo is not written yet
+grammar tokoro-datta: see tokoro is not written yet
+grammar yara: see tari is not written yet
 
 FREE RUBY (reading not derived from vocab; review by hand)
 大阪|おおさか x3
@@ -105,7 +106,7 @@ EXTRA WORDS USED (content/extra-words.tsv)
 
 
 KANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)
-第 x33  応 x26  結 x19  授 x14  傘 x13  沿 x13  誰 x11  基 x11  故 x10  嘘 x10  伴 x10  嫌 x9  泣 x9  邪 x7  暖 x7  張 x7  謝 x7  賃 x7  暑 x6  嬉 x6  価 x6  環 x6  頑 x5  健 x5  康 x5  撮 x4  隣 x4  鍵 x4  描 x4  節 x4  舎 x4  契 x4  挨 x4  拶 x4  驚 x4  冗 x4  功 x4  阪 x3  狭 x3  句 x3  壊 x3  援 x3  厳 x3  丈 x3  眼 x2  鏡 x2  暇 x2  誕 x2  鉛 x2  呂 x2  佐 x2  藤 x2  桜 x2  玄 x2  士 x2  訳 x2  展 x2  離 x2  緊 x2  鮮 x2  噂 x2  諦 x2  挑 x2  影 x2  響 x2  懐 x2  褒 x1  趣 x1  々 x1  携 x1  匂 x1  司 x1  脱 x1  魔 x1  遭 x1  叱 x1  激 x1  飼 x1  躍 x1  騒 x1  興 x1  弁 x1  悔 x1  寂 x1  駄 x1
+第 x33  応 x26  結 x19  傘 x15  授 x14  沿 x13  誰 x12  基 x11  故 x10  嘘 x10  伴 x10  嫌 x9  泣 x9  暑 x8  嬉 x8  邪 x7  暖 x7  張 x7  謝 x7  賃 x7  価 x6  環 x6  頑 x5  健 x5  康 x5  驚 x5  撮 x4  隣 x4  鍵 x4  描 x4  狭 x4  節 x4  舎 x4  契 x4  挨 x4  拶 x4  冗 x4  功 x4  阪 x3  句 x3  壊 x3  援 x3  厳 x3  丈 x3  眼 x2  鏡 x2  暇 x2  誕 x2  鉛 x2  呂 x2  佐 x2  藤 x2  褒 x2  桜 x2  玄 x2  士 x2  訳 x2  展 x2  離 x2  緊 x2  鮮 x2  噂 x2  諦 x2  挑 x2  影 x2  響 x2  懐 x2  趣 x1  々 x1  携 x1  匂 x1  司 x1  脱 x1  魔 x1  遭 x1  叱 x1  激 x1  飼 x1  躍 x1  騒 x1  興 x1  弁 x1  悔 x1  寂 x1  駄 x1  屈 x1
 
 VOCAB NOTES (2057)
 会う is N5 but uses N4 kanji (shown with furigana in auto mode)

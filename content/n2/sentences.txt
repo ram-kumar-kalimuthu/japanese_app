@@ -290,3 +290,36 @@ n2-288 | zu-ni-wa-irarenai | {困る:困っ}ている{人}を{見る:見}ると�
 n2-289 | mono-ga-aru | {彼}の{歌}には、{人}の{心}を{動かす}((ものがある))。 | There's something about his singing that moves people.
 n2-290 | mono-ga-aru | {子供}の{成長}の{早い:早さ}には、{驚く}((ものがある))。 | It's astonishing how fast children grow.
 n2-291 | mono-ga-aru | この{町}の{景色}には、{何@なに}か{懐かしい}ものがある。 | There's something nostalgic about the scenery in this town.
+n2-292 | ppanashi | {窓}を{開ける:開け}((っぱなし))にして{出かける:出かけ}てしまった。 | I went out and left the window open.
+n2-293 | ppanashi | {朝}から{立つ:立ち}((っぱなし))で、{足}が{痛い}。 | I've been on my feet since morning, and my legs hurt.
+n2-294 | ppanashi | {電気}をつけっぱなしで{寝る:寝}てしまった。 | I fell asleep with the light on.
+n2-295 | gatai | {彼}が{犯人}だなんて、{信じる:信じ}(({～難い:がたい}))。 | It's hard to believe that he's the culprit.
+n2-296 | gatai | {彼}の{行動}は{理解}し(({～難い:がたい}))。 | His behaviour is hard to understand.
+n2-297 | gatai | {子供}のころの{思い出}は{忘れる:忘れ}{～難い:がたい}。 | Childhood memories are hard to forget.
+n2-298 | zurai | この{靴}は{小さい}ので、{歩く:歩き}(({～辛い:づらい}))。 | These shoes are small, so they're uncomfortable to walk in.
+n2-299 | zurai | {先生}には{本当}のことが{言う:言い}(({～辛い:づらい}))。 | It's awkward to tell my teacher the truth.
+n2-300 | zurai | この{字}は{小さい:小さく}て{読む:読み}{～辛い:づらい}。 | This writing is so small it's hard to read.
+n2-301 | ka-no-you-ni | {彼}は{何@なに}も{知る:知ら}ない((かのように))、{笑う:笑っ}ていた。 | He was laughing as if he knew nothing.
+n2-302 | ka-no-you-ni | {彼女}は{私}に{気付く:気付か}なかった((かのように))、{通り過ぎる:通り過ぎ}ていった。 | She walked past as if she hadn't noticed me.
+n2-303 | ka-no-you-ni | まるで{夏}が{来る:来:き}たかのような{暑い:暑さ}だ。 | It's so hot it feels as if summer has come.
+n2-304 | tokoro-datta | もう{少し}で{車}にひかれる((ところだった))。 | I very nearly got hit by a car.
+n2-305 | tokoro-datta | {友達}が{電話}をくれなかったら、{寝坊}する((ところだった))。 | If my friend hadn't phoned, I'd have overslept.
+n2-306 | tokoro-datta | {危ない}! もう{少し}で{階段}から{落ちる}ところだった。 | Whoa! I nearly fell down the stairs.
+n2-307 | to-ieba | {日本}の{夏}((といえば))、やはり{花火}だ。 | When you think of summer in Japan, it has to be fireworks.
+n2-308 | to-ieba | {旅行}((といえば))、{先月}{行く:行っ}た{温泉}はよかったなあ。 | Speaking of trips, that hot spring we went to last month was great.
+n2-309 | to-ieba | {冬}のスポーツというと、スキーを{思い出す}。 | When it comes to winter sports, I think of skiing.
+n2-310 | kara-miru-to | {子供}((から{見る:見}ると))、{大人}の{世界}は{不思議}なことばかりだ。 | From a child's point of view, the adult world is full of strange things.
+n2-311 | kara-miru-to | あの{顔}((から{見る:見}ると))、{試験}はうまくいったらしい。 | Judging from that face, the exam seems to have gone well.
+n2-312 | kara-miru-to | {外国}{～人@じん}から{見る:見}て、{日本}の{生活}で{一番}{驚く}ことは{何@なん}ですか。 | From a foreigner's point of view, what's the most surprising thing about life in Japan?
+n2-313 | ni-shitara | {親}((にしたら))、{子供}が{一人}で{外国}に{行く}のは{心配}だろう。 | For parents, a child going abroad alone must be a worry.
+n2-314 | ni-shitara | {先生}((にしたら))、{毎日}{遅刻}する{学生}は{困る}だろう。 | From the teacher's point of view, a student who's late every day must be a headache.
+n2-315 | ni-shitara | {犬}にしてみれば、{一日@いちにち}{家}にいるのは{退屈}だろう。 | From the dog's point of view, staying in all day must be boring.
+n2-316 | yara | {部屋}には{本}((やら)){服}やらが{散らかる:散らかっ}ている。 | The room is littered with books and clothes and whatnot.
+n2-317 | yara | {褒める:褒め}られて、{嬉しい}((やら)){恥ずかしい}やらだった。 | Being praised, I felt happy and embarrassed at once.
+n2-318 | yara | {引っ越し}の{準備}やら{仕事}やらで、{毎日}{忙しい}。 | What with packing for the move and work and so on, I'm busy every day.
+n2-319 | dake-mashi | {財布}を{落とす:落とし}たが、カードが{入る:入っ}ていなかった((だけましだ))。 | I dropped my wallet, but at least my cards weren't in it.
+n2-320 | dake-mashi | {試合}には{負ける:負け}たが、{誰}も{けが}をしなかった((だけましだ))。 | We lost the match, but at least nobody got hurt.
+n2-321 | dake-mashi | {狭い}けど、{駅}に{近い}だけましだ。 | It's small, but at least it's near the station.
+n2-322 | nai-de-sumu | {雨}が{止む:止ん}だので、{傘}を{買う:買わ}ず((に{済む:済ん}だ))。 | The rain stopped, so I didn't have to buy an umbrella.
+n2-323 | nai-de-sumu | {友達}が{車}で{送る:送っ}てくれたので、{遅刻}せず((に{済む:済ん}だ))。 | A friend gave me a lift, so I managed not to be late.
+n2-324 | nai-de-sumu | {電話}で{説明}できたので、{会社}に{行く:行か}ないで{済む:済ん}だ。 | I could explain it by phone, so I didn't have to go to the office.
