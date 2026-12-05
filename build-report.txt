@@ -41,11 +41,12 @@ kanji 隻 (N2) has no example word in the vocab list
 
 FREE RUBY (reading not derived from vocab; review by hand)
 田中|たなか x9
-山田|やまだ x8
+山田|やまだ x9
+林|はやし x8
 大阪|おおさか x5
+佐藤|さとう x5
 富士山|ふじさん x4
-佐藤|さとう x4
-林|はやし x3
+一|いっ x4
 京都|きょうと x3
 千円|せんえん x3
 二千円|にせんえん x3
@@ -56,7 +57,6 @@ FREE RUBY (reading not derived from vocab; review by hand)
 二つ目|ふたつめ x2
 東京|とうきょう x2
 十二月|じゅうにがつ x2
-一|いっ x2
 三人|さんにん x1
 三本|さんぼん x1
 会社員|かいしゃいん x1
@@ -68,6 +68,7 @@ FREE RUBY (reading not derived from vocab; review by hand)
 予定|よてい x1
 注文|ちゅうもん x1
 熱|ねつ x1
+八|はっ x1
 富士見坂|ふじみざか x1
 下|もと x1
 
@@ -75,7 +76,7 @@ EXTRA WORDS USED (content/extra-words.tsv)
 
 
 KANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)
-第 x34  応 x27  結 x26  傘 x23  誰 x23  故 x17  授 x16  暖 x13  沿 x13  暑 x12  伴 x12  泣 x11  環 x11  基 x11  嫌 x10  嘘 x10  邪 x9  嬉 x8  撮 x7  誕 x7  隣 x7  張 x7  謝 x7  賃 x7  郷 x7  壊 x6  驚 x6  価 x6  狭 x6  阪 x5  士 x5  頑 x5  健 x5  康 x5  丈 x5  匂 x4  案 x4  佐 x4  藤 x4  鍵 x4  描 x4  節 x4  句 x4  訳 x4  舎 x4  契 x4  挨 x4  拶 x4  冗 x4  功 x4  寂 x4  製 x4  暇 x3  趣 x3  褒 x3  援 x3  厳 x3  挑 x3  影 x3  響 x3  懐 x3  悔 x3  眼 x2  鏡 x2  鉛 x2  呂 x2  懸 x2  覧 x2  脱 x2  桜 x2  玄 x2  展 x2  離 x2  緊 x2  鮮 x2  噂 x2  諦 x2  駄 x2  誘 x2  歓 x2  検 x2  弾 x1  踏 x1  飾 x1  滑 x1  々 x1  携 x1  司 x1  魔 x1  遭 x1  叱 x1  激 x1  飼 x1  躍 x1  騒 x1  興 x1  弁 x1  屈 x1  僚 x1  惑 x1  尋 x1  握 x1  挙 x1  志 x1  勧 x1
+第 x34  応 x27  結 x26  傘 x24  誰 x23  授 x17  故 x17  暑 x14  暖 x13  沿 x13  伴 x12  嫌 x11  泣 x11  環 x11  基 x11  嘘 x10  邪 x9  隣 x9  嬉 x9  丈 x8  撮 x7  誕 x7  驚 x7  張 x7  謝 x7  賃 x7  郷 x7  壊 x6  価 x6  狭 x6  阪 x5  士 x5  佐 x5  藤 x5  弁 x5  頑 x5  健 x5  康 x5  匂 x4  案 x4  鍵 x4  描 x4  節 x4  句 x4  訳 x4  舎 x4  契 x4  挨 x4  拶 x4  冗 x4  功 x4  寂 x4  製 x4  暇 x3  趣 x3  褒 x3  援 x3  厳 x3  挑 x3  影 x3  響 x3  懐 x3  悔 x3  眼 x2  鏡 x2  鉛 x2  呂 x2  懸 x2  覧 x2  脱 x2  桜 x2  玄 x2  展 x2  離 x2  緊 x2  鮮 x2  噂 x2  諦 x2  駄 x2  誘 x2  歓 x2  検 x2  弾 x1  踏 x1  飾 x1  滑 x1  僕 x1  々 x1  携 x1  司 x1  魔 x1  遭 x1  叱 x1  激 x1  飼 x1  躍 x1  騒 x1  興 x1  屈 x1  僚 x1  惑 x1  尋 x1  握 x1  挙 x1  志 x1  勧 x1
 
 VOCAB NOTES (2048)
 会う is N5 but uses N4 kanji (shown with furigana in auto mode)

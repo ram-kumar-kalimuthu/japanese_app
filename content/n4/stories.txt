@@ -1,2 +1,178 @@
 # N4 reading passages and listening dialogues (same format as content/n5/stories.txt).
 # Dialogues: A is the woman (main voice), B the man (second, lower voice).
+
+== r-first-snow
+kind: reading
+title: {初めて}の{雪}
+en: My first snow
+- {私}は{南}の{国}から{来る:来:き}た{留学生}です。 | I'm an international student from a country in the south.
+- {私}の{国}は{一}{～年}{～中@じゅう}{暑い}ので、{雪}を{見る:見}たことがありませんでした。 | My country is hot all year round, so I had never seen snow.
+- {先週}の{土曜日}の{朝}、{窓}を{開ける:開け}たら、{外}が{白い:白く}なっていました。 | Last Saturday morning, when I opened the window, everything outside had turned white.
+- {夜}の{間@あいだ}に{雪}が{降る:降っ}たのです。 | It had snowed during the night.
+- {私}はすぐにコートを{着る:着}て、{外}に{出る:出}ました。 | I quickly put on my coat and went outside.
+- {雪}は{思う:思っ}ていたより{柔らかい:柔らかく}て、とても{冷たい:冷たかっ}たです。 | The snow was softer than I had expected, and very cold.
+- {手袋}がなかったので、{手}が{痛い:痛く}なりました。 | I had no gloves, so my hands started to hurt.
+- でも、{嬉しい:嬉しく}て、{一}{～時間}ぐらい{外}で{遊ぶ:遊び}ました。 | But I was so happy that I played outside for about an hour.
+- {夜}、{国}の{母}に{雪}の{写真}を{送る:送り}ました。{母}もとても{驚く:驚い}ていました。 | That evening I sent photos of the snow to my mother back home. She was very surprised too.
+- {今度}{雪}が{降る:降っ}たら、{手袋}をして、{友達}と{雪}の{中}を{歩く:歩い}てみようと{思う:思っ}ています。 | Next time it snows, I'm going to wear gloves and try walking in the snow with my friends.
+q: この{人}はどうして{雪}を{見る:見}たことがありませんでしたか。 | Why had this person never seen snow? | {雪}が{嫌い}だったから / *{国}が{一}{～年}{～中@じゅう}{暑い}から / {冬}は{外}に{出る:出}なかったから
+q: {雪}はどうでしたか。 | What was the snow like? | {固い:固く}て{冷たい:冷たかっ}た / *{柔らかい:柔らかく}て{冷たい:冷たかっ}た / {重い:重く}て{冷たい:冷たかっ}た
+q: この{人}は{今度}{雪}が{降る:降っ}たら、{何@なに}をしようと{思う:思っ}ていますか。 | What is this person going to do next time it snows? | {母}に{写真}を{送る} / *{友達}と{雪}の{中}を{歩く} / {国}に{帰る}
+
+== r-library-notice
+kind: reading
+title: {図書館}からのお{知らせる:知らせ}
+en: A notice from the library
+- {図書館}を{使う}{皆さん}へ | To everyone who uses the library
+- {来月}から、{図書館}の{使う:使い}{方@かた}が{少し}{変わる:変わり}ます。 | From next month, the library rules are changing slightly.
+- {今}までは{本}を{四}{～冊}まで{借りる:借り}ることができましたが、{来月}からは{六}{～冊}まで{借りる:借り}られるようになります。 | Until now you could borrow up to four books; from next month you will be able to borrow up to six.
+- {借りる:借り}た{本}は、{二}{～週間}{以内}に{返す:返し}てください。 | Please return books within two weeks.
+- {返す}のが{遅れる:遅れ}た{場合}は、[一|いっ]{～週間}、{本}を{借りる:借り}ることができません。 | If you return books late, you will not be able to borrow any for one week.
+- {図書館}の{中}では、{食べる:食べ}たり{飲む:飲ん}だりしないでください。でも、{水}は{飲む:飲ん}でもかまいません。 | Please do not eat or drink inside the library. Water is fine, though.
+- {電話}をするときは、{外}に{出る:出}てください。 | Please step outside to make phone calls.
+- {分かる:分から}ないことがあったら、{受付}で{聞く:聞い}てください。 | If anything is unclear, please ask at the front desk.
+q: {来月}から、{本}を{何@なん}{～冊}まで{借りる:借り}られますか。 | From next month, up to how many books can you borrow? | {四}{～冊} / *{六}{～冊} / [八|はっ]{～冊}
+q: {本}を{返す}のが{遅れる:遅れ}たら、どうなりますか。 | What happens if you return books late? | {お金}を{払う:払わ}なければならない / *[一|いっ]{～週間}、{本}を{借りる:借り}られない / {二}{～週間}、{図書館}を{使う:使え}ない
+q: {図書館}の{中}でしてもいいことはどれですか。 | Which of these may you do inside the library? | {電話}をする / パンを{食べる} / *{水}を{飲む}
+
+== r-cooking-class
+kind: reading
+title: {料理}{教室}
+en: Cooking class
+- {私}は{去年}の{春}から、{毎週}{土曜日}に{料理}{教室}に{通う:通っ}ています。 | Since last spring I've been going to a cooking class every Saturday.
+- {前}は{料理}が{全然}できなかったので、{毎日}{外}で{食べる:食べ}ていました。 | I used to be completely unable to cook, so I ate out every day.
+- でも、それでは{お金}がかかるし、{体}にもよくないと{思う:思っ}て、{習う:習い}{～始める:始め}ました。 | But that cost money and wasn't good for me either, so I started taking lessons.
+- {先生}の{説明}はとても{分かる:分かり}やすいです。 | The teacher's explanations are very easy to follow.
+- {初め}は{野菜}を{切る}のも{下手}でしたが、だんだん{上手}になってきました。 | At first I was bad even at cutting vegetables, but I've gradually got better.
+- {今}では、{簡単}な{料理}なら{一人}で{作る:作れ}るようになりました。 | Now I can make simple dishes on my own.
+- {先週}は、{習う:習っ}たばかりのカレーを{家族}に{作る:作っ}てあげました。 | Last week I cooked the curry I had just learned for my family.
+- {家族}は「おいしい」と{言う:言っ}て、{全部}{食べる:食べ}てくれました。 | They said it was delicious and ate every bit.
+- {来月}からは、{毎朝}{自分}で{お弁当}を{作る:作ろ}うと{思う:思っ}ています。 | From next month, I'm going to make my own packed lunch every morning.
+q: この{人}はどうして{料理}を{習う:習い}{～始める:始め}ましたか。 | Why did this person start learning to cook? | {先生}が{友達}だったから / *{外}で{食べる}と{お金}がかかるから / {家族}に{頼む:頼ま}れたから
+q: この{人}は{今}、{何@なに}ができるようになりましたか。 | What can this person do now? | *{簡単}な{料理}を{一人}で{作る} / {料理}を{教える} / {毎朝}{お弁当}を{作る}
+q: この{人}は{先週}、{何@なに}をしましたか。 | What did this person do last week? | {料理}{教室}を{休む:休ん}だ / *{家族}にカレーを{作る:作っ}た / {外}でカレーを{食べる:食べ}た
+
+== r-teacher-letter
+kind: reading
+title: {先生}への{手紙}
+en: A letter to my teacher
+- [山田|やまだ]{先生} | Dear Professor Yamada,
+- お{元気}でいらっしゃいますか。[林|はやし]です。 | I hope you are well. This is Hayashi.
+- {大学}にいたときは、いろいろ{教える:教え}ていただいて、ありがとうございました。 | Thank you for teaching me so much while I was at university.
+- {私}は{今年}の{春}に{大学}を{卒業}して、{今}は{旅行}の{会社}で{働く:働い}ています。 | I graduated this spring, and I now work for a travel company.
+- {仕事}は{大変}ですが、{毎日}とても{楽しい}です。 | The work is hard, but I enjoy every day.
+- {この間}、お{客}{～様}に「{説明}が{分かる:分かり}やすい」と{言う:言わ}れました。 | The other day a customer told me my explanations were easy to understand.
+- {先生}がいつも「{人}の{話}をよく{聞く:聞き}なさい」とおっしゃっていたからだと{思う:思い}ます。 | I think that's because you always used to say, "Listen carefully to what people tell you."
+- {本当}に{先生}のおかげです。 | It's truly thanks to you.
+- {来月}、{大学}の{近く}に{行く}{用事}があるので、そのときに{研究室}に{伺う:伺っ}てもよろしいでしょうか。 | Next month I have an errand near the university. Might I call at your office then?
+- {寒い}{日@ひ}が{続く:続い}ていますので、お{体}にお{気をつける:気をつけ}ください。 | It has been cold lately, so please look after yourself.
+- [林|はやし] | Hayashi
+q: [林|はやし]さんは{今}、{何@なに}をしていますか。 | What is Hayashi doing now? | {大学}で{勉強}している / *{旅行}の{会社}で{働く:働い}ている / {大学}で{教える:教え}ている
+q: お{客}{～様}は[林|はやし]さんに{何@なん}と{言う:言い}ましたか。 | What did a customer say to Hayashi? | {話}が{長い} / *{説明}が{分かる:分かり}やすい / {声}が{小さい}
+q: [林|はやし]さんは{来月}、{何@なに}をしたいと{言う:言っ}ていますか。 | What does Hayashi want to do next month? | *{先生}に{会う:会い}に{行く} / {先生}と{旅行}する / {大学}でもう{一度}{勉強}する
+
+== r-lost-wallet
+kind: reading
+title: {戻る:戻っ}てきた{財布}
+en: The wallet that came back
+- {先週}の{金曜日}、{仕事}の{帰り}に、{電車}の{中}で{財布}を{落とす:落とし}てしまいました。 | Last Friday, on my way home from work, I dropped my wallet on the train.
+- {家}に{着く:着い}てから、{財布}がないのが{分かる:分かり}ました。 | I only realised it was gone after I got home.
+- {財布}の{中}には、{お金}が{一}{万}{～円}ぐらい{入る:入っ}ていました。 | There was about ten thousand yen in it.
+- すぐに{駅}に{電話}をしましたが、まだ{見つかる:見つかっ}ていないと{言う:言わ}れました。 | I phoned the station straight away, but was told it hadn't been found yet.
+- {次}の{日@ひ}の{朝}、{駅}から{電話}がありました。{財布}が{見つかる:見つかっ}たそうです。 | The next morning the station rang. My wallet had been found.
+- {高校生}が{電車}の{中}で{見つける:見つけ}て、{駅}の{人}に{渡す:渡し}てくれたそうです。 | Apparently a high-school student had found it on the train and handed it to the station staff.
+- {お金}も{全部}{入る:入っ}ていました。 | All the money was still in it.
+- その{高校生}に{お礼}を{言う:言い}たかったのですが、{名前}は{分かる:分かり}ませんでした。 | I wanted to thank the student, but I couldn't find out their name.
+- {私}も、{困る:困っ}ている{人}がいたら、{手伝う:手伝っ}てあげようと{思う:思い}ました。 | It made me decide that I, too, will help people when they're in trouble.
+q: この{人}はどこで{財布}を{落とす:落とし}ましたか。 | Where did this person drop the wallet? | {駅}の{前} / *{電車}の{中} / {会社}
+q: {財布}を{見つける:見つけ}たのはだれですか。 | Who found the wallet? | {駅}の{人} / *{高校生} / この{人}の{友達}
+q: {財布}の{中}の{お金}はどうなっていましたか。 | What about the money in the wallet? | *{全部}あった / {半分}だけあった / {全部}なかった
+
+== l-sea-sunday
+kind: listening
+title: {日曜日}は{海}へ
+en: Sunday at the sea
+A: ねえ、{日曜日}、どこか{行く:行か}ない？ | Hey, shall we go somewhere on Sunday?
+B: いいね。{海}はどう？{天気予報}によると、{日曜日}は{晴れる}そうだよ。 | Sure. How about the sea? The forecast says it'll be sunny on Sunday.
+A: いいね。{何@なん}{～時}に{出る}？ | Great. What time shall we leave?
+B: {日曜日}は{道}が{混む}から、{早い:早く}{出る:出}たほうがいいよ。{七}{～時}はどう？ | The roads get busy on Sundays, so we'd better leave early. How about seven?
+A: ちょっと{早い}けど、いいよ。{昼ご飯}はどうする？ | That's a bit early, but fine. What shall we do about lunch?
+B: {僕}が{お弁当}を{作る:作っ}ていくよ。 | I'll make packed lunches and bring them.
+A: {本当}？ありがとう。じゃあ、{飲み物}は{私}が{買う:買っ}ておくね。 | Really? Thanks. Then I'll buy the drinks beforehand.
+B: うん。もし{雨}が{降る:降っ}たら、{映画}を{見る:見}に{行く:行こ}う。 | OK. And if it rains, let's go and see a film.
+A: そうだね。じゃあ、{七}{～時}に{駅}でね。 | Good idea. Seven o'clock at the station, then.
+q: {日曜日}の{天気}はどうですか。 | What will the weather be like on Sunday? | *{晴れる} / {雨}が{降る} / {雪}が{降る}
+q: {二人}は{何@なん}{～時}に{出る:出}ますか。 | What time will they leave? | {六}{～時} / *{七}{～時} / {八}{～時}
+q: {女}の{人}は{何@なに}を{用意}しますか。 | What will the woman get ready? | {お弁当} / *{飲み物} / {傘}
+
+== l-shoe-shop
+kind: listening
+title: {靴}を{買う}
+en: Buying shoes
+B: いらっしゃいませ。{何@なに}かお{探す:探し}ですか。 | Welcome. Are you looking for anything in particular?
+A: ええ、{歩く:歩き}やすい{靴}が{欲しい}んですが。 | Yes, I'd like some shoes that are easy to walk in.
+B: それなら、こちらはいかがですか。{軽い:軽く}て、とても{歩く:歩き}やすいですよ。 | In that case, how about these? They're light and very easy to walk in.
+A: いいですね。{はく:はい}てみてもいいですか。 | They look nice. May I try them on?
+B: どうぞ。 | Please do.
+A: ……うーん、ちょっと{小さい}みたいです。もう{少し}{大きい}のはありますか。 | Hmm, they seem a little small. Do you have a slightly bigger size?
+B: はい、ございます。{色}は{黒}と{茶色}がありますが。 | Yes, we do. They come in black and brown.
+A: じゃあ、{黒}がいいです。 | Black, then, please.
+B: すみません、{黒}は{大きい}のが{今}ないんです。{茶色}なら、すぐお{持つ:持ち}します。 | I'm sorry, we don't have the bigger size in black at the moment. If brown is all right, I can bring them straight away.
+A: そうですか。じゃあ、{茶色}にします。 | I see. I'll take the brown ones, then.
+q: {女}の{人}はどんな{靴}が{欲しい}ですか。 | What kind of shoes does the woman want? | {安い}{靴} / *{歩く:歩き}やすい{靴} / {高い}{靴}
+q: {初め}に{はく:はい}た{靴}はどうでしたか。 | How were the first shoes she tried on? | {少し}{大きい:大きかっ}た / *{少し}{小さい:小さかっ}た / {少し}{重い:重かっ}た
+q: {女}の{人}はどの{色}の{靴}を{買う:買い}ますか。 | Which colour will the woman buy? | {黒} / *{茶色} / {白}
+
+== l-directions
+kind: listening
+title: {美術館}への{道}
+en: The way to the art museum
+A: すみません。{市@し}の{美術館}へは、どう{行く:行け}ばいいですか。 | Excuse me. How do I get to the city art museum?
+B: {美術館}ですか。この{道}をまっすぐ{行く:行っ}て、{二つ}{～目}の{角}を{右}に{曲がる:曲がっ}てください。 | The art museum? Go straight along this road and turn right at the second corner.
+A: {二つ}{～目}の{角}を{右}ですね。 | Right at the second corner.
+B: ええ。{少し}{行く}と、{大きな}{公園}があります。{美術館}はその{隣}です。 | Yes. A little further on there's a big park. The museum is next to it.
+A: {歩く:歩い}て、どのぐらいかかりますか。 | How long does it take on foot?
+B: そうですね、{十}{五}{～分}ぐらいでしょうか。バスなら{五}{～分}ですよ。 | Let's see, about fifteen minutes, I'd say. By bus it's five.
+A: バスはどこから{乗る:乗れ}ますか。 | Where can I catch the bus?
+B: あそこから{三}{～番}のバスに{乗る:乗っ}てください。 | Take the number 3 bus from over there.
+A: {分かる:分かり}ました。じゃあ、バスで{行く:行き}ます。ありがとうございました。 | I see. I'll go by bus, then. Thank you very much.
+q: {美術館}はどこにありますか。 | Where is the art museum? | *{公園}の{隣} / {駅}の{前} / {公園}の{中}
+q: {歩く:歩い}て{行く}と、どのぐらいかかりますか。 | How long does it take on foot? | {五}{～分} / *{十}{五}{～分} / {二}{十}{五}{～分}
+q: {女}の{人}はどうやって{美術館}に{行く:行き}ますか。 | How will the woman get to the museum? | {歩く:歩い}て / *バスで / {自転車}で
+
+== l-part-time-job
+kind: listening
+title: アルバイトの{電話}
+en: Calling about a part-time job
+A: はい、さくらパンでございます。 | Hello, Sakura Bakery.
+B: もしもし、[佐藤|さとう]と{申す:申し}ます。{店}の{前}の{紙}を{見る:見}て、アルバイトのことでお{電話}しました。 | Hello, my name is Sato. I saw the notice in front of your shop, and I'm calling about the part-time job.
+A: ありがとうございます。{学生}さんですか。 | Thank you for calling. Are you a student?
+B: はい、{大学生}です。 | Yes, I'm at university.
+A: いつ{働く:働け}ますか。 | When would you be able to work?
+B: {月曜日}から{金曜日}までは{授業}があるので、{土曜日}と{日曜日}なら{働く:働け}ます。 | I have classes Monday to Friday, so I could work on Saturdays and Sundays.
+A: {仕事}は{朝}{六}{～時}からですが、{大丈夫}ですか。 | The work starts at six in the morning. Is that all right?
+B: はい、{大丈夫}です。{家}が{近い}ので、{自転車}で{来る:来:こ}られます。 | Yes, that's fine. I live nearby, so I can come by bicycle.
+A: では、{一度}お{話}をしたいので、{明日}の{午後}{三}{～時}に{店}に{来る:来:き}ていただけますか。 | Then we'd like to have a talk with you. Could you come to the shop tomorrow at 3 p.m.?
+B: はい、{伺う:伺い}ます。よろしく{お願いします}。 | Certainly, I'll be there. Thank you very much.
+q: {男}の{人}はどうしてアルバイトのことを{知る:知り}ましたか。 | How did the man find out about the job? | {大学}で{聞く:聞い}た / *{店}の{前}の{紙}を{見る:見}た / {友達}に{聞く:聞い}た
+q: {男}の{人}はいつ{働く:働け}ますか。 | When can the man work? | *{土曜日}と{日曜日} / {月曜日}から{金曜日} / {毎日}
+q: {男}の{人}は{明日}、{何@なに}をしますか。 | What will the man do tomorrow? | {朝}{六}{～時}から{働く} / *{午後}{三}{～時}に{店}に{行く} / {店}にもう{一度}{電話}する
+
+== l-moving-day
+kind: listening
+title: {引っ越す}{日@ひ}
+en: Moving day
+A: {今度}の{土曜日}に{引っ越す}んだけど、{手伝う:手伝っ}てくれない？ | I'm moving this Saturday. Could you give me a hand?
+B: いいよ。{何@なん}{～時}から？ | Sure. From what time?
+A: {九@く}{～時}から。{車}はもう{借りる:借り}てあるの。 | From nine. I've already rented a car.
+B: {荷物}は{多い}の？ | Have you got a lot of stuff?
+A: うん、{本}が{多い}から、{二}{～回}ぐらい{運ぶ:運ば}なければならないと{思う}。 | Yes, lots of books, so I think we'll have to make about two trips.
+B: {冷蔵庫}も{運ぶ}の？ | Are we moving the fridge too?
+A: ううん、{冷蔵庫}は{重い}から、{店}の{人}に{運ぶ:運ん}でもらうことにしたの。 | No, the fridge is heavy, so I've arranged for the shop to move it.
+B: それなら{大丈夫}だね。 | Then we'll be fine.
+A: あ、それから、コップは{割れる:割れ}やすいから、{気をつける:気をつけ}てね。 | Oh, and the glasses break easily, so be careful with them.
+B: {分かる:分かっ}た。{終わる:終わっ}たら、{何@なに}かおいしいものをごちそうしてね。 | Got it. When we're done, treat me to something nice.
+A: もちろん。 | Of course.
+q: {引っ越す}のは{何@なん}{～時}からですか。 | What time does the move start? | {七}{～時} / *{九@く}{～時} / {十}{～時}
+q: {冷蔵庫}はだれが{運ぶ:運び}ますか。 | Who will move the fridge? | {二人} / {男}の{人} / *{店}の{人}
+q: {女}の{人}は{何@なに}に{気をつける:気をつけ}てと{言う:言い}ましたか。 | What did the woman ask the man to be careful with? | {本} / *コップ / {冷蔵庫}
