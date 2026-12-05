@@ -411,7 +411,7 @@ see: ijou-wa
 title: ～ものだから／～もので
 meaning: because ~ (explaining or excusing)
 form: Plain form + ものだから · な-adj な / Noun な + ものだから · ～もので (polite)
-note: Gives a reason as an excuse or a personal explanation: {道}が{込む:込ん}でいたものだから、{遅れる:遅れ}てしまいました. Not for requests or orders: ✗{寒い}ものだから{窓}を{閉める:閉め}てください.
+note: Gives a reason as an excuse or a personal explanation: {道}が{混む:混ん}でいたものだから、{遅れる:遅れ}てしまいました. Not for requests or orders: ✗{寒い}ものだから{窓}を{閉める:閉め}てください.
 choices: ものだから, からには, {以上}は, ついでに
 see: mono-kara
 

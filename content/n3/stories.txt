@@ -156,10 +156,10 @@ en: Late for work
 A: {今日}はずいぶん{遅い:遅かっ}たですね。{何@なに}かあったんですか。 | You were very late today. Did something happen?
 B: すみません。{事故}のせいで、{電車}が{一}{～時間}も{止まる:止まっ}てしまったんです。 | I'm sorry. Because of an accident, the train was stopped for a whole hour.
 A: それは{大変}でしたね。でも、{遅れる:遅れ}るときは{必ず}{連絡}してくださいね。みんな{心配}していましたよ。 | That sounds awful. But when you're going to be late, please be sure to let us know. Everyone was worried.
-B: {電話}しようとしたんですが、{電車}が{込む:込ん}でいて、かけられなかったんです。 | I tried to phone, but the train was so crowded I couldn't.
+B: {電話}しようとしたんですが、{電車}が{混む:混ん}でいて、かけられなかったんです。 | I tried to phone, but the train was so crowded I couldn't.
 B: でも、{連絡}しなかったわけではないんです。メールは{送る:送っ}たんですが……。 | But it's not that I didn't get in touch. I did send an email...
 A: あ、{本当}だ。{来る:来:き}ていますね。{気付く:気付き}ませんでした。ごめんなさい。 | Oh, you're right. It's here. I didn't notice. Sorry.
 B: いいえ。これからは、{電話}もするようにします。 | Not at all. From now on I'll make sure to phone as well.
-q: {男}の{人}はどうして{遅れる:遅れ}ましたか。 | Why was the man late? | {寝坊}したから / *{事故}で{電車}が{止まる:止まっ}たから / {道}が{込む:込ん}でいたから
+q: {男}の{人}はどうして{遅れる:遅れ}ましたか。 | Why was the man late? | {寝坊}したから / *{事故}で{電車}が{止まる:止まっ}たから / {道}が{混む:混ん}でいたから
 q: {男}の{人}はどうやって{連絡}しましたか。 | How did the man get in touch? | {電話}をかけた / *メールを{送る:送っ}た / {連絡}しなかった
 q: {男}の{人}はこれから{何@なに}をするようにしますか。 | What will the man make sure to do from now on? | *{電話}もする / {早い:早く}{家}を{出る} / {電車}に{乗る:乗ら}ない

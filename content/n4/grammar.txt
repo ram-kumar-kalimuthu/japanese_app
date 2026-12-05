@@ -1,0 +1,168 @@
+# N4 grammar points, in teaching order. Same format as content/n3/grammar.txt:
+# "== id", then key: value lines. title, form, note and choices use the token notation, so every kanji
+# reading is checked against the word table. choices = what a fill-in drill offers; every blank in a
+# sentence filed under this point must be one of them, and the other choices must be wrong there
+# (the drill shows the English, so a choice can be wrong in meaning rather than in grammar).
+# A point with no choices (conjugations, mostly) is drilled with the sentence builder instead.
+# see = related points at any level, shown as "Compare" links.
+
+# ---- plain speech, thinking and guessing
+== plain-form
+title: Plain forms (～る・～ない・～た)
+meaning: the casual style used with friends, and the form most N4 patterns are built on
+form: Verb: {行く} · {行く:行か}ない · {行く:行っ}た · {行く:行か}なかった · い-adj: {高い} · {高い:高く}ない · {高い:高かっ}た · な-adj and Noun: {静か}だ · {静か}じゃない · {静か}だった
+note: Friends and family use plain forms instead of ～ます and ～です: {明日}{行く}？うん、{行く}よ. Plain forms also go inside longer sentences, before と{思う}, はず, かもしれない and most patterns in this level, even when the sentence ends politely. In casual questions だ drops: {元気}？ not {元気}だ？
+choices:
+
+== to-omou
+title: ～と{思う}
+meaning: I think (that) ~
+form: Plain form + と{思う:思い}ます · な-adj and Noun + だ + と{思う:思い}ます
+note: The part before と is plain even in a polite sentence: {明日}は{雨}が{降る}と{思う:思い}ます. Nouns and な-adjectives keep だ: {便利}だと{思う:思い}ます. For someone else's opinion, use と{思う:思っ}ています: {父}はこの{車}がいいと{思う:思っ}ています.
+choices: と{思う:思い}ます, と{言う:言い}ます, つもりです, ことがあります
+see: to-iu, deshou
+
+== to-iu
+title: ～という／～と{言う}
+meaning: called ~, named ~; (someone) says ~
+form: Noun + という + Noun · Quote + と{言う}
+note: という links a name to what it names: 「さくら」という{店} (a shop called Sakura). With {言う}, と marks what was said: {母}は{遅い:遅く}なると{言う:言っ}ていました. A direct quote goes in 「」: 「{行く:行き}ます」と{言う:言い}ました. In casual speech both often become って.
+choices: という, と, の, を
+see: tte, to-omou
+
+== ka-dou-ka
+title: ～か／～かどうか
+meaning: whether ~ (or not); questions inside a sentence
+form: Plain form + かどうか · Question word … plain form + か · な-adj and Noun: drop だ
+note: A yes-or-no question inside a sentence takes かどうか: {明日}{来る:来:く}るかどうか{分かる:分かり}ません. A question with a question word takes only か: {何@なに}を{買う:買っ}たか{教える:教え}てください. だ drops before か: {本当}かどうか.
+choices: かどうか, ので, のに, と
+see: kana
+
+== kana
+title: ～かな
+meaning: I wonder ~ (casual, often to yourself)
+form: Plain form + かな · な-adj and Noun: drop だ
+note: Casual wondering, often said to yourself: {明日}は{晴れる}かな. かしら is a softer version, used mostly by women. The polite equivalent is ～でしょうか.
+choices: かな, よ, ね, から
+see: ka-shira, deshou
+
+== deshou
+title: ～でしょう／～だろう
+meaning: probably ~; ~, right?
+form: Plain form + でしょう (polite) / だろう (plain) · な-adj and Noun: drop だ
+note: A guess the speaker is fairly sure of: {明日}は{雨}が{降る}でしょう (weather forecasts use it all the time). Said with a rising tone it checks something: {疲れる:疲れ}たでしょう？ (You must be tired.) だろう is the plain form and often comes before と{思う}: {来る:来:こ}ないだろうと{思う:思い}ます.
+choices: でしょう, そうです, つもりです, ことがあります
+see: kamoshirenai, hazu, to-omou
+
+== kamoshirenai
+title: ～かもしれない
+meaning: might ~, may ~
+form: Plain form + かもしれません／かもしれない · な-adj and Noun: drop だ
+note: Less sure than でしょう, about fifty-fifty: {午後}は{雨}が{降る}かもしれません. It often follows もしかしたら (possibly). In casual speech it shortens to かも.
+choices: かもしれません, つもりです, ことにしました, そうです
+see: deshou, hazu, ni-chigai-nai
+
+== hazu
+title: ～はずだ
+meaning: should ~, is expected to ~ (the speaker has a reason to think so)
+form: Plain form + はずです · な-adj な + はず · Noun の + はず
+note: A conclusion from facts the speaker knows: {電車}は{十}{～時}に{着く}はずです (that's what the timetable says). The negative is usually はずがない (no way that ~). Don't use はず for your own plans: that is つもり.
+choices: はずです, つもりです, ことにしました, ばかりです
+see: hazu-ga-nai, wake-da, ni-chigai-nai, kamoshirenai, tsumori
+
+# ---- verb forms
+== potential
+title: ～られる／～える (can)
+meaning: can ~, be able to ~
+form: る-verbs: {食べる}→{食べる:食べ}られる · う-verbs: the last う-sound becomes え + る: {書く}→{書く:書け}る, {話す}→{話す:話せ}る · {来る}→{来る:来:こ}られる · する→できる
+note: The thing you can do usually takes が: {日本語}が{話す:話せ}ます. The new verb is a る-verb: {泳ぐ:泳げ}ない, {泳ぐ:泳げ}た. In speech る-verbs often drop ら ({食べる:食べ}れる), but tests and writing use られる. {見える} and {聞こえる} say something is visible or audible by itself; {見る:見}られる and {聞く:聞け}る say you have the chance to see or hear it.
+choices:
+see: koto-ga-dekiru
+
+== koto-ga-dekiru
+title: ～ことができる
+meaning: can ~, be able to ~ (more formal than the potential form)
+form: Verb dictionary form + ことができます · Noun + ができます
+note: The same meaning as the potential form, but more formal, so it is common in notices and explanations: ここでは{写真}を{撮る}ことができません. It is also a safe choice when you are unsure of a potential form: {話す}ことができる = {話す:話せ}る.
+choices: ことができ, ことにし, ことがあり, ばかり
+see: potential
+
+== you-to-omou
+title: ～(よ)うと{思う}
+meaning: I'm thinking of ~ing, I think I'll ~
+form: Volitional form + と{思う:思い}ます／と{思う:思っ}ています · う-verbs: {行く}→{行く:行こ}う · る-verbs: {食べる}→{食べる:食べ}よう · {来る}→{来る:来:こ}よう · する→しよう
+note: The volitional form on its own is casual "let's": {一緒}に{行く:行こ}う. With と{思う:思い}ます it is a plan you have just made; と{思う:思っ}ています shows you have been thinking about it for a while. つもり sounds firmer: the plan is already decided.
+choices: と{思う:思っ}ています, と{言う:言っ}ています, としています
+see: tsumori, you-to-suru
+
+== tsumori
+title: ～つもりだ
+meaning: intend to ~, plan to ~
+form: Verb dictionary form / ない + つもりです
+note: A plan the speaker has decided on: {来年}{結婚}するつもりです. The negative is usually ～ないつもりです; つもりはありません is a strong "I have no intention of ~". Use it for your own plans, or to ask about someone's: {夏休み}はどうするつもりですか.
+choices: つもりです, はずです, そうです, ところです
+see: you-to-omou, yotei, tsumori-de, hazu
+
+== yotei
+title: ～{予定}だ
+meaning: be scheduled to ~, be planning to ~
+form: Verb dictionary form + {予定}です · Noun の + {予定}です
+note: A plan that is on the calendar, often arranged with other people: {会議}は{三}{～時}に{始まる}{予定}です. つもり is about what someone intends; {予定} is about the schedule.
+choices: {予定}です, ところです, ばかりです, ことがあります
+see: tsumori
+
+== imperative
+title: Commands: ～ろ／～え and ～な
+meaning: Do ~! / Don't ~! (blunt orders)
+form: う-verbs: the last う-sound becomes え: {行く}→{行く:行け} · る-verbs: ～ろ: {食べる}→{食べる:食べ}ろ · {来る}→{来る:来:こ}い · する→しろ · Don't: dictionary form + な: {行く}な
+note: Very blunt. You see it on signs and hear it in sport, in emergencies and from angry parents: {止まる:止まれ}, {逃げる:逃げ}ろ！ Saying it to most people is rude; ～なさい (from a parent or teacher) and ～てください are the usual choices. It is common in reported orders: {早い:早く}{来る:来:こ}いと{言う:言わ}れた.
+choices:
+see: nasai, naide
+
+== nasai
+title: ～なさい
+meaning: Do ~ (an instruction from a parent or teacher)
+form: Verb stem + なさい: {寝る:寝}なさい, {書く:書き}なさい
+note: A firm but not rude order from someone in charge, typically a parent to a child, or in test instructions: {正しい}ものを{選ぶ:選び}なさい. Adults don't use it with other adults; ～てください is the polite choice.
+choices: なさい, たい, ません, ました
+see: imperative, te-kudasai
+
+== passive
+title: ～られる (passive)
+meaning: be ~ed; have something (unpleasant) done to you
+form: う-verbs: the last う-sound becomes あ + れる: {書く}→{書く:書か}れる · る-verbs: {見る}→{見る:見}られる · {来る}→{来る:来:こ}られる · する→される · The doer takes に
+note: Japanese uses the passive more than English, often when something happens to you that you didn't want: {雨}に{降る:降ら}れた (I got rained on), {弟}に{ケーキ}を{食べる:食べ}られた (my little brother ate my cake). It also states facts: この{歌}は{世界}{～中@じゅう}で{歌う:歌わ}れている. For る-verbs the form looks like the potential; the に doer tells you it is passive.
+choices: に, を, が, で
+see: potential, causative-passive
+
+== causative
+title: ～させる (causative)
+meaning: make someone ~; let someone ~
+form: う-verbs: the last う-sound becomes あ + せる: {行く}→{行く:行か}せる · る-verbs: {食べる}→{食べる:食べ}させる · {来る}→{来る:来:こ}させる · する→させる · The person who acts takes に
+note: Make or let depends on the situation: {母}は{弟}に{野菜}を{食べる:食べ}させた (made him eat them), {父}は{私}に{車}を{運転}させてくれた (let me drive: with てくれる it is permission). With verbs that take no object, the person can take を: {子供}を{遊ぶ:遊ば}せる.
+choices: に, を, が, で
+see: sasete-kudasai, causative-passive
+
+== sasete-kudasai
+title: ～させてください
+meaning: please let me ~
+form: Causative て-form + ください: {休む:休ま}せてください, {考える:考え}させてください
+note: A polite way to ask to do something yourself: {少し}{考える:考え}させてください. More humble: ～させていただけませんか. Don't confuse it with ～てください (please do ~), which asks the listener to act. With う-verbs it is ～せてください: {休む:休ま}させてください is a common slip.
+choices: せてください, させてください, ないでください, なければなりません
+see: causative, te-kudasai
+
+== causative-passive
+title: ～させられる (made to)
+meaning: be made to ~ (against your will)
+form: う-verbs: the last う-sound becomes あ + される: {待つ}→{待つ:待た}される · る-verbs: {食べる}→{食べる:食べ}させられる · {来る}→{来る:来:こ}させられる · する→させられる · The person who makes you takes に
+note: You did it because someone made you: {子供}のころ、{母}に{ピアノ}を{習う:習わ}された. う-verbs usually take the short ～される; ～せられる ({習う:習わ}せられる) is correct but longer. Verbs ending in す only take ～させられる: {話す:話さ}せられる.
+choices: に, を, が, で
+see: passive, causative
+
+== tari
+title: ～たり～たりする
+meaning: do things like ~ and ~; sometimes ~, sometimes ~
+form: Verb た-form + り … + りする · い-adj ～かったり · な-adj and Noun ～だったり
+note: Gives a few examples from a longer list: {日曜日}は{掃除}をしたり{洗濯}をしたりします. Opposites show something going back and forth: {雨}が{降る:降っ}たり{止む:止ん}だりしている. The last たり needs する; ✗{掃除}をしたり{洗濯}をしました.
+choices: たり, て, ながら, ので
+see: yara

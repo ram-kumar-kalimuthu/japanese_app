@@ -121,7 +121,7 @@ n3-116 | hazu-ga-nai | {鍵}をかけたのだから、{誰}も{入る:入れる
 n3-117 | hazu-ga-nai | こんなに{簡単}な{問題}を{間違える}はずがない。 | There's no way I'd get such an easy question wrong.
 n3-118 | wake-da | {十}{～年}も{日本}に{住む:住ん}でいたのか。{日本語}が{上手}な((わけだ))。 | So you lived in Japan for ten years. No wonder your Japanese is so good.
 n3-119 | wake-da | エアコンが{壊れる:壊れ}ている。{暑い}((わけだ))。 | The air conditioner is broken. No wonder it's hot.
-n3-120 | wake-da | {電車}が{止まる:止まっ}ているから、{道}が{込む:込ん}でいるわけだ。 | The trains have stopped, so that's why the roads are so busy.
+n3-120 | wake-da | {電車}が{止まる:止まっ}ているから、{道}が{混む:混ん}でいるわけだ。 | The trains have stopped, so that's why the roads are so busy.
 n3-121 | wake-ga-nai | こんな{難しい}{問題}、{私}に{分かる}((わけがない))。 | There's no way I could understand a problem this hard.
 n3-122 | wake-ga-nai | {一日@いちにち}で{全部}{覚える}((わけがない))よ。 | There's no way you can learn all of it in one day.
 n3-123 | wake-ga-nai | {彼}が{一人}でこんなに{重い}{物}を{運ぶ:運べる}わけがない。 | There's no way he could carry something this heavy by himself.
@@ -136,7 +136,7 @@ n3-131 | ki-ga-suru | {明日}は{雨}が{降る}ような(({気}がする))。 
 n3-132 | ki-ga-suru | この{道}は{前}にも{通る:通っ}た{気}がする。 | I feel like I've been down this road before.
 n3-133 | sou-mo-nai | {雨}はなかなかやみ((そうもない))。 | It doesn't look like the rain is going to stop any time soon.
 n3-134 | sou-mo-nai | この{仕事}は{今日}{～中}には{終わる:終わり}((そうもない))。 | It doesn't look like this work will be finished today.
-n3-135 | sou-mo-nai | {道}が{込む:込ん}でいて、{約束}の{時間}に{間に合う:間に合い}そうにない。 | The roads are jammed, so I don't think I'll make it on time.
+n3-135 | sou-mo-nai | {道}が{混む:混ん}でいて、{約束}の{時間}に{間に合う:間に合い}そうにない。 | The roads are jammed, so I don't think I'll make it on time.
 n3-136 | kanarazu-shimo | {高い}{物}が(({必ずしも}))いいとは{限る:限ら}ない。 | Expensive things aren't necessarily good.
 n3-137 | kanarazu-shimo | {有名}な{大学}を{出る:出}た{人}が(({必ずしも})){仕事}ができるとは{限る:限ら}ない。 | People who graduated from famous universities aren't necessarily good at their jobs.
 n3-138 | kanarazu-shimo | {先生}の{言う}ことが{必ずしも}{正しい}わけではない。 | What the teacher says isn't always right.

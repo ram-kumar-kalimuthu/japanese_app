@@ -1,0 +1,62 @@
+# N4 example sentences: id | grammar tags (first = the point it teaches) | Japanese | English. Same rules as n3/sentences.txt.
+n4-001 | plain-form | {昨日}は{雨}だったから、どこにも{行く:行か}なかった。 | It rained yesterday, so I didn't go anywhere.
+n4-002 | plain-form | {明日}、{一緒}に{映画}を{見る:見}に{行く:行か}ない？ | Do you want to go and see a film with me tomorrow?
+n4-003 | plain-form | この{本}はあまり{面白い:面白く}なかった。 | This book wasn't very interesting.
+n4-004 | to-omou | {明日}は{晴れる}((と{思う:思い}ます))。 | I think it will be sunny tomorrow.
+n4-005 | to-omou | この{町}は{静か}だ((と{思う:思い}ます))。 | I think this town is quiet.
+n4-006 | to-omou | [田中|たなか]さんはもう{帰る:帰っ}た((と{思う:思い}ます))よ。 | I think Tanaka has already gone home.
+n4-007 | to-iu | 「さくら」((という)){店}を{知る:知っ}ていますか。 | Do you know a shop called Sakura?
+n4-008 | to-iu | {母}は{今日}は{遅い:遅く}なる((と)){言う:言っ}ていました。 | My mother said she'd be late today.
+n4-009 | to-iu | これは{日本語}で{何@なん}((という)){花}ですか。 | What is this flower called in Japanese?
+n4-010 | ka-dou-ka | [山田|やまだ]さんがパーティーに{来る:来:く}る((かどうか)){分かる:分かり}ません。 | I don't know whether Yamada is coming to the party.
+n4-011 | ka-dou-ka | {窓}を{閉める:閉め}た((かどうか)){覚える:覚え}ていません。 | I don't remember whether I closed the window.
+n4-012 | ka-dou-ka | {駅}はどこにあるか{教える:教え}てください。 | Please tell me where the station is.
+n4-013 | kana | {明日}は{晴れる}((かな))。 | I wonder if it'll be sunny tomorrow.
+n4-014 | kana | [佐藤|さとう]さんはもう{着く:着い}た((かな))。 | I wonder if Sato has arrived yet.
+n4-015 | kana | {財布}をどこに{置く:置い}た((かな))。 | Where did I put my wallet, I wonder?
+n4-016 | deshou | {明日}は{雨}が{降る}((でしょう))。 | It will probably rain tomorrow.
+n4-017 | deshou | {一日@いちにち}{～中@じゅう}{歩く:歩い}て、{疲れる:疲れ}た((でしょう))。 | You've been walking all day, so you must be tired.
+n4-018 | deshou | [山田|やまだ]さんはたぶん{来る:来:こ}ないだろうと{思う:思い}ます。 | I think Yamada probably won't come.
+n4-019 | kamoshirenai | {午後}は{雨}が{降る}((かもしれません))。 | It might rain this afternoon.
+n4-020 | kamoshirenai | {道}が{混む:混ん}でいるから、{遅れる:遅れ}る((かもしれません))。 | The roads are busy, so I might be late.
+n4-021 | kamoshirenai | もしかしたら、あの{人}は[山田|やまだ]さんの{お兄さん}((かもしれません))。 | That person might be Yamada's older brother.
+n4-022 | hazu | {電車}は{十}{～時}に{着く}((はずです))。 | The train should arrive at ten.
+n4-023 | hazu | {今日}は{日曜日}だから、{銀行}は{休み}の((はずです))。 | It's Sunday, so the bank should be closed.
+n4-024 | hazu | {手紙}は{昨日}{出す:出し}たから、もう{着く:着い}ている((はずです))。 | I posted the letter yesterday, so it should have arrived by now.
+n4-025 | potential | {私}は{漢字}が{少し}{読む:読め}ます。 | I can read a little kanji.
+n4-026 | potential | {明日}の{朝}は{早い:早く}{来る:来:こ}られますか。 | Can you come early tomorrow morning?
+n4-027 | potential | {子供}のころは{泳ぐ:泳げ}なかったが、{今}は{泳ぐ:泳げ}る。 | I couldn't swim as a child, but I can now.
+n4-028 | koto-ga-dekiru | この{美術館}では{写真}を{撮る}((ことができ))ません。 | You can't take photos in this museum.
+n4-029 | koto-ga-dekiru | {図書館}では{一度}に{五}{～冊}まで{本}を{借りる}((ことができ))ます。 | At the library you can borrow up to five books at a time.
+n4-030 | koto-ga-dekiru | {妹}はピアノを{弾く}((ことができ))ます。 | My younger sister can play the piano.
+n4-031 | you-to-omou | {夏休み}に{国}へ{帰る:帰ろ}う((と{思う:思っ}ています))。 | I'm thinking of going back to my country in the summer holidays.
+n4-032 | you-to-omou | {来年}から{料理}を{習う:習お}う((と{思う:思っ}ています))。 | I'm thinking of taking cooking lessons from next year.
+n4-033 | you-to-omou | {疲れる:疲れ}たから、{今日}は{早い:早く}{寝る:寝}ようと{思う:思い}ます。 | I'm tired, so I think I'll go to bed early today.
+n4-034 | tsumori | {来年}、{日本}の{大学}に{入る}((つもりです))。 | I intend to go to a Japanese university next year.
+n4-035 | tsumori | もうたばこは{吸う:吸わ}ない((つもりです))。 | I don't intend to smoke any more.
+n4-036 | tsumori | {夏休み}はどうする((つもりです))か。 | What are you planning to do in the summer holidays?
+n4-037 | yotei | {会議}は{三}{～時}に{始まる}(({予定}です))。 | The meeting is scheduled to start at three.
+n4-038 | yotei | {来月}、{国}から{両親}が{来る:来:く}る(({予定}です))。 | My parents are due to come over from home next month.
+n4-039 | yotei | {土曜日}は{友達}と{山}に{登る}(({予定}です))。 | On Saturday I'm going to climb a mountain with friends.
+n4-040 | imperative | {早い:早く}{起きる:起き}ろ。{学校}に{遅れる:遅れ}るぞ。 | Get up! You'll be late for school.
+n4-041 | imperative | ここに{車}を{止める@とめる}な。 | Don't park your car here.
+n4-042 | imperative | {先生}は「{辞書}を{使う}な」と{言う:言い}ました。 | The teacher said, "Don't use your dictionaries."
+n4-043 | nasai | もう{十}{～時}よ。{早い:早く}{寝る:寝}((なさい))。 | It's ten o'clock. Go to bed now.
+n4-044 | nasai | {正しい}{答え}を{一つ}{選ぶ:選び}((なさい))。 | Choose one correct answer.
+n4-045 | nasai | {出かける:出かけ}る{前}に、{部屋}を{片付ける:片付け}((なさい))。 | Tidy your room before you go out.
+n4-046 | passive | {先生}((に)){作文}を{褒める:褒め}られました。 | My teacher praised my essay.
+n4-047 | passive | {電車}の{中}で{誰}か((に)){足}を{踏む:踏ま}れた。 | Someone stepped on my foot on the train.
+n4-048 | passive | {昨日}は{雨}((に)){降る:降ら}れて、{大変}でした。 | I got caught in the rain yesterday and had a hard time.
+n4-049 | passive | この{歌}は{世界}{～中@じゅう}で{歌う:歌わ}れています。 | This song is sung all over the world.
+n4-050 | causative | {母}は{弟}((に)){野菜}を{食べる:食べ}させました。 | My mother made my younger brother eat his vegetables.
+n4-051 | causative | {先生}は{学生}((に)){作文}を{書く:書か}せました。 | The teacher had the students write essays.
+n4-052 | causative | {子供}たちを{公園}で{遊ぶ:遊ば}せました。 | I let the children play in the park.
+n4-053 | sasete-kudasai | {熱}があります。{今日}は{休む:休ま}((せてください))。 | I have a fever. Please let me take today off.
+n4-054 | sasete-kudasai | {少し}{考える:考え}((させてください))。 | Please let me think about it a little.
+n4-055 | sasete-kudasai | その{仕事}、{私}にも{手伝う:手伝わ}((せてください))。 | Please let me help with that job too.
+n4-056 | causative-passive | {子供}のころ、{母}((に))ピアノを{習う:習わ}されました。 | When I was a child, my mother made me take piano lessons.
+n4-057 | causative-passive | {駅}で{友達}((に)){一}{～時間}も{待つ:待た}された。 | My friend kept me waiting at the station for a whole hour.
+n4-058 | causative-passive | パーティーで{歌}を{歌う:歌わ}されて、{恥ずかしい:恥ずかしかっ}たです。 | I was made to sing at the party, and it was embarrassing.
+n4-059 | tari | {日曜日}は{掃除}をしたり{洗濯}をし((たり))します。 | On Sundays I do things like cleaning and laundry.
+n4-060 | tari | {昨日}は{本}を{読む:読ん}だり、{音楽}を{聞く:聞い}((たり))しました。 | Yesterday I read, listened to music and so on.
+n4-061 | tari | {今日}は{雨}が{降る:降っ}たり{止む:止ん}だりしています。 | Today it keeps raining on and off.

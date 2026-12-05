@@ -152,7 +152,7 @@ n2-150 | ijou-wa | {学生}である{以上}、{勉強}するのは{当然}だ�
 n2-151 | kara-ni-wa | やると{決める:決め}た((からには))、{最後}までやるつもりだ。 | Now that I've decided to do it, I intend to see it through.
 n2-152 | kara-ni-wa | {日本}に{来る:来:き}た((からには))、{日本語}を{話す:話せ}るようになりたい。 | Now that I've come to Japan, I want to be able to speak Japanese.
 n2-153 | kara-ni-wa | {引き受ける:引き受け}たからには、{責任}を{持つ:持っ}てやります。 | Now that I've taken it on, I'll see it through properly.
-n2-154 | mono-dakara | {道}が{込む:込ん}でいた((ものだから))、{遅れる:遅れ}てしまいました。 | The roads were jammed, so I'm late, I'm afraid.
+n2-154 | mono-dakara | {道}が{混む:混ん}でいた((ものだから))、{遅れる:遅れ}てしまいました。 | The roads were jammed, so I'm late, I'm afraid.
 n2-155 | mono-dakara | あまりに{安い}((ものだから))、つい{買う:買っ}てしまった。 | It was so cheap that I just couldn't resist buying it.
 n2-156 | mono-dakara | {急ぐ:急い}でいたもので、{連絡}するのを{忘れる:忘れ}てしまいました。 | I was in a hurry, so I forgot to get in touch. Sorry.
 n2-157 | bakari-ni | {余計}なことを{言う:言っ}た((ばかりに))、{友達}を{怒る:怒ら}せてしまった。 | Just because I said something I shouldn't have, I made my friend angry.

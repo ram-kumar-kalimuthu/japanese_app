@@ -1,7 +1,7 @@
 ERRORS (0)
 
 
-WARNINGS (69)
+WARNINGS (61)
 vocab: skipped unusable source row '十' / '(〜を) とお'
 vocab: skipped unusable source row 'パート (タイム)' / 'パート (タイム)'
 vocab: skipped unusable source row '～(て) しまう' / '～(て) しまう'
@@ -40,18 +40,12 @@ vocab: skipped unusable source row 'ミリ (メートル)' / 'ミリ (メート�
 kanji 隻 (N2) has no example word in the vocab list
 grammar uchi-ni: see aida is not written yet
 grammar you-ni-iu: see you-ni is not written yet
-grammar you-to-suru: see you-to-omou is not written yet
-grammar tsumori-de: see tsumori is not written yet
 grammar koto-ni-natte-iru: see koto-ni-suru is not written yet
 grammar koto-ni-natte-iru: see koto-ni-naru is not written yet
 grammar tame-cause: see tame-ni is not written yet
 grammar ta-tokoro: see tokoro is not written yet
 grammar kuse-ni: see noni is not written yet
 grammar tatoe-temo: see te-mo is not written yet
-grammar ni-chigai-nai: see hazu is not written yet
-grammar ni-chigai-nai: see kamoshirenai is not written yet
-grammar hazu-ga-nai: see hazu is not written yet
-grammar wake-da: see hazu is not written yet
 grammar sou-mo-nai: see sou-da-look is not written yet
 grammar marude: see you-da is not written yet
 grammar marude: see mitai is not written yet
@@ -61,7 +55,6 @@ grammar hodo: see ba-hodo is not written yet
 grammar sae-ba: see ba is not written yet
 grammar te-bakari: see ta-bakari is not written yet
 grammar rashii-typical: see rashii is not written yet
-grammar tte: see to-iu is not written yet
 grammar to-iu-koto-da: see sou-da-hearsay is not written yet
 grammar ni-kanshite: see ni-tsuite is not written yet
 grammar ni-yoru-to: see sou-da-hearsay is not written yet
@@ -70,21 +63,21 @@ grammar wo-megutte: see ni-tsuite is not written yet
 grammar ni-mo-kakawarazu: see noni is not written yet
 grammar to-shite-mo: see te-mo is not written yet
 grammar tokoro-datta: see tokoro is not written yet
-grammar yara: see tari is not written yet
 
 FREE RUBY (reading not derived from vocab; review by hand)
+山田|やまだ x4
+田中|たなか x3
 大阪|おおさか x3
 林|はやし x3
 千円|せんえん x3
 二千円|にせんえん x3
+佐藤|さとう x3
 一本|いっぽん x2
-田中|たなか x2
 十一時|じゅういちじ x2
 四人|よにん x2
 四月|しがつ x2
 二つ目|ふたつめ x2
 十二月|じゅうにがつ x2
-佐藤|さとう x2
 一|いっ x2
 三人|さんにん x1
 三本|さんぼん x1
@@ -92,7 +85,6 @@ FREE RUBY (reading not derived from vocab; review by hand)
 食事|しょくじ x1
 高校生|こうこうせい x1
 一匹|いっぴき x1
-山田|やまだ x1
 京都|きょうと x1
 三千円|さんぜんえん x1
 週末|しゅうまつ x1
@@ -107,9 +99,9 @@ EXTRA WORDS USED (content/extra-words.tsv)
 
 
 KANJI OUTSIDE THE N5–N2 SET USED IN CONTENT (always shown with furigana)
-第 x34  応 x27  結 x21  故 x17  傘 x15  授 x15  誰 x14  沿 x13  伴 x12  環 x11  基 x11  嘘 x10  嫌 x9  泣 x9  暑 x8  嬉 x8  邪 x7  暖 x7  張 x7  謝 x7  賃 x7  郷 x7  価 x6  狭 x6  頑 x5  健 x5  康 x5  驚 x5  丈 x5  撮 x4  誕 x4  隣 x4  鍵 x4  描 x4  節 x4  句 x4  訳 x4  舎 x4  契 x4  挨 x4  拶 x4  冗 x4  功 x4  寂 x4  製 x4  阪 x3  壊 x3  援 x3  厳 x3  挑 x3  影 x3  響 x3  懐 x3  悔 x3  眼 x2  鏡 x2  暇 x2  鉛 x2  呂 x2  佐 x2  藤 x2  褒 x2  桜 x2  玄 x2  士 x2  展 x2  離 x2  緊 x2  鮮 x2  噂 x2  諦 x2  駄 x2  誘 x2  歓 x2  検 x2  趣 x1  々 x1  携 x1  匂 x1  司 x1  脱 x1  魔 x1  遭 x1  叱 x1  激 x1  飼 x1  躍 x1  騒 x1  興 x1  弁 x1  屈 x1  僚 x1  惑 x1  尋 x1  握 x1  挙 x1  志 x1  勧 x1
+第 x34  応 x27  結 x22  故 x17  傘 x15  授 x15  誰 x15  沿 x13  伴 x12  環 x11  基 x11  嘘 x10  嫌 x9  泣 x9  暑 x8  嬉 x8  邪 x7  暖 x7  張 x7  謝 x7  賃 x7  郷 x7  撮 x6  価 x6  狭 x6  頑 x5  健 x5  康 x5  驚 x5  丈 x5  誕 x4  隣 x4  鍵 x4  描 x4  節 x4  句 x4  訳 x4  舎 x4  契 x4  挨 x4  拶 x4  冗 x4  功 x4  寂 x4  製 x4  阪 x3  佐 x3  藤 x3  褒 x3  壊 x3  援 x3  厳 x3  挑 x3  影 x3  響 x3  懐 x3  悔 x3  眼 x2  鏡 x2  暇 x2  鉛 x2  呂 x2  桜 x2  玄 x2  士 x2  展 x2  離 x2  緊 x2  鮮 x2  噂 x2  諦 x2  駄 x2  誘 x2  歓 x2  検 x2  弾 x1  踏 x1  趣 x1  々 x1  携 x1  匂 x1  司 x1  脱 x1  魔 x1  遭 x1  叱 x1  激 x1  飼 x1  躍 x1  騒 x1  興 x1  弁 x1  屈 x1  僚 x1  惑 x1  尋 x1  握 x1  挙 x1  志 x1  勧 x1
 
-VOCAB NOTES (2057)
+VOCAB NOTES (2048)
 会う is N5 but uses N4 kanji (shown with furigana in auto mode)
 青 is N5 but uses N4 kanji (shown with furigana in auto mode)
 青い is N5 but uses N4 kanji (shown with furigana in auto mode)
@@ -601,7 +593,6 @@ VOCAB NOTES (2057)
 間違える is N4 but uses N3 kanji (shown with furigana in auto mode)
 星 is N4 but uses N2 kanji (shown with furigana in auto mode)
 場合 is N4 but uses N3 kanji (shown with furigana in auto mode)
-無くなる is N4 but uses N3 kanji (shown with furigana in auto mode)
 準備 is N4 but uses N2 kanji (shown with furigana in auto mode)
 住所 is N4 but uses N3 kanji (shown with furigana in auto mode)
 再来月 is N4 but uses N2 kanji (shown with furigana in auto mode)
@@ -709,11 +700,9 @@ VOCAB NOTES (2057)
 祖父 is N4 but uses N3 kanji (shown with furigana in auto mode)
 港 is N4 but uses N3 kanji (shown with furigana in auto mode)
 予約 is N4 but uses N3 kanji (shown with furigana in auto mode)
-凄い is N4 but uses N1 kanji (shown with furigana in auto mode)
 片付ける is N4 but uses N2 kanji (shown with furigana in auto mode)
 部長 is N4 but uses N3 kanji (shown with furigana in auto mode)
 彼ら is N4 but uses N3 kanji (shown with furigana in auto mode)
-一杯 is N4 but uses N3 kanji (shown with furigana in auto mode)
 男性 is N4 but uses N3 kanji (shown with furigana in auto mode)
 理由 is N4 but uses N3 kanji (shown with furigana in auto mode)
 生産 is N4 but uses N3 kanji (shown with furigana in auto mode)
@@ -739,8 +728,6 @@ VOCAB NOTES (2057)
 ～続ける is N4 but uses N3 kanji (shown with furigana in auto mode)
 毛 is N4 but uses N2 kanji (shown with furigana in auto mode)
 例えば is N4 but uses N3 kanji (shown with furigana in auto mode)
-中々 is N4 but uses N1 kanji (shown with furigana in auto mode)
-随分 is N4 but uses N1 kanji (shown with furigana in auto mode)
 押し入れ is N4 but uses N3 kanji (shown with furigana in auto mode)
 電灯 is N4 but uses N2 kanji (shown with furigana in auto mode)
 叱る is N4 but uses N1 kanji (shown with furigana in auto mode)
@@ -750,7 +737,6 @@ VOCAB NOTES (2057)
 経済 is N4 but uses N3 kanji (shown with furigana in auto mode)
 是非 is N4 but uses N1 kanji (shown with furigana in auto mode)
 裏 is N4 but uses N2 kanji (shown with furigana in auto mode)
-為 is N4 but uses N1 kanji (shown with furigana in auto mode)
 変わる is N4 but uses N3 kanji (shown with furigana in auto mode)
 済む is N4 but uses N3 kanji (shown with furigana in auto mode)
 市 is N4 but uses N3 kanji (shown with furigana in auto mode)
@@ -821,7 +807,6 @@ VOCAB NOTES (2057)
 召し上がる is N4 but uses N2 kanji (shown with furigana in auto mode)
 太る is N4 but uses N3 kanji (shown with furigana in auto mode)
 注射 is N4 but uses N1 kanji (shown with furigana in auto mode)
-様 is N4 but uses N3 kanji (shown with furigana in auto mode)
 最初 is N4 but uses N3 kanji (shown with furigana in auto mode)
 御～ is N4 but uses N3 kanji (shown with furigana in auto mode)
 直る is N4 but uses N3 kanji (shown with furigana in auto mode)
@@ -853,7 +838,6 @@ VOCAB NOTES (2057)
 向かう is N4 but uses N3 kanji (shown with furigana in auto mode)
 自由 is N4 but uses N3 kanji (shown with furigana in auto mode)
 首 is N4 but uses N3 kanji (shown with furigana in auto mode)
-程 is N4 but uses N3 kanji (shown with furigana in auto mode)
 失敗 is N4 but uses N3 kanji (shown with furigana in auto mode)
 移る is N4 but uses N2 kanji (shown with furigana in auto mode)
 紹介 is N4 but uses N2 kanji (shown with furigana in auto mode)
@@ -877,7 +861,7 @@ VOCAB NOTES (2057)
 役に立つ is N4 but uses N3 kanji (shown with furigana in auto mode)
 戻る is N4 but uses N3 kanji (shown with furigana in auto mode)
 草 is N4 but uses N3 kanji (shown with furigana in auto mode)
-込む is N4 but uses N3 kanji (shown with furigana in auto mode)
+混む is N4 but uses N2 kanji (shown with furigana in auto mode)
 この頃 is N4 but uses N1 kanji (shown with furigana in auto mode)
 訪ねる is N4 but uses N3 kanji (shown with furigana in auto mode)
 途中 is N4 but uses N3 kanji (shown with furigana in auto mode)
@@ -887,7 +871,6 @@ VOCAB NOTES (2057)
 相談 is N4 but uses N3 kanji (shown with furigana in auto mode)
 眠る is N4 but uses N3 kanji (shown with furigana in auto mode)
 翻訳 is N4 but uses N1 kanji (shown with furigana in auto mode)
-お陰 is N4 but uses N1 kanji (shown with furigana in auto mode)
 娘 is N4 but uses N3 kanji (shown with furigana in auto mode)
 湯 is N4 but uses N2 kanji (shown with furigana in auto mode)
 競争 is N4 but uses N2 kanji (shown with furigana in auto mode)
