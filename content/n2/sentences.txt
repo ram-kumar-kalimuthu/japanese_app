@@ -230,3 +230,63 @@ n2-228 | kara-to-itte | {嫌い}だからといって、{食べる:食べ}ない
 n2-229 | to-wa-kagiranai | {高い}{薬}がよく{効く}((とは{限る:限ら}ない))。 | Expensive medicine doesn't necessarily work better.
 n2-230 | to-wa-kagiranai | {有名}な{大学}を{出る:出}た{人}が{仕事}ができる((とは{限る:限ら}ない))。 | People from famous universities aren't necessarily good at their jobs.
 n2-231 | to-wa-kagiranai | {日本}に{住む:住ん}でいれば{日本語}が{上手}になるとは{限る:限ら}ない。 | Living in Japan doesn't necessarily make your Japanese good.
+n2-232 | ni-suginai | それはただの{噂}((に{過ぎる:過ぎ}ない))。 | That's nothing more than a rumour.
+n2-233 | ni-suginai | {私}は{言う:言わ}れたことをした((に{過ぎる:過ぎ}ない))。 | I only did what I was told.
+n2-234 | ni-suginai | これは{私}の{意見}に{過ぎる:過ぎ}ない。 | This is only my opinion.
+n2-235 | ni-hoka-naranai | {彼}が{成功}したのは、{努力}の{結果}((にほかならない))。 | His success is the result of hard work and nothing else.
+n2-236 | ni-hoka-naranai | {合格}できたのは、{先生}のおかげ((にほかならない))。 | It's entirely thanks to my teacher that I passed.
+n2-237 | ni-hoka-naranai | この{問題}が{起こる:起こっ}たのは、{確認}が{足りる:足り}なかったからにほかならない。 | This problem happened precisely because the checks weren't thorough enough.
+n2-238 | hoka-nai | {電車}が{止まる:止まっ}てしまったので、{歩く:歩い}て{帰る}((ほかない))。 | The trains have stopped, so I have no choice but to walk home.
+n2-239 | hoka-nai | {誰}も{手伝う:手伝っ}てくれないなら、{自分}でやる((ほかない))。 | If nobody will help, I'll just have to do it myself.
+n2-240 | hoka-nai | {薬}がないので、{寝る:寝}て{待つ}よりほかない。 | There's no medicine, so all I can do is sleep and wait.
+n2-241 | zaru-wo-enai | {社長}の{命令}なら、{行く:行か}((ざるを{得る@える:得}ない))。 | If it's the president's order, I have no choice but to go.
+n2-242 | zaru-wo-enai | {台風}のため、{旅行}を{中止}せ((ざるを{得る@える:得}ない))。 | Because of the typhoon, we have no choice but to cancel the trip.
+n2-243 | zaru-wo-enai | {値段}がこんなに{上がる:上がっ}ては、{買う}のをやめざるを{得る@える:得}ない。 | With prices this high, I'll have to stop buying it.
+n2-244 | kotonaku | {彼}は{一日@いちにち}も{休む}((ことなく))、{働く:働き}{続ける:続け}た。 | He kept working without taking a single day off.
+n2-245 | kotonaku | {失敗}しても{諦める:諦め}る((ことなく))、{何@なん}{～度}も{挑戦}した。 | Even when she failed, she never gave up and tried again and again.
+n2-246 | kotonaku | {雨}は{止む}ことなく、{朝}まで{降る:降り}{続ける:続け}た。 | The rain kept falling until morning without a break.
+n2-247 | ni-soui-nai | この{手紙}を{書く:書い}たのは{彼}((に{相違}ない))。 | There's no doubt that he wrote this letter.
+n2-248 | ni-soui-nai | {彼女}の{言う}ことは{事実}((に{相違}ない))。 | What she says is undoubtedly true.
+n2-249 | ni-soui-nai | この{計画}は{成功}するに{相違}ない。 | This plan will undoubtedly succeed.
+n2-250 | kanenai | そんな{運転}をしていたら、{事故}を{起こす:起こし}((かねない))。 | Driving like that, you could easily cause an accident.
+n2-251 | kanenai | {無理}をすると、{病気}になり((かねない))。 | If you overdo it, you could end up ill.
+n2-252 | kanenai | {一言}の{間違い}が、{大きな}{問題}になりかねない。 | A single wrong word could turn into a big problem.
+n2-253 | kaneru | {申し訳}ありませんが、その{件}については{分かる:分かり}((かねます))。 | I'm sorry, but I'm unable to comment on that matter.
+n2-254 | kaneru | そのご{意見}には{賛成}し((かねます))。 | I'm afraid I can't agree with that view.
+n2-255 | kaneru | どちらがいいか、{決める:決め}かねている。 | I can't make up my mind which is better.
+n2-256 | eru | {彼}が{嘘}をつくなんて、あり(({得る@える:得}ない))。 | It's impossible that he would lie.
+n2-257 | eru | {本当}の{気持ち}は、{本人}にしか{分かる:分かり}(({得る@える:得}ない))。 | Only the person themselves can know how they really feel.
+n2-258 | eru | {地震}はどこでも{起こる:起こり}{得る@うる}。 | Earthquakes can happen anywhere.
+n2-259 | you-ga-nai | {住所}が{分かる:分から}ないので、{手紙}の{出す:出し}((ようがない))。 | I don't know the address, so there's no way to send the letter.
+n2-260 | you-ga-nai | こんなに{壊れる:壊れ}ていては、{直す:直し}((ようがない))。 | It's so badly broken that there's no way to fix it.
+n2-261 | you-ga-nai | {彼}の{気持ち}は、{本人}に{聞く:聞か}ないと{知る:知り}ようがない。 | There's no way to know how he feels without asking him.
+n2-262 | osore-ga-aru | {明日}は{台風}の{影響}で、{電車}が{止まる}((おそれがある))。 | Trains may stop running tomorrow because of the typhoon.
+n2-263 | osore-ga-aru | この{薬}は{眠い:眠く}なる((おそれがある))ので、{運転}の{前}に{飲む:飲ま}ないでください。 | This medicine may make you drowsy, so don't take it before driving.
+n2-264 | osore-ga-aru | このままでは、{会社}が{倒産}するおそれがある。 | At this rate, the company is in danger of going bankrupt.
+n2-265 | mono-ka | あんなまずい{店}、{二}{～度}と{行く}((ものか))。 | No way am I ever going back to that awful restaurant.
+n2-266 | mono-ka | こんな{所}で{負ける}((ものか))。 | There's no way I'm losing here.
+n2-267 | mono-ka | あんな{人}の{言う}ことなんか、{信じる}もんか。 | As if I'd believe anything that guy says.
+n2-268 | koto-ka | {合格}の{知らせ}を{聞く:聞い}て、どんなに{嬉しい:嬉しかっ}た((ことか))。 | How happy I was to hear I'd passed!
+n2-269 | koto-ka | この{日@ひ}を{何@なん}{～年}{待つ:待っ}た((ことか))。 | How many years I've waited for this day!
+n2-270 | koto-ka | {一人}で{暮らす}のは、どれほど{寂しい}ことか。 | How lonely it is to live alone!
+n2-271 | mai | もう{二}{～度}と{嘘}はつく((まい))と{決める:決め}た。 | I made up my mind never to lie again.
+n2-272 | mai | こんなに{雨}が{強い}と、{彼}はもう{来る}((まい))。 | With the rain this heavy, he probably won't come now.
+n2-273 | mai | {二}{～度}とあの{店}には{行く}まいと{思う:思っ}た。 | I thought I'd never go to that shop again.
+n2-274 | mono-dewa-nai | {人}の{悪口}を{言う}((ものではない))。 | You shouldn't speak ill of others.
+n2-275 | mono-dewa-nai | {子供}が{夜}{遅い:遅く}まで{外}で{遊ぶ}((ものではない))。 | Children shouldn't be out playing late at night.
+n2-276 | mono-dewa-nai | {食べ物}を{無駄}にするものではない。 | You shouldn't waste food.
+n2-277 | made-mo-nai | そんな{簡単}なことは、{調べる}((までもない))。 | Something that simple doesn't need looking up.
+n2-278 | made-mo-nai | {近い}から、{車}で{行く}((までもない))。 | It's close, so there's no need to drive.
+n2-279 | made-mo-nai | {言う}までもなく、{健康}が{一番}{大切}だ。 | Needless to say, health matters most.
+n2-280 | nai-koto-mo-nai | {歩く:歩い}て{行く:行け}ない((こともない))が、バスのほうが{楽}だ。 | I could walk there if I had to, but the bus is easier.
+n2-281 | nai-koto-mo-nai | {辛い}{料理}も{食べる:食べ}られない((こともない))けど、あまり{好き}じゃない。 | I can eat spicy food, sort of, but I'm not keen on it.
+n2-282 | nai-koto-mo-nai | {急ぐ:急げ}ば{間に合う:間に合わ}ないことはない。 | We might just make it if we hurry.
+n2-283 | te-naranai | {試験}の{結果}が{気}になって((ならない))。 | I can't stop worrying about my exam results.
+n2-284 | te-naranai | {一人}で{国}にいる{母}のことが{心配}で((ならない))。 | I can't help worrying about my mother, alone back home.
+n2-285 | te-naranai | {彼}の{話}は{嘘}のように{思う:思え}てならない。 | I can't shake the feeling that his story is a lie.
+n2-286 | zu-ni-wa-irarenai | この{映画}を{見る:見}ると、{泣く:泣か}((ずにはいられない))。 | I can't watch this film without crying.
+n2-287 | zu-ni-wa-irarenai | おいしそうなケーキを{見る:見}ると、{買う:買わ}((ずにはいられない))。 | When I see a delicious-looking cake, I just have to buy it.
+n2-288 | zu-ni-wa-irarenai | {困る:困っ}ている{人}を{見る:見}ると、{声}をかけずにはいられない。 | When I see someone in trouble, I can't help offering to help.
+n2-289 | mono-ga-aru | {彼}の{歌}には、{人}の{心}を{動かす}((ものがある))。 | There's something about his singing that moves people.
+n2-290 | mono-ga-aru | {子供}の{成長}の{早い:早さ}には、{驚く}((ものがある))。 | It's astonishing how fast children grow.
+n2-291 | mono-ga-aru | この{町}の{景色}には、{何@なに}か{懐かしい}ものがある。 | There's something nostalgic about the scenery in this town.

@@ -612,3 +612,161 @@ form: Plain form + とは{限る:限ら}ない · {必ずしも}～とは{限る
 note: A general belief has exceptions: {高い}ものがいいとは{限る:限ら}ない. Often with {必ずしも} or からといって.
 choices: とは{限る:限ら}ない, わけがない, に{違いない}, はずだ
 see: kanarazu-shimo, kara-to-itte
+
+# ---- judgement and attitude
+== ni-suginai
+title: ～に{過ぎる:過ぎ}ない
+meaning: merely ~, nothing more than ~
+form: Noun / Plain form + に{過ぎる:過ぎ}ない
+note: Stresses that something is small or unimportant, often with ただ: それはただの{噂}に{過ぎる:過ぎ}ない; {私}は{言う:言わ}れたことをしたに{過ぎる:過ぎ}ない. Compare にほかならない, which stresses "this and nothing else".
+choices: に{過ぎる:過ぎ}ない, にほかならない, どころではない, とは{限る:限ら}ない
+see: ni-hoka-naranai
+
+== ni-hoka-naranai
+title: ～にほかならない
+meaning: is nothing other than ~, is precisely ~
+form: Noun + にほかならない · ～からにほかならない (precisely because ~)
+note: Asserts strongly that this and nothing else is the answer, in formal speech and writing: {成功}したのは{努力}の{結果}にほかならない.
+choices: にほかならない, に{過ぎる:過ぎ}ない, とは{限る:限ら}ない, どころではない
+see: ni-suginai
+
+== hoka-nai
+title: ～ほかない／～よりほかない
+meaning: have no choice but to ~
+form: Verb dictionary + ほかない · Verb dictionary + よりほかない / ほかはない
+note: There is no other way, so you have to: {電車}が{止まる:止まっ}たので、{歩く:歩い}て{帰る}ほかない. A more formal しかない.
+choices: ほかない, ことはない, わけがない, どころではない
+see: shika-nai, zaru-wo-enai
+
+== zaru-wo-enai
+title: ～ざるを{得る@える:得}ない
+meaning: have no choice but to ~ (reluctantly)
+form: Verb ない stem + ざるを{得る@える:得}ない · する → せざるを{得る@える:得}ない
+note: Circumstances force you to do something you would rather not: {社長}の{命令}なら、{行く:行か}ざるを{得る@える:得}ない. Close to ほかない, with more reluctance. ずにはいられない is an inner urge, not outside pressure.
+choices: ざるを{得る@える:得}ない, ずにはいられない, ないことはない, ないわけではない
+see: hoka-nai, zu-ni-wa-irarenai
+
+== kotonaku
+title: ～ことなく
+meaning: without ~ing (not even once)
+form: Verb dictionary + ことなく
+note: A written-style ～ないで or ～ずに, often stressing that something never happened: {彼}は{一日@いちにち}も{休む}ことなく{働く:働き}{続ける:続け}た; {諦める:諦め}ることなく{挑戦}する.
+choices: ことなく, ことに, ことには, ことから
+see: naide
+
+== ni-soui-nai
+title: ～に{相違}ない
+meaning: there's no doubt that ~ (formal)
+form: Plain form + に{相違}ない · Noun / な-adj + に{相違}ない
+note: The formal, written に{違いない}: この{手紙}を{書く:書い}たのは{彼}に{相違}ない.
+choices: に{相違}ない, に{過ぎる:過ぎ}ない, どころではない, とは{限る:限ら}ない
+see: ni-chigai-nai
+
+== kanenai
+title: ～かねない
+meaning: might well ~, could ~ (a bad result)
+form: Verb ます stem + かねない
+note: Warns that something bad could happen: そんな{運転}をしていたら、{事故}を{起こす:起こし}かねない. Only for bad results; otherwise ～かもしれない. Despite ない, it is not a negative: compare かねる (can't).
+choices: かねない, かねる, つつある, {次第}だ
+see: kaneru, osore-ga-aru
+
+== kaneru
+title: ～かねる
+meaning: can't ~, am unable to ~ (polite refusal)
+form: Verb ます stem + かねる (in service language: かねます)
+note: A polite way to say you can't do something, common in shops and offices: その{件}については{分かる:分かり}かねます (I'm afraid I can't say); {決める:決め}かねる (can't make up my mind).
+choices: かねます, かねません, がちです, {次第}です
+see: kanenai
+
+== eru
+title: ～{得る@うる}／～{得る@える:得}ない
+meaning: can happen, possible / can't happen, impossible
+form: Verb ます stem + {得る@うる} (or {得る@える}) · Verb ます stem + {得る@える:得}ない
+note: Possibility, not personal ability: {地震}はどこでも{起こる:起こり}{得る@うる}; そんなことはあり{得る@える:得}ない (that's impossible). The dictionary form can be read うる or える; the other forms are always え.
+choices: {得る@える:得}ない, かねない, がちだ, {次第}だ
+see: kanenai
+
+== you-ga-nai
+title: ～ようがない
+meaning: there's no way to ~
+form: Verb ます stem + ようがない · する-noun + のしようがない
+note: You can't do it because there's no means at all: {住所}が{分かる:分から}ないので、{手紙}の{出す:出し}ようがない; {連絡}のしようがない.
+choices: ようがない, かねない, ことはない, つつある
+
+== osore-ga-aru
+title: ～おそれがある
+meaning: there is a risk that ~ (formal)
+form: Verb dictionary + おそれがある · Noun の + おそれがある
+note: A formal warning, common in the news and in weather reports: {台風}の{影響}で{電車}が{止まる}おそれがある. Only for bad possibilities.
+choices: おそれがある, どころではない, わけがない, ほかない
+see: kanenai
+
+== mono-ka
+title: ～ものか／～もんか
+meaning: no way (I'll) ~!, as if ~!
+form: Plain form + ものか · な-adj な / Noun な + ものか · もんか (casual)
+note: A strong, emotional denial: あんな{店}、{二}{～度}と{行く}ものか (I'll never go there again); {負ける}もんか.
+choices: ものか, ものだ, ものの, もので
+see: mono-da
+
+== koto-ka
+title: ～ことか
+meaning: how ~! (a strong feeling)
+form: どんなに / どれほど / {何@なん}{～度} + Plain form + ことか
+note: Exclaims how strongly something was felt, with a question word such as どんなに or どれほど: {合格}の{知らせ}を{聞く:聞い}て、どんなに{嬉しい:嬉しかっ}たことか.
+choices: ことか, ものか, ことだ, ものだ
+see: mono-ka
+
+== mai
+title: ～まい
+meaning: will never ~ (resolve); probably won't ~ (guess)
+form: Verb dictionary + まい · る-verbs also stem + まい · する → するまい / すまい
+note: (1) A firm negative resolve: もう{二}{～度}と{嘘}はつくまい. (2) A negative guess, in writing: {彼}はもう{来る}まい (he probably won't come now). The positive guess is だろう.
+choices: まい, べきだ, はずだ, ためだ
+
+== mono-dewa-nai
+title: ～ものではない
+meaning: you shouldn't ~ (it isn't done)
+form: Verb dictionary + ものではない (もんじゃない in speech)
+note: What people shouldn't do as a matter of common sense, often as advice: {人}の{悪口}を{言う}ものではない. The opposite of ～ものだ (you're supposed to).
+choices: ものではない, ほかない, わけではない, どころではない
+see: mono-da, beki
+
+== made-mo-nai
+title: ～までもない
+meaning: there's no need to ~ (it's obvious)
+form: Verb dictionary + までもない · ～までもなく (needless to ~)
+note: Something is so obvious or easy that a step isn't needed: そんな{簡単}なことは{調べる}までもない; {言う}までもなく (needless to say).
+choices: までもない, ものではない, どころではない, わけではない
+see: koto-wa-nai
+
+== nai-koto-mo-nai
+title: ～ないこともない／～ないことはない
+meaning: it's not that ~ not (I could, if I had to)
+form: Verb ない + こともない / ことはない
+note: A hesitant yes, weaker than a plain one: {歩く:歩い}て{行く:行け}ないこともないが、バスのほうが{楽}だ.
+choices: こともない, わけがない, ものではない, どころではない
+see: wake-dewa-nai
+
+== te-naranai
+title: ～てならない
+meaning: can't help feeling ~, feel terribly ~
+form: Verb て + ならない · い-adj くて + ならない · な-adj で + ならない
+note: A feeling or thought that comes on its own and won't go away, often worry or sadness: {試験}の{結果}が{気}になってならない. ～てたまらない (N3) is more physical and casual.
+choices: ならない, はいけない, もいい, みる
+see: te-tamaranai
+
+== zu-ni-wa-irarenai
+title: ～ずにはいられない
+meaning: can't help ~ing, can't stop oneself ~ing
+form: Verb ない stem + ずにはいられない · する → せずにはいられない
+note: An inner urge too strong to resist: この{映画}を{見る:見}ると、{泣く:泣か}ずにはいられない. In speech, ～ないではいられない. ざるを{得る@える:得}ない is pressure from outside.
+choices: ずにはいられない, ざるを{得る@える:得}ない, ないこともない, ないわけではない
+see: zaru-wo-enai, te-naranai
+
+== mono-ga-aru
+title: ～ものがある
+meaning: there's something ~ about it
+form: Verb dictionary / い-adj / な-adj な + ものがある
+note: The speaker feels a quality strongly in something: {彼}の{歌}には{人}の{心}を{動かす}ものがある; この{景色}には{何@なに}か{懐かしい}ものがある.
+choices: ものがある, ことがある, わけがある, ことにする
