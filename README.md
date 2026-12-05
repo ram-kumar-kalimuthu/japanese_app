@@ -4,6 +4,13 @@ A browser app: kana, spaced-repetition flashcards, five games, grammar lessons w
 graded reading, listening dialogues and speaking practice. No framework, no build step for the
 app itself: `app/` is static files (ES modules + JSON) that any static host can serve.
 
+| Level | Words | Grammar points | Example sentences | Readings + dialogues |
+|---|---|---|---|---|
+| N5 | 739 | 41 | 150 | 9 |
+| N4 | 669 | 87 | 266 | 10 |
+| N3 | 2,105 | 95 | 285 | 10 |
+| N2 | 1,723 | 108 | 324 | 10 |
+
 ## The consistency rule
 There is one table per kind of thing, and every module reads from it:
 
@@ -56,6 +63,15 @@ and the app pick up any level that has one. The notation is described at the top
   level. Links to points that aren't written yet are reported and left out, so levels can be written in any order.
 * Grammar, sentence and story ids are unique across all levels.
 * Words the content needs but the lists lack go in `content/extra-words.tsv` (shown as "Extra", not in any deck).
+* Content uses words from its own level or easier ones; a harder word is reported (`uses 届く (N3) in N4 content`).
+* Numbers and counters: the build fails when a number + counter would be read wrongly from the parts
+  (九時 is くじ: write `{九@く}{～時}`; 一週間: `[一|いっ]{～週間}`; 三つ is one word, `{三つ}`).
+* Japanese text takes full-width `？` and `！`; ASCII `?`/`!` after Japanese fails the build.
+* Drills: every blank must be one of the point's `choices`, and every other choice must be wrong in that
+  blank (wrong in meaning is fine, since the drill shows the English). Near-synonyms are never each other's
+  distractors; where a second blank would be ambiguous, a sentence has one.
+* Dialogues: speaker `A` is a woman (main voice) and `B` a man (second voice); questions call them
+  女の人 and 男の人.
 
 ## Fixing the word list
 `content/vocab-fixes.json` holds every correction to the community list, applied in order: `drop`, `set`,
