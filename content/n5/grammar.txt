@@ -2,6 +2,7 @@
 # a grammar id becomes that point's example, so a drill and its lesson always show the same sentence.
 # Block format: "== id", then key: value lines. choices = the options a fill-in drill offers.
 
+# ---- basic sentences
 == wa-desu
 title: AはBです
 meaning: A is B
@@ -37,6 +38,7 @@ form: Noun も
 note: も replaces は, が or を. With two nouns, AもBも means "both A and B".
 choices: も,は,を,が
 
+# ---- this and that, here and there
 == kosoado
 title: これ・それ・あれ・どれ
 meaning: this one / that one / that one over there / which one
@@ -65,6 +67,7 @@ form: Place に Noun が あります (things) / います (people, animals)
 note: Use あります for things and plants, います for people and animals. に marks where it is.
 choices: に,で,を,へ
 
+# ---- particles of place, time and means
 == wo
 title: Noun を Verb
 meaning: marks the direct object
@@ -114,6 +117,7 @@ form: Noun や Noun
 note: や implies there are other things not mentioned.
 choices: や,と,も,の
 
+# ---- verbs in the ます form
 == masu
 title: ～ます
 meaning: polite present / future
@@ -142,6 +146,7 @@ form: Verb stem + ましょう / ませんか
 note: ませんか is a softer invitation than ましょう.
 choices:
 
+# ---- adjectives and wanting to
 == i-adj
 title: い adjectives
 meaning: describing words ending in い
@@ -163,6 +168,7 @@ form: Verb stem + たいです / たくないです
 note: Used for your own wishes. The object can take が or を.
 choices:
 
+# ---- the て form, reasons and ranges
 == te-kudasai
 title: ～てください
 meaning: please do ~
@@ -198,6 +204,7 @@ form: Sentence が、Sentence / Sentence。でも、Sentence
 note: が joins two clauses; でも starts a new sentence.
 choices: が,から,と,も
 
+# ---- likes, wants, before and after
 == ga-suki
 title: Noun が {好き}／{嫌い}／{上手}／{下手}
 meaning: like / dislike / good at / bad at
@@ -219,6 +226,7 @@ form: Verb (dictionary) {前}に; Verb た form {後}で; Noun の {前}に / {�
 note: The verb before {前}に is always in dictionary form, even about the past.
 choices:
 
+# ---- rules: please don't, may, must not
 == naide
 title: ～ないでください
 meaning: please don't ~
@@ -240,6 +248,7 @@ form: Verb て form + はいけません
 note: Strong prohibition, typical of rules and signs.
 choices:
 
+# ---- comparing
 == yori-hou
 title: AはBより～／Aの{方}が～
 meaning: A is more ~ than B
@@ -254,6 +263,7 @@ form: Group で / の{中}で + {一番} + Adj
 note: Ask with {何@なに}が・だれが・どこが {一番} ～ですか.
 choices: で,に,を,と
 
+# ---- everyday extras
 == ni-iku
 title: Verb stem + に{行く:行き}ます
 meaning: go (somewhere) to do ~

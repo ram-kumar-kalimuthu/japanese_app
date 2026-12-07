@@ -357,13 +357,17 @@ GFIELDS = ('title', 'meaning', 'form', 'note', 'choices', 'see')
 def build_level(n):
     base = os.path.join(ROOT, f'content/n{n}')
     # grammar: "== id" then key: value lines; title, form, note and choices use the token notation
-    G, cur = [], None
+    G, cur, sec = [], None, ''
     for i, raw in enumerate(open(f'{base}/grammar.txt', encoding='utf-8'), 1):
         s = raw.rstrip('\n')
+        if s.startswith('# ---- '): sec = s[7:].strip(); continue  # a section: one station on the level's line in the app
         if s.startswith('#') or not s.strip(): continue
         where = f'n{n}/grammar.txt:{i}'
         if s.startswith('== '):
-            cur = {'id': s[3:].strip(), 'lv': n}; G.append(cur); continue
+            cur = {'id': s[3:].strip(), 'lv': n}; G.append(cur)
+            if sec: cur['sec'] = sec
+            else: err(f'{where}: grammar point before any "# ---- section" line')
+            continue
         k, sep, val = s.partition(':')
         k, val = k.strip(), val.strip()
         if cur is None or not sep or k not in GFIELDS: err(f'{where}: unexpected line'); continue
