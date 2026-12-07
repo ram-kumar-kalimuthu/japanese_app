@@ -1,4 +1,6 @@
-import { alive, D, S, $, $$, esc, wordsAt, kanjiAt, status, queue, review, practice, tts, speakWord, wordHTML, tokensHTML, lvPill, playBtn, toast, sample, shuffle, gloss, distractors, hasKanji, kata2hira, rec, save, addXP } from './core.js';
+import { alive, D, S, $, $$, esc, wordsAt, kanjiAt, status, queue, review, practice, predict, tts, speakWord, wordHTML, tokensHTML, lvPill, playBtn, toast, sample, shuffle, gloss, distractors, hasKanji, kata2hira, rec, save, addXP, clean, todayStats, isDue } from './core.js';
+import { sfx } from './sfx.js';
+import { burst } from './fun.js';
 
 const view = () => $('#view');
 
@@ -15,17 +17,37 @@ function kanaSet() {
   return { basic, dak, yoon };
 }
 export const KANA = kanaSet();
-const ROMA = (() => { const m = new Map(); const all = [...KANA.basic.filter(Boolean), ...KANA.dak, ...KANA.yoon]; for (const x of all) if (!m.has(x.r)) m.set(x.r, x.k); m.set('si', 'し'); m.set('ti', 'ち'); m.set('tu', 'つ'); m.set('hu', 'ふ'); m.set('zi', 'じ'); m.set('o', 'お'); m.set('wo', 'を'); m.set('nn', 'ん'); m.set('-', 'ー'); return m; })();
-export function romajiToKana(s) {
+const ROMA = (() => { const m = new Map(); const all = [...KANA.basic.filter(Boolean), ...KANA.dak, ...KANA.yoon]; for (const x of all) if (!m.has(x.r)) m.set(x.r, x.k); m.set('si', 'し'); m.set('ti', 'ち'); m.set('tu', 'つ'); m.set('hu', 'ふ'); m.set('zi', 'じ'); m.set('o', 'お'); m.set('wo', 'を'); m.set('nn', 'ん'); m.set('-', 'ー'); m.set('jya', 'じゃ'); m.set('jyu', 'じゅ'); m.set('jyo', 'じょ'); m.set('xtu', 'っ'); m.set('ltu', 'っ'); return m; })();
+export function romajiToKana(s) { // the way phone and desktop IMEs read romaji: n before a consonant is ん, nn before a vowel is ん + n…
   s = s.toLowerCase(); let out = '', i = 0;
   while (i < s.length) {
-    if (s[i] === s[i + 1] && /[bcdfghjkmpqrstvwxyz]/.test(s[i]) && s[i] !== 'n') { out += 'っ'; i++; continue; }
+    const c = s[i], n1 = s[i + 1] || '';
+    if (c === 'n' && n1 === "'") { out += 'ん'; i += 2; continue; }
+    if (c === 'n' && n1 === 'n') { out += 'ん'; i += /[aiueoy]/.test(s[i + 2] || '') ? 1 : 2; continue; }
+    if (c === 'n' && !/[aiueoy]/.test(n1)) { out += 'ん'; i++; continue; }
+    if (c === 't' && s.slice(i + 1, i + 3) === 'ch') { out += 'っ'; i++; continue; }
+    if (c === n1 && /[bcdfghjkmpqrstvwxz]/.test(c)) { out += 'っ'; i++; continue; }
     let hit = false;
     for (const L of [3, 2, 1]) { const p = s.slice(i, i + L); if (ROMA.has(p)) { out += ROMA.get(p); i += L; hit = true; break; } }
-    if (!hit) { if (s[i] === 'n') out += 'ん'; else out += s[i]; i++; }
+    if (!hit) { out += c; i++; }
   }
   return out;
 }
+// Typed answers: romaji or kana, katakana or hiragana, ー or a written-out long vowel all count.
+const VOW = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
+const ROWV = (() => { const m = {}; for (const [k, ro] of [...ROWS, ...DAK].map(x => [x[2], x[1]])) [...k].forEach((ch, j) => { const r = ro.split(' ')[j]; if (ch !== '-' && r && r !== '-') m[ch] = r.slice(-1); }); for (const y of KANA.yoon) m[y.k[1]] = y.r.slice(-1); return m; })();
+export const vowelOf = ch => ROWV[ch];
+const longOut = s => s.replace(/(.)ー/g, (m, p) => p + (VOW[ROWV[p]] || 'ー'));
+const norm = s => kata2hira(String(s).trim()).replace(/[\s・～〜。、.]/g, '');
+export function readingMatches(typed, v) {
+  const raw = typed.trim(); if (!raw) return false;
+  const kana = /^[a-z'\-]+$/i.test(raw) ? romajiToKana(raw) : raw;
+  const forms = [v.r, ...(v.ralt || [])].map(x => norm(clean(x)));
+  const t = norm(kana);
+  if (forms.some(f => f === t || longOut(f) === longOut(t))) return true;
+  return [v.e, ...(v.alt || [])].some(x => clean(x) === raw);
+}
+export const kanaPreview = raw => /^[a-z'\-]+$/i.test(raw.trim()) ? romajiToKana(raw.trim()) : '';
 
 export function viewKana(arg) {
   const mode = arg === 'kata' ? 'kata' : 'hira';
@@ -67,48 +89,62 @@ function kanaQuiz(mode, pool) {
 }
 
 // ------------------------------------------------------------------ flashcards
-const intervalLabel = d => d <= 0 ? 'now' : d === 1 ? '1 day' : d < 30 ? d + ' days' : Math.round(d / 30) + ' mo';
-function predict(id, g) { // the same maths as review(), without saving
-  const r = rec(id); if (!r || !r.r) return [0, 1, 1, 4][g];
-  const e = r.e, i = Math.max(1, r.i);
-  return [0, Math.max(1, Math.round(r.i * 1.2)), Math.max(1, Math.round(i * e)), Math.max(4, Math.round(i * (e + 0.15) * 1.3))][g];
-}
+// Three ways to recall: Japanese -> meaning, meaning -> Japanese (said or thought), and meaning -> typed reading.
+// Typed recall is checked for you; recall beats recognition for long-term memory (Rowland 2014).
+const intervalLabel = d => d <= 0 ? 'now' : d === 1 ? '1 day' : d < 30 ? d + ' days' : d < 365 ? Math.round(d / 30) + ' mo' : (d / 365).toFixed(1).replace('.0', '') + ' yr';
+export function startSet(title, ids) { sessionStorage.setItem('kl.set', JSON.stringify({ title, ids })); location.hash = 'cards-set'; }
 export function viewCards(arg) {
-  const lv = S.settings.level;
-  const deck = (arg || '').startsWith('kanji') ? 'kanji' : 'words';
-  const dir = (arg || '').endsWith('en') ? 'en' : 'jp';
-  const items = deck === 'kanji' ? kanjiAt(lv).map(k => ({ id: 'k:' + k.c, k })) : wordsAt(lv).filter(v => !v.affix || true).map(v => ({ id: v.id, v }));
-  const byId = new Map(items.map(x => [x.id, x]));
-  const q = queue(items.map(x => x.id));
-  let list = [...q.due, ...q.fresh].map(id => byId.get(id));
-  const total = list.length; let done = 0, again = 0, flipped = false;
-  const head = `<div class="spread"><h1>Flashcards · N${lv}</h1>
-    <div class="row"><div class="seg">${[['words', 'Words'], ['kanji', 'Kanji']].map(([k, n]) => `<a class="btn small" href="#cards-${k}${dir === 'en' ? '-en' : ''}" style="${deck === k ? 'border-color:var(--line)' : ''}">${n}</a>`).join('')}</div>
-    <div class="seg">${[['jp', '日本語 → EN'], ['en', 'EN → 日本語']].map(([k, n]) => `<a class="btn small" href="#cards-${deck}${k === 'en' ? '-en' : ''}" style="${dir === k ? 'border-color:var(--line)' : ''}">${n}</a>`).join('')}</div></div></div>`;
+  const lv = S.settings.level; arg = arg || '';
+  const deck = arg.startsWith('kanji') ? 'kanji' : arg.startsWith('set') ? 'set' : 'words';
+  let dir = arg.endsWith('-en') ? 'en' : arg.endsWith('-type') ? 'type' : 'jp'; if (deck === 'kanji' && dir === 'type') dir = 'jp';
+  const set = deck === 'set' ? JSON.parse(sessionStorage.getItem('kl.set') || 'null') : null;
+  let list;
+  if (set) list = set.ids.map(id => D.byId.get(id)).filter(Boolean).map(v => ({ id: v.id, v })).filter(x => status(x.id) < 2 || isDue(x.id));
+  else {
+    const items = deck === 'kanji' ? kanjiAt(lv).map(k => ({ id: 'k:' + k.c, k })) : wordsAt(lv).map(v => ({ id: v.id, v }));
+    const byId = new Map(items.map(x => [x.id, x])); const q = queue(items.map(x => x.id));
+    list = [...q.due, ...q.fresh].map(id => byId.get(id));
+  }
+  const total = list.length; let done = 0, again = 0, flipped = false, sugg = 2; const xp0 = todayStats().xp; const t0 = Date.now();
+  const tab = (href, on, label) => `<a class="btn small${on ? ' on' : ''}" href="#${href}">${label}</a>`;
+  const base = deck === 'set' ? 'cards-set' : 'cards-' + deck;
+  const head = `<div class="spread"><h1>${set ? esc(set.title) : 'Flashcards · N' + lv}</h1>
+    <div class="row">${set ? '<a class="btn small" href="#cards">All cards</a>' : `<div class="seg">${tab('cards-words' + (dir === 'jp' ? '' : '-' + dir), deck === 'words', 'Words')}${tab('cards-kanji' + (dir === 'en' ? '-en' : ''), deck === 'kanji', 'Kanji')}</div>`}
+    <div class="seg">${tab(base, dir === 'jp', '日本語 → EN')}${tab(base + '-en', dir === 'en', 'EN → 日本語')}${deck !== 'kanji' ? tab(base + '-type', dir === 'type', 'Type it') : ''}</div></div></div>`;
   const finish = () => {
+    const xp = todayStats().xp - xp0, mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
     view().innerHTML = `<section class="band">${head}<div class="result panel" style="margin-top:16px"><h2>${total ? 'Session complete' : 'Nothing due right now'}</h2>
-      ${total ? `<div class="big">${done}</div><p>cards reviewed, ${again} sent back for another look.</p>` : `<p>You have no reviews due and today's ${S.settings.newPerDay} new ${deck} are done. Raise the daily limit in Progress, or keep the words fresh with a game.</p>`}
+      ${total ? `<div class="big">${done}</div><p>cards in ${mins} min · ${done ? Math.round((done - again) / done * 100) : 0}% remembered first time · +${xp} XP</p>` : `<p>You have no reviews due and today's ${S.settings.newPerDay} new ${deck === 'kanji' ? 'kanji' : 'words'} are done. Raise the daily limit in Progress, or keep the words fresh with a game.</p>`}
       <div class="row" style="justify-content:center"><a class="btn go" href="#games">Play a game</a><a class="btn" href="#home">Home</a></div></div></section>`;
+    if (done) { sfx.depart(); if (done >= 10) burst(); }
   };
   const show = () => {
     if (!list.length) return finish();
     const it = list[0]; flipped = false;
     view().innerHTML = `<section class="band">${head}<div class="stage">
       <div class="progressline"><span>${done} done</span><div class="meter"><i style="width:${total ? done / (done + list.length) * 100 : 0}%"></i></div><span>${list.length} left</span></div>
-      <div class="card popin" id="card" tabindex="0" aria-live="polite">${front(it)}</div>
-      <div id="below"><button class="btn go" id="flip" style="min-width:220px">Show answer <span class="kbd small" style="opacity:.8">space</span></button></div></div></section>`;
-    $('#card').onclick = e => { if (!e.target.closest('button,a')) flip(); };
-    $('#flip').onclick = flip;
+      <div class="card popin${dir === 'type' && it.v ? ' typing' : ''}" id="card" tabindex="0" aria-live="polite">${front(it)}</div>
+      <div id="below">${dir === 'type' && it.v ? '<p class="small mute">Romaji turns into kana as you type. Press Enter to check.</p>' : '<button class="btn go" id="flip" style="min-width:220px">Show answer <span class="kbd small" style="opacity:.8">space</span></button>'}</div></div></section>`;
+    $('#card').onclick = e => { if (!e.target.closest('button,a,input,form') && !(dir === 'type' && it.v)) flip(); };
+    if ($('#flip')) $('#flip').onclick = () => flip();
+    const f = $('#tform');
+    if (f) {
+      const inp = $('#tin'); inp.focus();
+      inp.oninput = () => { $('#tprev').textContent = kanaPreview(inp.value); };
+      f.onsubmit = e => { e.preventDefault(); if (!inp.value.trim()) { inp.focus(); return; } const ok = readingMatches(inp.value, it.v); sugg = ok ? 2 : 0; (ok ? sfx.ok : sfx.bad)(); flip({ ok, typed: kanaPreview(inp.value) || inp.value.trim() }); };
+    }
   };
   const front = it => {
-    const tag = rec(it.id)?.r ? '<span class="pill tag">Review</span>' : '<span class="pill tag">New</span>';
+    const tag = rec(it.id)?.r ? '<span class="pill tag">Review</span>' : '<span class="pill tag new">New · have a guess</span>';
     if (it.k) return `${tag}<div class="face">${esc(it.k.c)}</div><div class="mute">${dir === 'en' ? '' : 'Meaning and readings?'}</div>`;
     const v = it.v;
+    if (dir === 'type') return `${tag}<div class="face en">${esc(gloss(v))}</div><div class="mute small">Type the reading · ${[...clean(v.r)].length} kana</div>
+      <form id="tform" class="typein" autocomplete="off"><input id="tin" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="romaji or kana" aria-label="Reading"><button class="btn go">Check</button></form><div class="preview jp" id="tprev" aria-live="polite"></div>`;
     if (dir === 'en') return `${tag}<div class="face en">${esc(gloss(v))}</div><div class="mute">Say or think the Japanese</div>`;
     const long = v.e.length > 4 ? ' long' : '';
     return `${tag}<div class="face jp${long}">${esc(v.e)}</div><div class="mute">${hasKanji(v.e) ? 'Reading and meaning?' : 'Meaning?'}</div>`;
   };
-  const back = it => {
+  const back = (it, typed) => {
     if (it.k) {
       const k = it.k; const ex = k.ex.map(id => D.byId.get(id)).filter(Boolean).slice(0, 4);
       return `<div class="face">${esc(k.c)}</div><div class="mean">${esc(k.m.slice(0, 4).join(', '))}</div>
@@ -116,27 +152,35 @@ export function viewCards(arg) {
         <div class="ex">${ex.map(v => `<div><span class="w" data-w="${v.id}">${wordHTML(v, true)}</span> <span class="small mute">${esc(gloss(v))}</span></div>`).join('')}</div>`;
     }
     const v = it.v; const s = (v.ex || []).map(id => D.sent.get(id)).find(Boolean);
-    return `${playBtn('class="iconbtn play" data-say')}<div class="face jp${v.e.length > 4 ? ' long' : ''}">${esc(v.e)}</div>
+    const verdict = typed ? `<div class="verdict ${typed.ok ? 'ok' : 'no'}">${typed.ok ? '✓ Correct' : '✗ You typed <span class="jp">' + esc(typed.typed) + '</span>'}</div>` : '';
+    return `${verdict}${playBtn('class="iconbtn play" data-say')}<div class="face jp${v.e.length > 4 ? ' long' : ''}">${esc(v.e)}</div>
       <div class="read">${esc(v.r)}</div><div class="mean">${esc(v.m)}${v.suru ? ' <span class="mute">(+ する)</span>' : ''}</div>
       ${s ? `<div class="ex jp">${tokensHTML(s.t)}<div class="en">${esc(s.en)}</div></div>` : ''}`;
   };
-  const flip = () => {
+  const flip = typed => {
     if (flipped) return; flipped = true;
-    const it = list[0];
-    $('#card').innerHTML = back(it);
+    const it = list[0]; const card = $('#card');
+    card.innerHTML = back(it, typed); card.classList.remove('popin', 'typing'); void card.offsetWidth; card.classList.add('flipin');
+    if (!typed) { sfx.flip(); sugg = -1; }
     const say = $('#card [data-say]'); if (say) { say.onclick = e => { e.stopPropagation(); speakWord(it.v); }; speakWord(it.v); }
     else if (it.k) tts.speak(it.k.kun[0]?.replace(/[.\-]/g, '') || it.k.on[0] || it.k.c);
-    $('#below').innerHTML = `<div class="grades">${['Again', 'Hard', 'Good', 'Easy'].map((n, g) => `<button class="g${g}" data-g="${g}">${n}<small>${intervalLabel(predict(it.id, g))} · ${g + 1}</small></button>`).join('')}</div>`;
+    const iv = predict(it.id);
+    $('#below').innerHTML = `<div class="grades">${['Again', 'Hard', 'Good', 'Easy'].map((n, g) => `<button class="g${g}${g === sugg ? ' sugg' : ''}" data-g="${g}">${n}<small>${intervalLabel(iv[g])} · ${g + 1}</small></button>`).join('')}</div>${sugg >= 0 ? '<p class="small mute" style="text-align:center">Enter takes the highlighted grade. Pick Hard if it was a typo.</p>' : ''}`;
     $$('.grades button').forEach(b => b.onclick = () => grade(+b.dataset.g));
+    if (sugg >= 0) $(`.grades [data-g="${sugg}"]`).focus();
   };
   const grade = g => {
     const it = list.shift(); const iv = review(it.id, g); done++;
+    if (g === 0) sfx.bad(); else if (g >= 2) sfx.tap();
     if (iv === 0) { again++; list.splice(Math.min(3, list.length), 0, it); }
     show();
   };
   const key = e => {
     if (e.target.closest('input,textarea,select')) return;
-    if (e.key === ' ' || e.key === 'Enter') { if (!flipped && list.length) { e.preventDefault(); flip(); } }
+    if (e.key === ' ' || e.key === 'Enter') {
+      if (!flipped && list.length && !(dir === 'type' && list[0].v)) { e.preventDefault(); flip(); }
+      else if (flipped && e.key === 'Enter' && sugg >= 0 && !e.target.closest('button')) { e.preventDefault(); grade(sugg); }
+    }
     else if (flipped && '1234'.includes(e.key)) grade(+e.key - 1);
   };
   document.addEventListener('keydown', key);

@@ -51,7 +51,7 @@ export const content = lv => D.lv[lv] || null;
 
 // ------------------------------------------------------------------ store (one record per item)
 const KEY = 'kotobaline.v1';
-const blank = () => ({ v: 1, items: {}, days: {}, gram: {}, stories: {}, settings: { level: 5, furi: 'auto', newPerDay: 10, rate: 0.9, voice: '', showEn: true }, updated: 0 });
+const blank = () => ({ v: 1, items: {}, days: {}, gram: {}, stories: {}, settings: { level: 5, furi: 'auto', newPerDay: 10, rate: 0.9, voice: '', showEn: true, retention: 0.9, sound: true }, updated: 0 });
 export let S = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); S.settings = Object.assign(blank().settings, S.settings); } catch (e) { /* storage unavailable: progress lasts this visit only */ }
 const listeners = new Set();
@@ -80,6 +80,7 @@ export function mergeStores(a, b) { // per-item: keep the record touched last; d
   for (const [k, v] of Object.entries(b.items || {})) if (!out.items[k] || (v.t || 0) > (out.items[k].t || 0)) out.items[k] = v;
   for (const [k, v] of Object.entries(b.days || {})) { const o = out.days[k] || {}; out.days[k] = { xp: Math.max(o.xp || 0, v.xp || 0), rev: Math.max(o.rev || 0, v.rev || 0), nw: Math.max(o.nw || 0, v.nw || 0) }; }
   for (const key of ['gram', 'stories']) for (const [k, v] of Object.entries(b[key] || {})) if (!out[key][k] || (v.t || 0) > (out[key][k].t || 0)) out[key][k] = v;
+  out.stamps = { ...(b.stamps || {}), ...(a.stamps || {}) };
   if ((b.updated || 0) > (a.updated || 0)) out.settings = Object.assign(blank().settings, b.settings);
   out.updated = Math.max(a.updated || 0, b.updated || 0);
   return out;
@@ -110,28 +111,57 @@ export const sync = {
   }
 };
 
-// ------------------------------------------------------------------ SRS (SM-2 style, day granularity)
+// ------------------------------------------------------------------ SRS: FSRS-6, day granularity
+// The Free Spaced Repetition Scheduler (open-spaced-repetition, MIT) with its published default weights.
+// Each item keeps a memory stability (st, in days), a difficulty (df, 1-10) and its last review day (lr);
+// the next review is set for when the chance of recall falls to the desired retention (default 90%).
+const FW = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
+const DECAY = FW[20], FACTOR = 0.9 ** (-1 / DECAY) - 1;
+const clampD = x => Math.min(10, Math.max(1, x));
+const initD = G => clampD(FW[4] - Math.exp(FW[5] * (G - 1)) + 1);
+export const recallChance = (days, st) => (1 + FACTOR * days / st) ** -DECAY;
+function nextS(r, G, el) {
+  if (el === 0) { const inc = Math.exp(FW[17] * (G - 3 + FW[18])) * r.st ** -FW[19]; return r.st * (G >= 3 ? Math.max(1, inc) : inc); } // same-day review
+  const R = recallChance(el, r.st);
+  if (G === 1) return Math.min(r.st, FW[11] * r.df ** -FW[12] * ((r.st + 1) ** FW[13] - 1) * Math.exp(FW[14] * (1 - R)));
+  return r.st * (1 + Math.exp(FW[8]) * (11 - r.df) * r.st ** -FW[9] * (Math.exp(FW[10] * (1 - R)) - 1) * (G === 2 ? FW[15] : 1) * (G === 4 ? FW[16] : 1));
+}
+const nextD = (d, G) => clampD(FW[7] * initD(4) + (1 - FW[7]) * (d - FW[6] * (G - 3) * (10 - d) / 9));
+const daysFor = st => Math.min(3650, Math.max(1, Math.round(st / FACTOR * ((S.settings.retention || 0.9) ** (-1 / DECAY) - 1))));
+function fromSM2(r) { r.st = Math.max(0.5, r.i || 1); r.df = clampD(5 + (2.5 - (r.e || 2.5)) * 4); r.lr = (r.d ?? today()) - (r.i || 0); } // records from the earlier scheduler
+// What each grade (0 again, 1 hard, 2 good, 3 easy) would do: [stability, difficulty, days until the next review]
+function plan(r, t0) {
+  if (r && r.r && r.st == null) fromSM2(r);
+  const out = [0, 1, 2, 3].map(g => {
+    const G = g + 1; let st, df;
+    if (!r || r.st == null) { st = FW[G - 1]; df = initD(G); }
+    else { st = nextS(r, G, Math.max(0, t0 - (r.lr ?? t0))); df = nextD(r.df, G); }
+    st = Math.max(0.1, st);
+    return [st, df, g === 0 ? 0 : daysFor(st)];
+  });
+  out[2][2] = Math.max(out[2][2], out[1][2]); out[3][2] = Math.max(out[3][2], out[2][2] + 1); // keep Hard <= Good < Easy
+  return out;
+}
+export const predict = id => plan(S.items[id], today()).map(x => x[2]);
 export const rec = id => S.items[id];
 export function status(id) { const r = S.items[id]; if (!r || !r.r) return r && r.s ? 1 : 0; return r.i >= 21 ? 3 : 2; } // 0 new,1 seen,2 learning,3 mature
 export const isDue = id => { const r = S.items[id]; return !!(r && r.r && r.d <= today()); };
 function day() { const k = dayKey(); return S.days[k] || (S.days[k] = { xp: 0, rev: 0, nw: 0 }); }
-export function addXP(n) { day().xp += n; }
+export const dayRec = () => day();
+export const hooks = { xp: null };
+export function addXP(n) { day().xp += n; if (n > 0 && hooks.xp) hooks.xp(n); }
+export function bump(key, n = 1) { const d = day(); d[key] = (d[key] || 0) + n; } // per-day counters for quests: gm games, dr drills, st stories, sp spoken, gr grammar reviews
 export const todayStats = () => S.days[dayKey()] || { xp: 0, rev: 0, nw: 0 };
-// grade: 0 again, 1 hard, 2 good, 3 easy. Returns the new interval in days (0 = see again this session)
+export const totalXP = () => Object.values(S.days).reduce((a, d) => a + (d.xp || 0), 0);
+// Returns the new interval in days (0 = see again this session). Grammar points ('g:' ids) don't use the daily new-word allowance.
 export function review(id, grade) {
-  const r = S.items[id] || (S.items[id] = { i: 0, e: 2.5, d: 0, r: 0, l: 0, s: 0, c: 0 });
-  const wasNew = !r.r; r.s++; if (grade > 0) r.c++;
-  if (wasNew) {
-    if (grade === 0) { r.i = 0; }
-    else { r.r = 1; r.i = [0, 1, 1, 4][grade]; day().nw++; }
-  } else {
-    day().rev++;
-    if (grade === 0) { r.l++; r.e = Math.max(1.3, r.e - 0.2); r.i = 0; }
-    else if (grade === 1) { r.e = Math.max(1.3, r.e - 0.15); r.i = Math.max(1, Math.round(r.i * 1.2)); }
-    else if (grade === 2) { r.i = Math.max(1, Math.round(Math.max(1, r.i) * r.e)); }
-    else { r.e += 0.15; r.i = Math.max(4, Math.round(Math.max(1, r.i) * r.e * 1.3)); }
-  }
-  r.d = today() + Math.max(r.i, grade === 0 ? 0 : 1); r.t = Date.now();
+  const t0 = today();
+  const r = S.items[id] || (S.items[id] = { i: 0, d: t0, r: 0, l: 0, s: 0, c: 0 });
+  const [st, df, iv] = plan(r, t0)[grade]; const wasNew = !r.r;
+  r.st = st; r.df = df; r.lr = t0; r.s++; if (grade > 0) r.c++;
+  if (wasNew) { if (grade > 0) { r.r = 1; if (!id.startsWith('g:')) day().nw++; } }
+  else { if (!id.startsWith('g:')) day().rev++; if (grade === 0) r.l++; }
+  r.i = iv; r.d = t0 + iv; r.t = Date.now();
   addXP(grade === 0 ? 1 : 3); save();
   return r.i;
 }
@@ -139,16 +169,18 @@ export function review(id, grade) {
 export function practice(id, ok) {
   const r = S.items[id];
   if (r && r.r) { if (isDue(id)) return review(id, ok ? 2 : 0); if (!ok) { r.d = today(); r.l++; } }
-  else { const n = S.items[id] || (S.items[id] = { i: 0, e: 2.5, d: today(), r: 0, l: 0, s: 0, c: 0 }); n.s++; if (ok) n.c++; }
+  else { const n = S.items[id] || (S.items[id] = { i: 0, d: today(), r: 0, l: 0, s: 0, c: 0 }); n.s++; if (ok) n.c++; }
   S.items[id].t = Date.now(); addXP(ok ? 2 : 0); save();
 }
-export function queue(ids) { // due first (oldest first), then new up to today's allowance
+export function queue(ids) { // due first (least likely to be recalled first), then new up to today's allowance
   const t = today();
-  const due = ids.filter(id => { const r = S.items[id]; return r && r.r && r.d <= t; }).sort((a, b) => S.items[a].d - S.items[b].d);
+  const due = ids.filter(id => { const r = S.items[id]; return r && r.r && r.d <= t; })
+    .sort((a, b) => { const A = S.items[a], B = S.items[b]; return (A.st ? recallChance(t - (A.lr ?? t), A.st) : 0) - (B.st ? recallChance(t - (B.lr ?? t), B.st) : 0) || A.d - B.d; });
   const left = Math.max(0, S.settings.newPerDay - todayStats().nw);
   const fresh = ids.filter(id => { const r = S.items[id]; return !r || !r.r; }).slice(0, left);
   return { due, fresh };
 }
+export const dueOn = (ids, d) => ids.filter(id => { const r = S.items[id]; return r && r.r && r.d <= d; }).length;
 export function streak() {
   let n = 0, d = today(); if (!(S.days[dayKey(d)]?.xp > 0)) d--;
   while (S.days[dayKey(d)]?.xp > 0) { n++; d--; }
@@ -265,6 +297,7 @@ export function wordHTML(v, force) { // a vocab entry's written form with ruby o
   return esc(e.slice(0, a)) + ruby(e.slice(a, e.length - b), v.r.slice(a, v.r.length - b), force || v.xk) + esc(e.slice(e.length - b));
 }
 export const clean = s => s.replace(/^～|～$/g, '');
+export const gTitle = g => tokensHTML(g.ti || [g.title], { plain: true });
 export const speakWord = v => tts.speak(clean(v.r));
 export const lvPill = lv => lv > 1 ? `<span class="pill lvl n${lv}">N${lv}</span>` : '<span class="pill">Extra</span>';
 export const PLAY = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>`;
