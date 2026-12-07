@@ -1,8 +1,11 @@
 # Kotoba Line — Japanese from JLPT N5 to N2
 
-A browser app: kana, spaced-repetition flashcards, five games, grammar lessons with drills,
-graded reading, listening dialogues and speaking practice. No framework, no build step for the
-app itself: `app/` is static files (ES modules + JSON) that any static host can serve.
+A browser app: kana, spaced-repetition flashcards (FSRS-6), seven games, grammar lessons with drills and
+spaced grammar review, graded reading, listening dialogues and speaking practice, on a rail-journey theme
+(stations, a daily ticket, eki stamps). No framework, no build step for the app itself: `app/` is static
+files (ES modules + JSON) that any static host can serve.
+
+Which learning techniques it uses, and the research behind each one: [docs/LEARNING.md](docs/LEARNING.md).
 
 | Level | Words | Grammar points | Example sentences | Readings + dialogues |
 |---|---|---|---|---|
@@ -72,6 +75,8 @@ and the app pick up any level that has one. The notation is described at the top
   distractors; where a second blank would be ambiguous, a sentence has one.
 * Dialogues: speaker `A` is a woman (main voice) and `B` a man (second voice); questions call them
   女の人 and 男の人.
+* Grammar points sit in sections: a `# ---- name` line starts one, and each section is a station on the
+  level's line in the app. A point before the first section line fails the build.
 
 ## Fixing the word list
 `content/vocab-fixes.json` holds every correction to the community list, applied in order: `drop`, `set`,
