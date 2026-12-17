@@ -6,7 +6,7 @@ export const nav = { gen: 0 };
 export const alive = () => { const g = nav.gen; return () => g === nav.gen; };
 export const D = { vocab: [], byId: new Map(), kanji: [], kByChar: new Map(), lv: {}, meta: {}, sent: new Map(), grammar: new Map() };
 export const LEVELS = [5, 4, 3, 2];
-export const LINE = { 5: '#e8452c', 4: '#1f9a5c', 3: '#2667d8', 2: '#8b46d1' };
+export const LINE = { 5: '#ec4a33', 4: '#13945f', 3: '#2f74e6', 2: '#8f4fe0' }; // the same as --l5 … --l2 in css/look.css
 
 // ------------------------------------------------------------------ utils
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

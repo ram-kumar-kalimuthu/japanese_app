@@ -1,11 +1,14 @@
 // Smoke test: plays through every module in a headless browser and fails on any page error.
 // Usage: python3 -m http.server -d app 8000 & node tests/smoke.mjs   (needs: npm i -g playwright)
-// Env: APP_URL (default http://localhost:8000/), CHROME (browser path), PLAYWRIGHT (module path)
+// Env: APP_URL (default http://localhost:8000/), CHROME (browser path), PLAYWRIGHT (module path),
+//      WEBGL=1 to give headless Chrome software WebGL, THREE=path of a local three@0.170.0 three.module.min.js when the CDN is unreachable
+//      (Home draws its 3D map when both WebGL 2 and three.js are there, and the flat map otherwise)
 const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
 const URL = process.env.APP_URL || 'http://localhost:8000/';
 const CHROME = process.env.CHROME || undefined;
-const b = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
+const b = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: process.env.WEBGL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] });
 const p = await b.newPage({ viewport: { width: 420, height: 860 } });
+if (process.env.THREE) await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', r => r.fulfill({ path: process.env.THREE, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
 const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + e.message + ' ' + e.stack));
 const fails = []; const expect = (ok, what) => { if (!ok) fails.push(what); };
 const go = async h => { await p.evaluate(h => location.hash = h, h); await p.waitForTimeout(400); };
@@ -31,7 +34,10 @@ async function answer(pick = 0) {
   await p.waitForTimeout(150);
 }
 await p.goto(URL + '#home'); await p.waitForSelector('.tiles');
-await p.waitForSelector('.route svg'); expect((await p.$$('.quests li')).length === 3, 'home: three quests on the ticket');
+await p.waitForSelector('.world canvas, .route:not([hidden]) svg'); expect((await p.$$('.quests li')).length === 3, 'home: three quests on the ticket');
+console.log('home map:', (await p.$('.world canvas')) ? '3D' : 'flat fallback');
+await p.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
+expect(await p.$$eval('img', a => a.length > 9 && a.every(i => i.naturalWidth > 0)), 'home: every rendered icon and the mascot load');
 expect(!!(await p.$('.sign')), 'home: next-stop sign'); console.log('home', await text('.sign-top'), '|', await text('.tk-head'));
 // sound switch
 await p.click('#snd'); expect((await p.getAttribute('#snd', 'aria-pressed')) === 'false', 'sound switch off'); await p.click('#snd');
@@ -54,6 +60,8 @@ await go('games-listen'); await answer(1); console.log('listen', await text('.pr
 await go('games-build'); await answer(); console.log('build', await text('.progressline'));
 // grammar: try it first, then a full drill, then a spaced, mixed review
 await go('grammar'); console.log('stations', (await p.$$('.stn')).length);
+// the games above may have drawn a sentence for を at random, which counts as trying it: start this point from nothing
+await p.evaluate(async () => { const c = await import('./js/core.js'); delete c.S.gram.wo; delete c.S.items['g:wo']; c.save(); });
 await go('grammar-wo'); expect(!!(await p.$('.trybox')), 'try-first offered on an undrilled point');
 await go('grammar-wo--try'); for (let i = 0; i < 3; i++) await answer();
 await p.waitForSelector('#gv'); expect((await text('#gv .note')).includes('before reading'), 'try-first result note'); expect(!(await p.$('.trybox')), 'try-first not offered twice');
@@ -85,7 +93,7 @@ for (const lv of [4, 3, 2]) {
   const d = await p.evaluate(async lv => { const r = await fetch(`data/n${lv}.json`); return r.ok ? r.json() : null; }, lv);
   if (!d) { console.log(`N${lv}: no content yet`); continue; }
   await go('home'); await p.click(`#levels button[data-lv="${lv}"]`); await p.waitForTimeout(400);
-  await p.waitForSelector('.route svg');
+  await p.waitForSelector('.world canvas, .route:not([hidden]) svg');
   await go('cards'); for (let i = 0; i < 6; i++) { const f = await p.$('#flip'); if (!f) break; await f.click(); await p.waitForTimeout(120); await p.click('.grades [data-g="2"]'); await p.waitForTimeout(120); }
   await go('games-match'); await go('games-speed'); await p.click('.opt >> nth=0'); await p.waitForTimeout(1600);
   await go('games-particle'); await answer(); await go('games-twins'); await answer(); await go('games-hear'); await answer();

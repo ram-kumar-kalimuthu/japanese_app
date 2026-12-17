@@ -1,7 +1,7 @@
 /* VOICE everyday learning with game energy: bright, friendly, never childish
    IDEA a city rail line per JLPT level (N5 vermilion, N4 green, N3 blue, N2 violet): grammar sections are stations, the day's quests a punched ticket, milestones eki stamps
    PICTURE Home's route map with the train at the next stop under a station-name board for the next lesson; in study screens the big card or board is the picture
-   COLOUR white / night ink ground, the current line colour as the one dominant field, sun yellow for streaks, stars and the punch
+   COLOUR the current line colour as the one dominant field, sun yellow for streaks, stars and the punch; the palette, clay surfaces and 3D Home are in look.css
    TYPE Zen Maru Gothic (rounded, signage-like) for titles, signs and Japanese display + Zen Kaku Gothic New for text
    LAYOUT top bar with level switch and sound; content to 1100px; phones get a bottom tab bar, a two-row route and single-column study screens */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#1b1b1f,#f1efe9);--mute:light-dark(#5d5f66,#a9abb2);--edge:light-dark(#e3e3e6,#2c3038);--card:light-dark(#ffffff,#1b1e24);--sun:#ffc93c;--ok:#1f9a5c;--bad:#d93a2b;--line:#e8452c;--soft:color-mix(in srgb,var(--line) 11%,var(--bg));--lineink:color-mix(in srgb,var(--line) 78%,var(--ink));--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;--disp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}

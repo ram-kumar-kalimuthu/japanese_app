@@ -2,8 +2,9 @@
 
 A browser app: kana, spaced-repetition flashcards (FSRS-6), seven games, grammar lessons with drills and
 spaced grammar review, graded reading, listening dialogues and speaking practice, on a rail-journey theme
-(stations, a daily ticket, eki stamps). No framework, no build step for the app itself: `app/` is static
-files (ES modules + JSON) that any static host can serve.
+(stations, a daily ticket, eki stamps). Home shows the level's grammar stations as a 3D toy railway island,
+and Rin, a little train car with a face, reacts on result screens. No framework, no build step for the app
+itself: `app/` is static files (ES modules + JSON) that any static host can serve.
 
 Which learning techniques it uses, and the research behind each one: [docs/LEARNING.md](docs/LEARNING.md).
 
@@ -41,7 +42,11 @@ There is one table per kind of thing, and every module reads from it:
 python3 -I tools/build.py          # sources/ + content/ -> app/data/*.json and build-report.txt; exits 1 on any error
 python3 -m http.server -d app 8000 # then open http://localhost:8000
 node tests/smoke.mjs               # optional: headless play-through of every module (needs Playwright)
+node tools/render_assets.mjs       # optional: re-render the 3D icons and Rin into app/img (needs Playwright)
 ```
+Home's 3D map loads three.js r170 from cdn.jsdelivr.net, pinned in `app/index.html`'s import map. Without
+WebGL 2, or when the download fails, Home shows a flat SVG map of the same line instead. The smoke test
+takes `WEBGL=1` (software WebGL) and `THREE=<local three.module.min.js>` to cover the 3D path offline.
 The source word and kanji lists are vendored in `sources/` so a build is reproducible offline.
 `tools/fetch_sources.py` refreshes them from upstream.
 
@@ -93,6 +98,8 @@ app where saved progress moves. `python3 -I tools/audit_vocab.py 3 2` lists entr
   Only KANJIDIC fields are used (no WaniKani fields). `sources/kanji/kanjidic.json` and `app/data/kanji.json`
   are CC BY-SA 4.0; see `sources/kanji/LICENSE.md`.
 * Grammar, sentences, readings, dialogues: written for this project.
+* 3D: [three.js](https://threejs.org) r170 (MIT), loaded from jsDelivr. The icons, Rin and the railway are
+  modelled in code in `app/js/toy3d.js`; the PNGs in `app/img/` are rendered from it.
 * No licence has been chosen for the app code yet.
 
 ## Speech

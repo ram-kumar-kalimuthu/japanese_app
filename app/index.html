@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kotoba Line</title>
+<meta name="claude:search" content="Kotoba Line is a Japanese study app for JLPT N5 to N2: flashcards with spaced repetition, seven word and sound games, grammar lessons with drills, readings, dialogues and speaking practice. Home shows the level's grammar as a live 3D toy railway island with a little train mascot, chunky clay-style buttons in warm peach, coral and sunflower colours. A language-learning app like a flashcard trainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/look.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
 <body>
 <header class="top">
@@ -18,6 +21,7 @@
 </header>
 <main id="view" tabindex="-1">
   <section class="band loading" id="boot">
+    <img class="rin" src="img/rin-happy.png" alt="" width="148" height="148">
     <h1>Kotoba Line</h1>
     <p id="bootmsg">Loading the word list…</p>
     <div class="meter"><i id="bootbar" style="width:4%"></i></div>

@@ -1,17 +1,17 @@
 import { alive, D, S, $, $$, esc, wordsAt, content, status, practice, tts, speakWord, wordHTML, tokensHTML, sample, shuffle, gloss, distractors, confusable, hasKanji, clean, addXP, save, gTitle, bump, todayStats, kata2hira } from './core.js';
 import { sfx } from './sfx.js';
-import { burst } from './fun.js';
+import { burst, rin } from './fun.js';
 import { readingMatches, kanaPreview, vowelOf } from './study.js';
 
 const view = () => $('#view');
 const G = [
-  ['match', 'Word Match', 'Pair six words with their meanings against the clock.', '<svg viewBox="0 0 72 72"><rect class="ico" x="6" y="10" width="26" height="22" rx="6"/><rect class="ico" x="40" y="10" width="26" height="22" rx="6"/><rect class="ico" x="6" y="40" width="26" height="22" rx="6"/><rect x="40" y="40" width="26" height="22" rx="6" style="fill:var(--line)"/><text x="19" y="27" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--lineink)">海</text><text x="53" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">sea</text></svg>'],
-  ['speed', 'Speed Quiz', '60 seconds. Build a combo for bonus points.', '<svg viewBox="0 0 72 72"><circle class="ico" cx="36" cy="40" r="26"/><path class="ico" d="M36 40V24M30 8h12"/><path d="M36 40 50 30" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/></svg>'],
-  ['listen', 'Sound Catch', 'Hear a word, catch the right one.', '<svg viewBox="0 0 72 72"><path class="ico" d="M10 28v16h10l14 12V16L20 28z"/><path class="ico" d="M44 26a14 14 0 0 1 0 20M50 18a24 24 0 0 1 0 36"/></svg>'],
-  ['twins', 'Sound Twins', 'おばさん or おばあさん? Train your ear for short and long sounds.', '<svg viewBox="0 0 72 72"><rect class="ico" x="4" y="12" width="30" height="48" rx="9"/><rect class="ico" x="38" y="12" width="30" height="48" rx="9"/><text x="19" y="37" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--lineink)">こ</text><text x="53" y="37" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--lineink)">こう</text><rect x="14" y="45" width="10" height="5" rx="2.5" style="fill:var(--line)"/><rect x="44" y="45" width="18" height="5" rx="2.5" style="fill:var(--line)"/></svg>'],
-  ['hear', 'Hear & Type', 'Hear a word and type it: the hardest, and best, kind of recall.', '<svg viewBox="0 0 72 72"><path class="ico" d="M6 22v14h9l12 10V12L15 22z"/><rect class="ico" x="30" y="38" width="38" height="24" rx="7"/><path d="M38 50h14" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><path d="M58 44v12" stroke="var(--lineink)" stroke-width="2.5" stroke-linecap="round"/></svg>'],
-  ['particle', 'Particle Pop', 'Pick the missing particle in real sentences.', '<svg viewBox="0 0 72 72"><rect class="ico" x="4" y="22" width="64" height="28" rx="10"/><rect x="28" y="28" width="18" height="16" rx="4" style="fill:var(--line)"/><text x="37" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">は</text></svg>'],
-  ['build', 'Sentence Builder', 'Put the pieces in Japanese order.', '<svg viewBox="0 0 72 72"><rect class="ico" x="4" y="14" width="20" height="16" rx="4"/><rect class="ico" x="28" y="14" width="16" height="16" rx="4"/><rect class="ico" x="48" y="14" width="20" height="16" rx="4"/><rect x="4" y="42" width="64" height="16" rx="5" style="fill:var(--line)"/></svg>']];
+  ['match', 'Word Match', 'Pair six words with their meanings against the clock.'],
+  ['speed', 'Speed Quiz', '60 seconds. Build a combo for bonus points.'],
+  ['listen', 'Sound Catch', 'Hear a word, catch the right one.'],
+  ['twins', 'Sound Twins', 'おばさん or おばあさん? Train your ear for short and long sounds.'],
+  ['hear', 'Hear & Type', 'Hear a word and type it: the hardest, and best, kind of recall.'],
+  ['particle', 'Particle Pop', 'Pick the missing particle in real sentences.'],
+  ['build', 'Sentence Builder', 'Put the pieces in Japanese order.']];
 
 // Words for games: ones you've met first, topped up with new words that appear in sentences, then the rest.
 function pool(n) {
@@ -39,7 +39,7 @@ let xpStart = 0;
 function result(title, big, line, n, again) {
   addXP(5 * n); bump('gm'); save();
   const xp = todayStats().xp - xpStart;
-  view().innerHTML = `<section class="band result"><h1>${esc(title)}</h1>${stars(n)}<div class="big" style="margin-top:10px">${big}</div><p>${line}</p>
+  view().innerHTML = `<section class="band result">${rin(n === 3 ? 'cheer' : n ? 'happy' : 'oops')}<h1>${esc(title)}</h1>${stars(n)}<div class="big" style="margin-top:10px">${big}</div><p>${line}</p>
     <p class="xpline">+${xp} XP</p>
     <div class="row" style="justify-content:center"><button class="btn go" id="again">Play again</button><a class="btn" href="#games">All games</a></div></section>`;
   $('#again').onclick = () => { xpStart = todayStats().xp; again(); };
@@ -55,7 +55,7 @@ export function viewGames(arg) {
   const lv = S.settings.level;
   view().innerHTML = `<section class="band"><h1>Games · N${lv}</h1>
     <p class="mute">Games use the same words as your flashcards. A right answer on a card that's due counts as its review; a miss on a known word brings it back tomorrow.</p>
-    <div class="grid games" style="margin-top:14px">${G.map(([k, n, d, ic]) => (k === 'particle' && lv <= 3 ? [k, 'Grammar Pop', 'Pick the missing grammar form in real sentences.', ic] : [k, n, d, ic])).map(([k, n, d, ic]) => { const b = S.items['best:' + k + ':' + lv]; return `<a class="gamecard" href="#games-${k}">${ic}<div><b>${n}</b><span class="small mute">${d}</span>${b ? `<div class="best small">Best <b>${b.v}</b></div>` : ''}</div></a>`; }).join('')}</div></section>`;
+    <div class="grid games" style="margin-top:14px">${G.map(([k, n, d]) => (k === 'particle' && lv <= 3 ? [k, 'Grammar Pop', 'Pick the missing grammar form in real sentences.'] : [k, n, d])).map(([k, n, d]) => { const b = S.items['best:' + k + ':' + lv]; return `<a class="gamecard" href="#games-${k}"><img class="gico" src="img/ic-${k}.png" alt="" width="92" height="92"><div><b>${n}</b><span class="small mute">${d}</span>${b ? `<div class="best small">Best <b>${b.v}</b></div>` : ''}</div></a>`; }).join('')}</div></section>`;
 }
 
 // ------------------------------------------------------------------ Word Match

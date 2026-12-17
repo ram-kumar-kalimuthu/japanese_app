@@ -1,8 +1,8 @@
-import { alive, D, S, LINE, $, $$, esc, content, tts, stt, tokensHTML, playBtn, sample, shuffle, scoreSpeech, practice, save, addXP, lvPill, gTitle, review, bump, status, today, recallChance } from './core.js';
+import { alive, D, S, $, $$, esc, content, tts, stt, tokensHTML, playBtn, sample, shuffle, scoreSpeech, practice, save, addXP, lvPill, gTitle, review, bump, status, today, recallChance } from './core.js';
 import { particleRound, buildRound, chipsOf, blankQ, buildQ, runRound, hasBlank } from './games.js';
 import { startSet } from './study.js';
 import { sfx } from './sfx.js';
-import { burst, cap, stations, pointCleared } from './fun.js';
+import { burst, cap, stations, pointCleared, rin, moodOf } from './fun.js';
 
 const view = () => $('#view');
 // a story linked from another level still opens (ids are unique across levels)
@@ -61,7 +61,7 @@ export function viewGrammar(arg) {
   }
   const due = gramDue().length; const sts = stations(real ? lv : 5);
   const jump = sessionStorage.getItem('kl.st'); sessionStorage.removeItem('kl.st');
-  view().innerHTML = `<section class="band" style="--line:${LINE[real ? lv : 5]}"><div class="spread"><h1>Grammar · N${real ? lv : 5}</h1>
+  view().innerHTML = `<section class="band" style="--line:var(--l${real ? lv : 5})"><div class="spread"><h1>Grammar · N${real ? lv : 5}</h1>
     ${Object.keys(S.items).some(k => k.startsWith('g:')) ? `<a class="btn ${due ? 'go' : ''}" href="#grammar-review">${due ? `Grammar review · ${due} due` : 'Grammar review'}</a>` : ''}</div>${fallbackNote(real, lv, 'grammar lessons')}
     <p class="mute">${c.grammar.length} points on ${sts.length} stations. Read a point, then drill it; at 80% it is cleared, and it comes back in grammar review just before you would forget it.</p>
     <div class="stnlist">${sts.map(s => `<div class="stn${s.clear ? ' clear' : ''}" id="stn-${s.n}"><div class="stnhead"><span class="stndot">${s.clear ? '✓' : s.n}</span><div class="grow"><b>${esc(cap(s.name))}</b><div class="small mute">Station ${s.n} · ${s.done} of ${s.pts.length} cleared</div></div></div>
@@ -76,7 +76,7 @@ function drill(g, ex) {
     const iv = review('g:' + g.id, sc >= 1 ? 2 : sc >= 0.7 ? 1 : 0); bump('dr'); save();
     const own = content(g.lv).grammar; const next = own[own.findIndex(x => x.id === g.id) + 1];
     const cleared = pointCleared(g.id);
-    view().innerHTML = `<section class="band result"><h1 class="jp">${gTitle(g)}</h1><div class="big">${r} / ${n}</div>
+    view().innerHTML = `<section class="band result">${rin(sc >= 1 ? 'cheer' : cleared ? 'happy' : 'oops')}<h1 class="jp">${gTitle(g)}</h1><div class="big">${r} / ${n}</div>
       <p>${cleared ? (was ? 'Still cleared.' : 'Point cleared.') : 'Not cleared yet: 80% clears a point. Read the examples again, then retry.'}${iv > 0 ? ` It comes back in grammar review ${days(iv)}.` : ''}</p>
       <div class="row" style="justify-content:center">${cleared && next ? `<a class="btn go" href="#grammar-${next.id}">Next point: <span class="jp">${gTitle(next)}</span></a>` : ''}<a class="btn${cleared && next ? '' : ' go'}" href="${back}--drill" id="re">Drill again</a><a class="btn" href="${back}">Back to lesson</a></div></section>`;
     $('#re').onclick = e => { e.preventDefault(); drill(g, ex); };
@@ -120,7 +120,7 @@ function grammarReview(anyway) {
   }), () => {
     bump('gr'); save();
     const nx = Object.entries(S.items).filter(([k, r]) => k.startsWith('g:') && r.r).map(([, r]) => r.d - today()).filter(d => d > 0);
-    view().innerHTML = `<section class="band result"><h1>Grammar review</h1><div class="big">${firstRight} / ${firsts}</div><p>right first time${firstRight < firsts ? ', and every miss practised again' : ''}.${!anyway && nx.length ? ` Next review ${days(Math.min(...nx))}.` : ''}</p>
+    view().innerHTML = `<section class="band result">${rin(moodOf(firsts ? firstRight / firsts : 1))}<h1>Grammar review</h1><div class="big">${firstRight} / ${firsts}</div><p>right first time${firstRight < firsts ? ', and every miss practised again' : ''}.${!anyway && nx.length ? ` Next review ${days(Math.min(...nx))}.` : ''}</p>
       <div class="row" style="justify-content:center"><a class="btn go" href="#grammar">All grammar</a><a class="btn" href="#home">Home</a></div></section>`;
     if (firstRight === firsts) { burst(); sfx.depart(); } else sfx.chime();
   }, anyway ? 'Practice' : 'Review');
@@ -207,7 +207,7 @@ function quick() {
   const { c } = lvContent(); const pool = c.sentences; const list = sample(pool, 10); let i = 0, right = 0; const ok_ = alive();
   const ask = () => {
     if (!ok_()) return;
-    if (i >= list.length) { addXP(right * 2); save(); view().innerHTML = `<section class="band result"><h1>Quick listening</h1><div class="big">${right} / ${list.length}</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn go" id="re">Again</button><a class="btn" href="#listening">Dialogues</a></div></section>`; $('#re').onclick = quick; if (right >= 9) { burst(); sfx.depart(); } else sfx.chime(); return; }
+    if (i >= list.length) { addXP(right * 2); save(); view().innerHTML = `<section class="band result">${rin(moodOf(right / list.length))}<h1>Quick listening</h1><div class="big">${right} / ${list.length}</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn go" id="re">Again</button><a class="btn" href="#listening">Dialogues</a></div></section>`; $('#re').onclick = quick; if (right >= 9) { burst(); sfx.depart(); } else sfx.chime(); return; }
     const s = list[i]; const opts = shuffle([s, ...sample(pool.filter(x => x.id !== s.id && x.en !== s.en), 3)]);
     view().innerHTML = `<section class="band stage"><div class="progressline"><span>${i + 1} / ${list.length}</span><div class="meter"><i style="width:${i / list.length * 100}%"></i></div><span>${right} ✓</span></div>
       <button class="mic" id="play" aria-label="Play again"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/></svg></button><p class="mute">What did you hear?</p>
@@ -236,7 +236,7 @@ export function viewSpeaking(arg) {
   const ask = () => {
     if (i >= list.length) {
       const avg = Math.round(total / list.length * 100);
-      view().innerHTML = `<section class="band result"><h1>${story ? 'Shadowing done' : 'Speaking'}</h1><div class="big">${avg}%</div><p>average match over ${list.length} sentences</p><div class="row" style="justify-content:center">${story ? `<a class="btn go" href="${back}">Back to the story</a><button class="btn" id="re">Shadow again</button>` : '<button class="btn go" id="re">New set</button><a class="btn" href="#home">Home</a>'}</div></section>`;
+      view().innerHTML = `<section class="band result">${rin(moodOf(avg / 100))}<h1>${story ? 'Shadowing done' : 'Speaking'}</h1><div class="big">${avg}%</div><p>average match over ${list.length} sentences</p><div class="row" style="justify-content:center">${story ? `<a class="btn go" href="${back}">Back to the story</a><button class="btn" id="re">Shadow again</button>` : '<button class="btn go" id="re">New set</button><a class="btn" href="#home">Home</a>'}</div></section>`;
       $('#re').onclick = () => viewSpeaking(arg); if (avg >= 90) { burst(); sfx.depart(); } else sfx.chime(); return;
     }
     const s = list[i]; let stopper = null, listening = false; const opt = { alt: s.sp === 'B' };
@@ -290,7 +290,9 @@ const METHOD = [
   ['Train the ear for length', 'Sound Twins plays words that differ only by a long vowel or small っ, in different voices and speeds.',
     'Training with many voices helped Japanese listeners learn the English r/l contrast, and the gain carried over to new voices and lasted months (Lively et al. 1994). For hearing Japanese vowel length the evidence is weaker (Hirata et al. 2006 found gains only in slow speech), so treat it as a short warm-up.'],
   ['Games for coming back, not instead of studying', 'Daily ticket quests, station stamps and rail ranks reward doing the real practice. There is no leaderboard.',
-    'Across studies, gamification had small positive effects on learning (g = .49), motivation (.36) and behaviour (.25). A story frame helped behaviour most (Sailer & Homner 2020), which is why the rewards here hang on a rail journey.']];
+    'Across studies, gamification had small positive effects on learning (g = .49), motivation (.36) and behaviour (.25). A story frame helped behaviour most (Sailer & Homner 2020), which is why the rewards here hang on a rail journey.'],
+  ['A friendly face, kept out of the way', 'Rin, the little train, and the warm colours greet you on Home and after each session. The 3D railway on Home shows your real progress, and the study screens stay plain.',
+    'Across 33 groups of learners, faces on non-human figures and pleasant colours helped people remember (d = .39) and understand (.32) what they studied (Brom, Stárková & D\'Mello 2018). But interesting extras placed beside the material lowered learning across 58 studies (Sundararajan & Adesope 2020), so the decoration stays off the cards.']];
 export function viewMethod() {
   view().innerHTML = `<section class="band method"><a class="btn small" href="#learn">← Learn</a><h1 style="margin-top:14px">How Kotoba Line teaches</h1>
     <p class="lede">The honest summary first: no app makes Japanese fast. What the research does show is how to get more out of each minute. These are the methods this app uses, and what each one rests on.</p>
