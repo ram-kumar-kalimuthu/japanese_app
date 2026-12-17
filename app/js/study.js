@@ -1,6 +1,6 @@
 import { alive, D, S, $, $$, esc, wordsAt, kanjiAt, status, queue, review, practice, predict, tts, speakWord, wordHTML, tokensHTML, lvPill, playBtn, toast, sample, shuffle, gloss, distractors, hasKanji, kata2hira, rec, save, addXP, clean, todayStats, isDue } from './core.js';
 import { sfx } from './sfx.js';
-import { burst } from './fun.js';
+import { burst, rin, moodOf } from './fun.js';
 
 const view = () => $('#view');
 
@@ -73,7 +73,7 @@ function kanaQuiz(mode, pool) {
   let i = 0, right = 0; const ok_ = alive();
   const next = () => {
     if (!ok_()) return;
-    if (i >= qs.length) { view().innerHTML = `<section class="band result"><h1>Kana quiz done</h1><div class="big">${right} / ${qs.length}</div><div class="row" style="justify-content:center;margin-top:16px"><a class="btn go" href="#kana${mode === 'kata' ? '-kata' : ''}">Back to chart</a></div></section>`; return; }
+    if (i >= qs.length) { view().innerHTML = `<section class="band result">${rin(moodOf(right / qs.length))}<h1>Kana quiz done</h1><div class="big">${right} / ${qs.length}</div><div class="row" style="justify-content:center;margin-top:16px"><a class="btn go" href="#kana${mode === 'kata' ? '-kata' : ''}">Back to chart</a></div></section>`; return; }
     const q = qs[i]; const opts = shuffle([q, ...sample(items.filter(x => x.r !== q.r), 3)]);
     view().innerHTML = `<section class="band stage"><div class="progressline"><span>${i + 1} / ${qs.length}</span><div class="meter"><i style="width:${i / qs.length * 100}%"></i></div><span>${right} ✓</span></div>
       <div class="card" style="cursor:default"><div class="face">${esc(conv(q.k))}</div></div>
@@ -113,7 +113,7 @@ export function viewCards(arg) {
     <div class="seg">${tab(base, dir === 'jp', '日本語 → EN')}${tab(base + '-en', dir === 'en', 'EN → 日本語')}${deck !== 'kanji' ? tab(base + '-type', dir === 'type', 'Type it') : ''}</div></div></div>`;
   const finish = () => {
     const xp = todayStats().xp - xp0, mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
-    view().innerHTML = `<section class="band">${head}<div class="result panel" style="margin-top:16px"><h2>${total ? 'Session complete' : 'Nothing due right now'}</h2>
+    view().innerHTML = `<section class="band">${head}<div class="result panel" style="margin-top:16px">${rin(total && done ? moodOf(Math.max(0.5, (done - again) / done)) : 'happy')}<h2>${total ? 'Session complete' : 'Nothing due right now'}</h2>
       ${total ? `<div class="big">${done}</div><p>cards in ${mins} min · ${done ? Math.round((done - again) / done * 100) : 0}% remembered first time · +${xp} XP</p>` : `<p>You have no reviews due and today's ${S.settings.newPerDay} new ${deck === 'kanji' ? 'kanji' : 'words'} are done. Raise the daily limit in Progress, or keep the words fresh with a game.</p>`}
       <div class="row" style="justify-content:center"><a class="btn go" href="#games">Play a game</a><a class="btn" href="#home">Home</a></div></div></section>`;
     if (done) { sfx.depart(); if (done >= 10) burst(); }

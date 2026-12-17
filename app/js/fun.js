@@ -7,6 +7,9 @@ export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
 // ------------------------------------------------------------------ stations
 // A grammar point is cleared by a drill run at 80% or better (or a long record at that rate in games).
+// Rin, the mascot (rendered by tools/render_assets.mjs): cheer for a great result, happy, or oops for a rough one.
+export const rin = mood => `<img class="rin ${mood}" src="img/rin-${mood}.png" alt="" width="148" height="148">`;
+export const moodOf = f => f >= 0.8 ? 'cheer' : f >= 0.5 ? 'happy' : 'oops';
 export const pointCleared = gid => { const g = S.gram[gid]; return !!g && ((g.best || 0) >= 0.8 || (g.n >= 4 && g.c / g.n >= 0.8)); };
 export function stations(lv) {
   const c = content(lv); if (!c) return [];
@@ -114,7 +117,7 @@ export function stampSVG(st, locked) {
 }
 
 // ------------------------------------------------------------------ celebrations (never block the page underneath)
-const COLS = ['#e8452c', '#1f9a5c', '#2667d8', '#8b46d1', '#ffc93c'];
+const COLS = [...Object.values(LINE), '#ffc43a'];
 function confetti(n = 22) {
   let s = Date.now() % 2147483647 || 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   return `<div class="confetti" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="left:${(r() * 100).toFixed(1)}%;background:${COLS[i % COLS.length]};--dx:${Math.round(r() * 160 - 80)}px;--rot:${Math.round(r() * 720 - 360)}deg;animation-delay:${(r() * 0.25).toFixed(2)}s;${i % 3 ? '' : 'border-radius:50%;'}"></i>`).join('')}</div>`;
