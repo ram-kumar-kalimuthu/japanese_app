@@ -8,8 +8,13 @@ function ac() {
   return ctx;
 }
 const on = () => S.settings.sound !== false;
+// Pixel Quest plays every effect on square waves (chiptune), a little quieter because square waves sound louder.
+const chip = () => document.documentElement.dataset.skin === 'pixel';
+// Right and wrong answers are also announced to the page (Manga draws an ink burst), sound on or off.
+const told = ok => document.dispatchEvent(new CustomEvent('kl:answer', { detail: { ok } }));
 function tone(freq, at, dur, { type = 'sine', vol = 0.16, slide = 0 } = {}) {
   const c = ac(); if (!c) return;
+  if (chip()) { type = 'square'; vol *= 0.45; }
   const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t);
   if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
@@ -27,8 +32,8 @@ function noise(at, dur, vol = 0.25, hp = 900) {
 // A short original melody in the spirit of a station departure chime.
 const DEPART = [[659.25, 0], [783.99, 0.13], [1046.5, 0.26], [987.77, 0.39], [783.99, 0.52], [880, 0.65], [1046.5, 0.82]];
 export const sfx = {
-  ok() { if (!on()) return; tone(880, 0, 0.12, { type: 'triangle' }); tone(1318.5, 0.08, 0.22, { type: 'triangle' }); },
-  bad() { if (!on()) return; tone(220, 0, 0.24, { type: 'square', vol: 0.05, slide: 0.75 }); },
+  ok(ui) { if (ui !== 'ui') told(true); if (!on()) return; tone(880, 0, 0.12, { type: 'triangle' }); tone(1318.5, 0.08, 0.22, { type: 'triangle' }); },
+  bad() { told(false); if (!on()) return; tone(220, 0, 0.24, { type: 'square', vol: 0.05, slide: 0.75 }); },
   tap() { if (!on()) return; tone(740, 0, 0.05, { vol: 0.07 }); },
   flip() { if (!on()) return; noise(0, 0.08, 0.12, 2400); },
   combo(n) { if (!on()) return; tone(660 * 2 ** (Math.min(n, 10) / 12), 0, 0.1, { type: 'triangle', vol: 0.12 }); },

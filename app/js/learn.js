@@ -291,7 +291,7 @@ const METHOD = [
     'Training with many voices helped Japanese listeners learn the English r/l contrast, and the gain carried over to new voices and lasted months (Lively et al. 1994). For hearing Japanese vowel length the evidence is weaker (Hirata et al. 2006 found gains only in slow speech), so treat it as a short warm-up.'],
   ['Games for coming back, not instead of studying', 'Daily ticket quests, station stamps and rail ranks reward doing the real practice. There is no leaderboard.',
     'Across studies, gamification had small positive effects on learning (g = .49), motivation (.36) and behaviour (.25). A story frame helped behaviour most (Sailer & Homner 2020), which is why the rewards here hang on a rail journey.'],
-  ['A friendly face, kept out of the way', 'Rin, the little train, and the warm colours greet you on Home and after each session. The 3D railway on Home shows your real progress, and the study screens stay plain.',
+  ['A friendly face, kept out of the way', 'Rin, the little train, greets you on Home and after each session, and the default design uses warm colours. Home\'s railway map shows your real progress in every design, and the study screens stay plain.',
     'Across 33 groups of learners, faces on non-human figures and pleasant colours helped people remember (d = .39) and understand (.32) what they studied (Brom, Stárková & D\'Mello 2018). But interesting extras placed beside the material lowered learning across 58 studies (Sundararajan & Adesope 2020), so the decoration stays off the cards.']];
 export function viewMethod() {
   view().innerHTML = `<section class="band method"><a class="btn small" href="#learn">← Learn</a><h1 style="margin-top:14px">How Kotoba Line teaches</h1>
