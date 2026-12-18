@@ -1,0 +1,117 @@
+/* PAPER CRAFT cut paper on a desk, layered on app.css (only under html[data-skin=paper])
+   PICTURE Home is a cut-paper landscape: three layers of hills, each casting its own shadow, a sun and clouds, the line as a
+     stitched paper strip with a flag at every station; the hills drift with the pointer
+   SURFACES grained paper cards with soft layered shadows, washi tape on the day's card and the sign, tiles laid a little askew,
+     buttons that lift when you point and press flat when you tap
+   CHARACTER Rin as a paper sticker who leaves a note on result screens
+   COLOUR pale sage desk, white paper, origami colours for the lines; night is dark teal card with a paper moon
+   TYPE Klee One (handwritten textbook strokes: kana and kanji keep the shapes you would write) for titles and everything you
+     study; Zen Kaku Gothic New for running text · MOTION each new screen is laid down like a sheet of paper */
+[data-skin=paper]{--bg:light-dark(#e6ebe4,#1b2827);--card:light-dark(#fffdf8,#263635);--ink:light-dark(#2f3a36,#f1ece0);--mute:light-dark(#646f69,#b3bcb5);--edge:light-dark(#d6dbd0,#3a4b49);
+  --sun:#f2b632;--ok:#3a9868;--bad:#d4503c;--soft:color-mix(in srgb,var(--line) 11%,var(--card));--lineink:color-mix(in srgb,var(--line) 80%,var(--ink));
+  --psun:light-dark(#f6c344,#efe4c4);--pcloud:light-dark(#fffdf8,#3a4c4b);--phill1:light-dark(#bfdbb0,#2b4440);--phill2:light-dark(#93c590,#2a5247);--phill3:light-dark(#63a984,#276650);
+  --pcard:light-dark(#fffdf8,#324847);--pshade:light-dark(rgba(70,55,30,.17),rgba(0,0,0,.34));--pstick:light-dark(#8a6a4c,#c9a57a);--pstitch:light-dark(#b9a68d,#8fa199);
+  --disp:"Klee One","Zen Kaku Gothic New",sans-serif;--tape:var(--sun);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 .22 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --lift:0 1px 0 rgba(0,0,0,.04),0 2px 3px -1px light-dark(rgba(70,55,30,.22),rgba(0,0,0,.45)),0 12px 22px -14px light-dark(rgba(70,55,30,.4),rgba(0,0,0,.7));
+  --lifthi:0 1px 0 rgba(0,0,0,.04),0 4px 6px -2px light-dark(rgba(70,55,30,.22),rgba(0,0,0,.45)),0 20px 28px -14px light-dark(rgba(70,55,30,.45),rgba(0,0,0,.75))}
+[data-skin=paper] body{background:var(--grain) var(--bg)}
+[data-skin=paper] :is(h1,h2,h3,.tile b,.gamecard b,.methodlink b,.rankchip b,.tk-head b,.trybox b,.stnhead b,.stampset summary,.verdict,.xpline,.hud,.result .big,.today .big,.stat b,.sign-name,.brand,.eyebrow){font-family:var(--disp);font-weight:600;letter-spacing:0}
+[data-skin=paper] :is(.card .face,.opt.jp,.tilebtn.jp,.chip,.kana,.kcell,.answer .jpw,.list .jpw,.pop .jpw,.opts.twins .tw){font-family:var(--disp);font-weight:600}
+[data-skin=paper] .sent,[data-skin=paper] .jp{font-family:var(--disp);font-weight:600}
+[data-skin=paper] ruby rt{font-family:var(--disp)}
+
+/* frame */
+[data-skin=paper] .top{background:var(--grain) var(--bg);border-bottom:0;box-shadow:0 8px 14px -12px light-dark(rgba(70,55,30,.5),rgba(0,0,0,.8))}
+[data-skin=paper] .seal{background:var(--line);box-shadow:0 0 0 3px var(--card),0 2px 5px 1px rgba(60,45,25,.3);font-family:var(--disp)}
+[data-skin=paper] .levels{background:color-mix(in srgb,var(--ink) 7%,var(--bg));border-radius:6px}
+[data-skin=paper] .levels button{border-radius:4px;font-family:var(--disp)}
+[data-skin=paper] .levels button[aria-pressed=true]{background:var(--grain) var(--c);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000),0 4px 8px -4px rgba(60,45,25,.5)}
+[data-skin=paper] .tabs{background:var(--grain) var(--card);border-top:0;box-shadow:0 -1px 0 rgba(0,0,0,.04),0 -8px 16px -12px light-dark(rgba(70,55,30,.5),rgba(0,0,0,.8))}
+[data-skin=paper] .tabs a{border-radius:4px}
+[data-skin=paper] .tabs a[aria-current=page]{background:var(--soft);box-shadow:inset 0 3px 0 var(--line)}
+@media(min-width:900px){[data-skin=paper] .tabs{background:none;box-shadow:none}}
+
+/* paper surfaces */
+[data-skin=paper] :is(.panel,.list,.stat div,.covbox,.steps li,.ticket,.pop,.stampcell,.cel-card,.card,.tile,.gamecard,.sign,.rankchip,.methodlink){border:0;border-radius:3px;background:var(--grain) var(--card);box-shadow:var(--lift)}
+[data-skin=paper] .card{border-radius:4px}
+[data-skin=paper] .list>*{border-bottom:1px dashed var(--edge)}
+[data-skin=paper] :is(.whybox,.note){border-left:0;border-radius:3px;background:var(--grain) var(--soft);box-shadow:inset 4px 0 0 var(--line)}
+[data-skin=paper] .trybox{border:2px dashed color-mix(in srgb,var(--line) 50%,var(--edge));border-radius:4px}
+[data-skin=paper] .tiles .tile:nth-child(3n+1),[data-skin=paper] .grid.games .gamecard:nth-child(3n+1){rotate:-.7deg}
+[data-skin=paper] .tiles .tile:nth-child(3n+2),[data-skin=paper] .grid.games .gamecard:nth-child(3n+2){rotate:.6deg}
+[data-skin=paper] :is(.tile,.gamecard,.rankchip,.methodlink,.sign){transition:rotate .2s,translate .2s cubic-bezier(.3,1.4,.6,1),box-shadow .2s}
+@media(hover:hover) and (pointer:fine){[data-skin=paper] :is(.tile,.gamecard,.rankchip,.methodlink,.sign):hover{rotate:0deg;translate:0 -3px;box-shadow:var(--lifthi);transform:none}}
+[data-skin=paper] :is(.tile,.gamecard,.rankchip,.methodlink,.sign):active{translate:0 1px;box-shadow:0 1px 2px rgba(60,45,25,.25)}
+[data-skin=paper] .tile .ic{flex:none;width:66px;height:66px;margin:-8px -2px}
+[data-skin=paper] .gamecard .gico{flex:none;width:100px;height:100px;margin:-10px -6px -10px -10px}
+@media(max-width:600px){[data-skin=paper] .tile{align-items:center;text-align:center}}
+
+/* controls: paper that lifts when you point and presses flat when you tap */
+[data-skin=paper] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn){border:0;border-radius:4px;background:var(--grain) var(--card);box-shadow:0 1px 0 rgba(0,0,0,.04),0 2px 0 light-dark(#dcd5c5,#162120),0 6px 10px -7px rgba(60,45,25,.5);transition:translate .15s cubic-bezier(.3,1.4,.6,1),box-shadow .15s}
+@media(hover:hover) and (pointer:fine){[data-skin=paper] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn):hover:not(:disabled){translate:0 -2px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 3px 0 light-dark(#dcd5c5,#162120),0 10px 14px -8px rgba(60,45,25,.55)}}
+[data-skin=paper] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn):active:not(:disabled){translate:0 2px;box-shadow:0 0 0 rgba(0,0,0,0),0 1px 0 light-dark(#dcd5c5,#162120)}
+[data-skin=paper] .btn.go{background:var(--grain) var(--line);color:#fff;box-shadow:0 2px 0 color-mix(in srgb,var(--line) 62%,#000),0 8px 14px -8px rgba(60,45,25,.6)}
+[data-skin=paper] .btn.go:hover{filter:none}
+[data-skin=paper] .btn:disabled{box-shadow:none;opacity:.5}
+[data-skin=paper] .opt.right{background:var(--grain) var(--ok);color:#fff}
+[data-skin=paper] .opt.wrong{background:var(--grain) color-mix(in srgb,var(--bad) 16%,var(--card));box-shadow:inset 0 0 0 2px var(--bad)}
+[data-skin=paper] .opt .gl{color:inherit;opacity:.85}
+[data-skin=paper] .tilebtn.sel{background:var(--grain) var(--soft);translate:0 -3px;box-shadow:inset 0 0 0 2px var(--line),0 10px 14px -8px rgba(60,45,25,.55)}
+[data-skin=paper] .tilebtn.no,[data-skin=paper] .chip.no{box-shadow:inset 0 0 0 2px var(--bad)}
+[data-skin=paper] .grades .g0{color:var(--bad)}[data-skin=paper] .grades .g2{color:var(--ok)}
+[data-skin=paper] .chips.slot{border:2px dashed var(--edge)}
+[data-skin=paper] .seg{background:color-mix(in srgb,var(--ink) 7%,var(--bg));border-radius:6px}
+[data-skin=paper] .seg button[aria-pressed=true]{background:var(--grain) var(--card);box-shadow:0 2px 4px -1px rgba(60,45,25,.35)}
+[data-skin=paper] :is(input[type=search],input[type=text],select,textarea,.typein input){border:0;border-radius:3px;background:var(--grain) var(--card);box-shadow:inset 0 1px 3px light-dark(rgba(70,55,30,.25),rgba(0,0,0,.5)),inset 0 -1px 0 var(--edge)}
+[data-skin=paper] :is(input,.typein input,select,textarea):focus{outline:0;box-shadow:inset 0 1px 3px rgba(70,55,30,.25),inset 0 0 0 2px var(--line)}
+[data-skin=paper] .meter{height:12px;border-radius:2px;background:color-mix(in srgb,var(--ink) 9%,var(--card));box-shadow:inset 0 1px 2px rgba(0,0,0,.14)}
+[data-skin=paper] .meter i{border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.7) 55%,transparent 0) 0 50%/9px 1.5px repeat-x,var(--line)}
+[data-skin=paper] .pill{border-radius:3px}
+[data-skin=paper] .rankchip svg{border-radius:50%;background:var(--line);fill:#fff;box-shadow:0 0 0 2px var(--card),0 2px 4px rgba(60,45,25,.3)}
+[data-skin=paper] .stndot{box-shadow:0 2px 4px -1px rgba(60,45,25,.4)}
+
+/* home: the cut-paper landscape, washi tape, a folded corner */
+[data-skin=paper] .route[data-style=paper]{border-radius:4px;background:linear-gradient(light-dark(#cbe4ee,#16262f),light-dark(#eef6f1,#24393c) 70%);box-shadow:var(--lift)}
+[data-skin=paper] .route .px{transition:transform .3s ease-out}
+[data-skin=paper] .route .stop:focus-visible circle{stroke:var(--sun)}
+[data-skin=paper] :is(.today,.sign,.rankcard){position:relative}
+[data-skin=paper] :is(.today,.sign,.rankcard)::before{content:"";position:absolute;z-index:2;top:-10px;left:calc(50% - 46px);width:92px;height:24px;rotate:-3deg;background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 5px,transparent 5px 10px),color-mix(in srgb,var(--tape) 72%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.08);pointer-events:none}
+[data-skin=paper] .sign{overflow:visible;margin-top:20px}
+[data-skin=paper] .sign::before{--tape:var(--line);left:18px;rotate:-6deg;width:70px}
+[data-skin=paper] .sign::after{content:"";position:absolute;top:0;right:0;width:24px;height:24px;border-radius:0 3px 0 0;background:linear-gradient(225deg,var(--bg) 50%,light-dark(#e9e3d6,#1d2b2a) 50%);box-shadow:-2px 2px 3px -1px rgba(60,45,25,.25)}
+[data-skin=paper] .sign-top{padding-right:36px}
+[data-skin=paper] .sign-bar{border-radius:0 0 3px 3px;background:var(--grain) var(--line)}
+[data-skin=paper] .today{border-radius:3px;background:var(--grain) var(--line);box-shadow:var(--lift)}
+[data-skin=paper] .today h2{padding-right:92px}
+[data-skin=paper] .today .peek{position:absolute;right:6px;top:2px;width:98px;height:98px;rotate:6deg;pointer-events:none}
+[data-skin=paper] .today .btn.go{background:var(--grain) var(--card);color:var(--lineink);box-shadow:0 2px 0 rgba(0,0,0,.18),0 8px 14px -8px rgba(40,30,15,.6)}
+[data-skin=paper] .today .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+[data-skin=paper] .today .meter{background:rgba(0,0,0,.16)}
+[data-skin=paper] .today .meter i{background:linear-gradient(90deg,rgba(255,255,255,.7) 55%,transparent 0) 0 50%/9px 1.5px repeat-x,var(--sun)}
+[data-skin=paper] .ticket::before,[data-skin=paper] .ticket::after{border:0;background:var(--grain) var(--bg);box-shadow:inset 0 1px 3px rgba(60,45,25,.3)}
+[data-skin=paper] .tk-head{border-bottom:2px dashed var(--edge)}
+[data-skin=paper] .rankcard{border-radius:3px;background:var(--grain) var(--line);box-shadow:var(--lift)}
+[data-skin=paper] .rankcard b{font-family:var(--disp);font-weight:600}
+[data-skin=paper] .ranks li{border-radius:3px}
+
+/* Rin's note on result screens */
+[data-skin=paper] .rin{display:block;width:clamp(128px,30vw,158px);height:auto;margin:0 auto;animation:pdrop .5s cubic-bezier(.3,1.4,.6,1) both}
+[data-skin=paper] .loading .rin{animation:pbob 1.6s ease-in-out infinite}
+[data-skin=paper] .say{display:block;position:relative;width:max-content;max-width:min(88%,340px);margin:12px auto 20px;padding:16px 22px 12px;background:var(--grain) light-dark(#fff1a8,#5c532f);color:var(--ink);rotate:-2deg;box-shadow:0 2px 3px rgba(0,0,0,.12),0 14px 18px -14px rgba(60,45,25,.6);text-align:center;animation:pdrop .5s .15s cubic-bezier(.3,1.4,.6,1) both}
+[data-skin=paper] .say::before{content:"";position:absolute;top:-10px;left:calc(50% - 32px);width:64px;height:20px;rotate:3deg;background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 5px,transparent 5px 10px),color-mix(in srgb,var(--line) 60%,transparent)}
+[data-skin=paper] .say .jp{display:block;font-size:24px;line-height:1.3}
+[data-skin=paper] .say .en{display:block;font-size:14px;color:var(--mute)}
+[data-skin=paper] .result .big{font-family:var(--disp);font-weight:600;color:var(--lineink)}
+@keyframes pdrop{0%{transform:translateY(-16px) rotate(-5deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pbob{50%{transform:translateY(-6px) rotate(2deg)}}
+
+/* celebrations */
+[data-skin=paper] .cel-card{border:0;background:var(--grain) var(--card);box-shadow:var(--lifthi)}
+[data-skin=paper] .cel-card b{font-family:var(--disp);font-weight:600}
+
+/* between screens: the new page is laid down on top like a sheet of paper */
+[data-skin=paper]::view-transition-old(root){animation:pout .22s ease-in both}
+[data-skin=paper]::view-transition-new(root){animation:pin .32s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pout{to{transform:translateY(-8px) scale(.99);opacity:0}}
+@keyframes pin{from{transform:translateY(26px) rotate(.8deg);opacity:0}to{transform:none;opacity:1}}

@@ -18,10 +18,16 @@ function roundRect(w, h, r) {
   s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
 }
 // A pillowy box w × h × d (x, y, z) with rounded edges of radius r, centred on the origin.
+// Bevelled extrusion is the slowest thing to build, so each size is built once and shared (every station's platform and roof).
+const RBOX = new Map();
 export function rbox(w, h, d, r, material) {
   r = Math.min(r, w / 2 - 0.002, h / 2 - 0.002, d / 2 - 0.002);
-  const g = new THREE.ExtrudeGeometry(roundRect(w - 2 * r, h - 2 * r, r * 0.5), { depth: Math.max(0.001, d - 2 * r), bevelEnabled: true, bevelSize: r, bevelThickness: r, bevelSegments: 5, curveSegments: 10 });
-  g.translate(0, 0, -(d - 2 * r) / 2); g.computeVertexNormals();
+  const key = [w, h, d, r].join();
+  let g = RBOX.get(key);
+  if (!g) {
+    g = new THREE.ExtrudeGeometry(roundRect(w - 2 * r, h - 2 * r, r * 0.5), { depth: Math.max(0.001, d - 2 * r), bevelEnabled: true, bevelSize: r, bevelThickness: r, bevelSegments: 5, curveSegments: 10 });
+    g.translate(0, 0, -(d - 2 * r) / 2); g.computeVertexNormals(); RBOX.set(key, g);
+  }
   const m = new THREE.Mesh(g, material); m.castShadow = m.receiveShadow = true; return m;
 }
 const mesh = (geo, material, shadow = true) => { const m = new THREE.Mesh(geo, material); m.castShadow = m.receiveShadow = shadow; return m; };
@@ -170,8 +176,8 @@ export const ICON_MODELS = {
     return g;
   }
 };
-// Render models to transparent PNG data URLs: one renderer, soft studio light, a contact shadow under each.
-export async function renderStills(list, size = 256) {
+// Render models to transparent image data URLs (WebP unless told otherwise): one renderer, soft studio light, a contact shadow under each.
+export async function renderStills(list, size = 256, type = 'image/webp', quality = 0.9) {
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1); r.setSize(size, size); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const out = {};
@@ -186,7 +192,7 @@ export async function renderStills(list, size = 256) {
     const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100); const dir = new THREE.Vector3(...view).normalize();
     const radius = sz.length() / 2; const dist = radius * pad / Math.sin(THREE.MathUtils.degToRad(14));
     cam.position.copy(c).addScaledVector(dir, dist); cam.lookAt(c); key.target.position.copy(c); scene.add(key.target);
-    r.render(scene, cam); out[name] = r.domElement.toDataURL('image/png');
+    r.render(scene, cam); out[name] = r.domElement.toDataURL(type, quality);
     scene.traverse(o => { o.geometry?.dispose(); if (o.material) [].concat(o.material).forEach(m => { m.map?.dispose(); m.dispose(); }); });
   }
   r.dispose(); r.forceContextLoss?.();
@@ -194,21 +200,28 @@ export async function renderStills(list, size = 256) {
 }
 
 // ------------------------------------------------------------------ Home: the level's line as a toy island railway
-// opts: { stations: [{n, clear}], at (index of the next station, -1 when all are cleared), line (a CSS colour), night, onStation(n) }
+// opts: { stations: [{n, clear}], at (index of the next station, -1 when all are cleared), line (a CSS colour), night, onStation(n),
+//         pixel (draw at a third of the resolution with hard shadows and flat facets, scaled up crisp by CSS) }
+// Smoothness: shaders compile off the main thread where the browser allows (compileAsync), the canvas fades in once its first
+// frame is drawn, the picture runs at most 1.5 device pixels per CSS pixel on phones, and the loop sleeps 9 s after the last touch.
 export function mountDiorama(el, opts) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, pixel = !!opts.pixel;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); }
+  try { renderer = new THREE.WebGLRenderer({ antialias: !pixel, alpha: true, powerPreference: 'low-power' }); }
   catch (e) { return null; }
   const W = WORLD, night = !!opts.night;
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const cv = renderer.domElement; cv.className = 'world3d'; cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv);
+  renderer.setPixelRatio(pixel ? 0.34 : Math.min(innerWidth < 700 ? 1.5 : 2, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = pixel ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
+  const cv = renderer.domElement; cv.className = 'world3d' + (pixel ? ' px' : ''); cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv);
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
-  let scene = null, world = null, rows = 0, raf = 0, visible = true, t0 = performance.now(), hover = null;
+  let scene = null, world = null, rows = 0, raf = 0, visible = true, t0 = performance.now(), hover = null, ready = false, gone = false, idleAt = 0;
   const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
 
-  function build() {
+  // The scene is built in three slices with a pause between them, so a tap is never kept waiting for the whole build.
+  let buildGen = 0;
+  const pause = () => new Promise(r => setTimeout(r, 0));
+  async function build() {
+    const my = ++buildGen, stale = () => gone || my !== buildGen; ready = false;
     if (scene) dispose(scene);
     const aspect = el.clientWidth / Math.max(1, el.clientHeight); const N = opts.stations.length;
     rows = N > 6 && aspect < 2.4 ? 2 : 1;
@@ -254,7 +267,11 @@ export function mountDiorama(el, opts) {
     const nS = Math.floor(len / 0.3), sl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 0.1), mat(W.trunk, { roughness: 0.9 }), nS); const dm = new THREE.Object3D();
     for (let i = 0; i < nS; i++) { const u = (i + 0.5) / nS, p = curve.getPointAt(u), t = curve.getTangentAt(u); dm.position.set(p.x, 0.035, p.z); dm.rotation.set(0, Math.atan2(t.x, t.z), 0); dm.updateMatrix(); sl.setMatrixAt(i, dm.matrix); }
     sl.receiveShadow = true; scene.add(sl);
-    // stations: platform, roof on posts, lamp; roof colour tells cleared / next / ahead
+    await pause(); if (stale()) return;
+    // stations: platform, roof on posts, lamp; roof colour tells cleared / next / ahead. Repeated parts share geometry and materials.
+    const postG = new THREE.CylinderGeometry(0.035, 0.035, 0.62, 8), lampG = new THREE.CylinderGeometry(0.022, 0.03, 0.95, 8), bulbG = new THREE.SphereGeometry(0.06, 12, 10);
+    const platM = mat(W.plat), postM = mat(W.post), roofM = new Map(), roofMat = c => roofM.get(c) || roofM.set(c, mat(c, { roughness: 0.45 })).get(c);
+    const bulbOn = mat('#fff3d6', { emissive: '#ffc466', emissiveIntensity: 1.6 }), bulbOff = mat('#fff3d6');
     const label = (s, i) => {
       const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const next = i === opts.at;
       x.beginPath(); x.arc(64, 64, 54, 0, Math.PI * 2); x.fillStyle = s.clear ? opts.line : '#ffffff'; x.fill(); x.lineWidth = 12; x.strokeStyle = s.clear || next ? opts.line : '#d8ccd6'; x.stroke();
@@ -266,10 +283,10 @@ export function mountDiorama(el, opts) {
       if (nz > 0) { nx = -nx; nz = -nz; } // platforms behind the track, so the train stays in view
       const g = new THREE.Group(); g.position.set(p.x + nx * 0.62, 0, p.z + nz * 0.62); g.rotation.y = Math.atan2(t.x, t.z) + Math.PI / 2; g.userData.n = s.n;
       const next = i === opts.at, roofC = s.clear ? opts.line : next ? CANDY.sun : W.roof;
-      const plat = rbox(1.05, 0.2, 0.55, 0.07, mat(W.plat)); plat.position.y = 0.1; g.add(plat);
-      for (const x of [-0.38, 0.38]) { const post = mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.62, 8), mat(W.post)); post.position.set(x, 0.5, -0.12); g.add(post); }
-      const roof = rbox(1.2, 0.11, 0.72, 0.05, mat(roofC, { roughness: 0.45 })); roof.position.set(0, 0.84, -0.04); roof.rotation.x = 0.12; g.add(roof);
-      const lampOn = night && (s.clear || next); const bulb = mesh(new THREE.SphereGeometry(0.06, 12, 10), mat('#fff3d6', { emissive: lampOn ? '#ffc466' : '#000000', emissiveIntensity: lampOn ? 1.6 : 0 }), false); bulb.position.set(0.68, 0.98, 0.1); g.add(bulb); const lp = mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.95, 8), mat(W.post)); lp.position.set(0.68, 0.48, 0.1); g.add(lp);
+      const plat = rbox(1.05, 0.2, 0.55, 0.07, platM); plat.position.y = 0.1; g.add(plat);
+      for (const x of [-0.38, 0.38]) { const post = mesh(postG, postM); post.position.set(x, 0.5, -0.12); g.add(post); }
+      const roof = rbox(1.2, 0.11, 0.72, 0.05, roofMat(roofC)); roof.position.set(0, 0.84, -0.04); roof.rotation.x = 0.12; g.add(roof);
+      const lampOn = night && (s.clear || next); const bulb = mesh(bulbG, lampOn ? bulbOn : bulbOff, false); bulb.position.set(0.68, 0.98, 0.1); g.add(bulb); const lp = mesh(lampG, postM); lp.position.set(0.68, 0.48, 0.1); g.add(lp);
       if (lampOn) { const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: '#ffc56b', blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); gl.scale.setScalar(1.1); gl.position.copy(bulb.position); g.add(gl); }
       const lb = label(s, i); lb.position.set(0, 1.42, -0.04); g.add(lb);
       scene.add(g); world.stations.push(g);
@@ -279,16 +296,18 @@ export function mountDiorama(el, opts) {
         if (night) { const pl = new THREE.PointLight('#ffcf70', 5, 4.5, 1.6); pl.position.set(g.position.x, 1.3, g.position.z + 0.4); scene.add(pl); }
       }
     });
-    // trees, kept off the track and the platforms
+    await pause(); if (stale()) return;
+    // trees, kept off the track (checked against every third track point) and the platforms
     let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const nT = innerWidth < 700 ? 16 : 26, trees = [];
+    const nT = innerWidth < 700 ? 16 : 26, trees = [], S3 = S.filter((p, i) => i % 3 === 0);
+    const trunkG = new THREE.CylinderGeometry(0.05, 0.07, 0.34, 8), crownG = new THREE.SphereGeometry(0.32, 18, 14), trunkM = mat(W.trunk, { roughness: 0.9 }), crownM = W.tree.map(c => mat(c, { roughness: 0.75 }));
     for (let k = 0; k < 600 && trees.length < nT; k++) {
       const x = (rnd() * 2 - 1) * (hx - 0.5), z = cz + (rnd() * 2 - 1) * (hz - 0.5), q = new THREE.Vector3(x, 0, z);
-      if (S.some(p => { const dx = q.x - p.x, dz = q.z - p.z; return dx * dx + (dz > 0 ? dz * 0.5 : dz) ** 2 < 0.85 * 0.85; }) || world.stations.some(g => g.position.distanceToSquared(q) < 1.1 * 1.1) || trees.some(t => t.distanceToSquared(q) < 0.75 * 0.75)) continue;
+      if (S3.some(p => { const dx = q.x - p.x, dz = q.z - p.z; return dx * dx + (dz > 0 ? dz * 0.5 : dz) ** 2 < 0.85 * 0.85; }) || world.stations.some(g => g.position.distanceToSquared(q) < 1.1 * 1.1) || trees.some(t => t.distanceToSquared(q) < 0.75 * 0.75)) continue;
       trees.push(q);
-      const tr = new THREE.Group(), s = 0.75 + rnd() * 0.5, col = W.tree[Math.floor(rnd() * W.tree.length)];
-      const trunk = mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.34, 8), mat(W.trunk, { roughness: 0.9 })); trunk.position.y = 0.17; tr.add(trunk);
-      const crown = mesh(new THREE.SphereGeometry(0.32, 18, 14), mat(col, { roughness: 0.75 })); crown.position.y = 0.6; crown.scale.y = 1.12; tr.add(crown);
+      const tr = new THREE.Group(), s = 0.75 + rnd() * 0.5, col = crownM[Math.floor(rnd() * W.tree.length)];
+      const trunk = mesh(trunkG, trunkM); trunk.position.y = 0.17; tr.add(trunk);
+      const crown = mesh(crownG, col); crown.position.y = 0.6; crown.scale.y = 1.12; tr.add(crown);
       tr.position.copy(q); tr.scale.setScalar(s); tr.rotation.y = rnd() * 6.28; scene.add(tr);
     }
     // mountains behind, two depth layers, and clouds
@@ -296,9 +315,10 @@ export function mountDiorama(el, opts) {
       const m = mesh(new THREE.ConeGeometry(r, h, 8), mat(W.mount[i], { roughness: 0.9, flatShading: true }), false); m.position.set(x, h / 2 - 0.9, cz - hz - 1.2 - i * 0.6);
       const capH = h * 0.32, cap = mesh(new THREE.ConeGeometry(r * capH / h * 1.03, capH, 8), mat(W.snow, { roughness: 0.6, flatShading: true }), false); cap.position.y = h / 2 - capH / 2 + 0.01; m.add(cap); scene.add(m);
     });
+    const cm = mat(night ? '#c9c3ea' : '#ffffff', { roughness: 1 }), puffG = new THREE.SphereGeometry(1, 16, 12);
     for (let k = 0; k < 3; k++) {
-      const cl = new THREE.Group(); const cm = mat(night ? '#c9c3ea' : '#ffffff', { roughness: 1 });
-      [[0, 0, 0.42], [0.42, -0.05, 0.32], [-0.4, -0.08, 0.3], [0.15, 0.22, 0.3]].forEach(([x, y, r]) => { const b = mesh(new THREE.SphereGeometry(r, 16, 12), cm, false); b.position.set(x, y, 0); cl.add(b); });
+      const cl = new THREE.Group();
+      [[0, 0, 0.42], [0.42, -0.05, 0.32], [-0.4, -0.08, 0.3], [0.15, 0.22, 0.3]].forEach(([x, y, r]) => { const b = mesh(puffG, cm, false); b.scale.setScalar(r); b.position.set(x, y, 0); cl.add(b); });
       cl.position.set(-hx + k * hx * 0.9, 2.2 + k * 0.3, cz - hz - 0.6 + k * 0.4); cl.userData.v = 0.12 + k * 0.05; scene.add(cl); world.clouds.push(cl);
     }
     // the train: the mascot car in front, one car in the line colour behind
@@ -327,7 +347,15 @@ export function mountDiorama(el, opts) {
     world.look = look; world.dir = dir; world.dist = dist;
     sun.position.copy(look).add(new THREE.Vector3(-6, 11, 7)); sun.target.position.copy(look);
     const sc = sun.shadow.camera, R = Math.hypot(hx, hz) + 1.5; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.near = 1; sc.far = 40; sc.updateProjectionMatrix();
-    placeTrain(reduced ? 1 : 0); frame(0);
+    if (pixel) scene.traverse(o => { if (o.material?.isMeshStandardMaterial) { o.material.flatShading = true; o.material.needsUpdate = true; } });
+    placeTrain(reduced ? 1 : 0);
+    const show = () => {
+      if (stale()) return;
+      ready = true; world.train.start = performance.now() + 300; frame(performance.now() - t0); cv.classList.add('on'); wake();
+    };
+    // the first frame gets a task of its own, apart from the wait for the shaders
+    const later = () => setTimeout(show, 0);
+    (renderer.compileAsync ? renderer.compileAsync(scene, cam) : Promise.resolve()).then(later, later);
   }
   const ease = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
   function placeTrain(k) {
@@ -353,30 +381,32 @@ export function mountDiorama(el, opts) {
     renderer.render(scene, cam);
   }
   let last = 0;
+  // 60 fps while the train pulls in, then 30; asleep 9 s after the last pointer move (the last frame stays on screen)
+  function wake() { idleAt = performance.now() + 9000; if (!raf && ready && visible && !document.hidden && !reduced) raf = requestAnimationFrame(loop); }
   function loop() {
-    raf = 0; if (!visible || document.hidden) return; const now = performance.now();
-    if (now - world.train.start < 2700 || now - last > 31) { last = now; frame(now - t0); }
-    raf = requestAnimationFrame(loop);
+    raf = 0; if (!visible || document.hidden || !ready || gone) return; const now = performance.now(), arriving = now - world.train.start < 2700;
+    if (arriving || now - last > 31) { last = now; frame(now - t0); }
+    if (arriving || now < idleAt) raf = requestAnimationFrame(loop);
   }
   function resize() {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); const newRows = opts.stations.length > 6 && w / h < 2.4 ? 2 : 1;
-    if (!scene || newRows !== rows) build(); else frame(performance.now() - t0);
+    if (!scene || newRows !== rows) build(); else if (ready) frame(performance.now() - t0);
   }
   function dispose(sc) { sc.traverse(o => { o.geometry?.dispose(); if (o.material) [].concat(o.material).forEach(m => { m.map?.dispose(); m.dispose(); }); }); }
   const ro = new ResizeObserver(resize); ro.observe(el);
-  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf && !reduced) loop(); }); io.observe(el);
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) wake(); }); io.observe(el);
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
-  const pick = e => { const r = cv.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(v2, cam); const hit = ray.intersectObjects(world.stations, true)[0]; let o = hit?.object; while (o && o.userData.n == null) o = o.parent; return o || null; };
-  const onMove = e => { const r = cv.getBoundingClientRect(); ptr.tx = (e.clientX - r.left) / r.width - 0.5; ptr.ty = -((e.clientY - r.top) / r.height - 0.5); if (e.pointerType === 'mouse') { hover = pick(e); cv.style.cursor = hover ? 'pointer' : ''; } if (reduced) frame(0); };
+  const pick = e => { if (!ready) return null; const r = cv.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(v2, cam); const hit = ray.intersectObjects(world.stations, true)[0]; let o = hit?.object; while (o && o.userData.n == null) o = o.parent; return o || null; };
+  const onMove = e => { const r = cv.getBoundingClientRect(); ptr.tx = (e.clientX - r.left) / r.width - 0.5; ptr.ty = -((e.clientY - r.top) / r.height - 0.5); if (e.pointerType === 'mouse') { hover = pick(e); cv.style.cursor = hover ? 'pointer' : ''; } if (!ready) return; if (reduced) frame(0); else wake(); };
   const onLeave = () => { ptr.tx = ptr.ty = 0; hover = null; };
   const onClick = e => { const g = pick(e); if (g && opts.onStation) opts.onStation(g.userData.n); };
-  cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerleave', onLeave); cv.addEventListener('click', onClick);
-  const onVis = () => { if (!document.hidden && !raf && !reduced) loop(); }; document.addEventListener('visibilitychange', onVis);
-  resize(); if (!scene) build(); if (!reduced) loop();
+  cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerleave', onLeave); cv.addEventListener('click', onClick); cv.addEventListener('pointerdown', wake);
+  const onVis = () => { if (!document.hidden) wake(); }; document.addEventListener('visibilitychange', onVis);
+  resize(); if (!scene) build();
   return {
     dispose() {
-      cancelAnimationFrame(raf); raf = 0; ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis);
+      gone = true; cancelAnimationFrame(raf); raf = 0; ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis);
       if (scene) dispose(scene); renderer.dispose(); renderer.forceContextLoss?.(); cv.remove();
     }
   };

@@ -3,11 +3,13 @@
 // Env: APP_URL (default http://localhost:8000/), CHROME (browser path), PLAYWRIGHT (module path),
 //      WEBGL=1 to give headless Chrome software WebGL, THREE=path of a local three@0.170.0 three.module.min.js when the CDN is unreachable
 //      (Home draws its 3D map when both WebGL 2 and three.js are there, and the flat map otherwise)
+//      SKIN=clay|manga|pixel|paper to start in one of the four designs (Settings > Design; the test also switches designs once)
 const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
 const URL = process.env.APP_URL || 'http://localhost:8000/';
 const CHROME = process.env.CHROME || undefined;
 const b = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: process.env.WEBGL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] });
 const p = await b.newPage({ viewport: { width: 420, height: 860 } });
+await p.addInitScript(sk => { try { if (sk) { const o = JSON.parse(localStorage.getItem('kotobaline.v1') || '{}'); o.settings = Object.assign(o.settings || {}, { skin: sk }); localStorage.setItem('kotobaline.v1', JSON.stringify(o)); } } catch (e) { } }, process.env.SKIN || '');
 if (process.env.THREE) await p.route('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', r => r.fulfill({ path: process.env.THREE, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
 const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + e.message + ' ' + e.stack));
 const fails = []; const expect = (ok, what) => { if (!ok) fails.push(what); };
@@ -36,6 +38,8 @@ async function answer(pick = 0) {
 await p.goto(URL + '#home'); await p.waitForSelector('.tiles');
 await p.waitForSelector('.world canvas, .route:not([hidden]) svg'); expect((await p.$$('.quests li')).length === 3, 'home: three quests on the ticket');
 console.log('home map:', (await p.$('.world canvas')) ? '3D' : 'flat fallback');
+console.log('design:', await p.evaluate(() => document.documentElement.dataset.skin));
+for (let y = 0; y < 4000; y += 600) { await p.evaluate(y => window.scrollTo(0, y), y); await p.waitForTimeout(60); } // icons below the fold load lazily
 await p.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
 expect(await p.$$eval('img', a => a.length > 9 && a.every(i => i.naturalWidth > 0)), 'home: every rendered icon and the mascot load');
 expect(!!(await p.$('.sign')), 'home: next-stop sign'); console.log('home', await text('.sign-top'), '|', await text('.tk-head'));
@@ -88,6 +92,19 @@ await go('kanji-65e5'); console.log('kanji', (await text('h2')).slice(0, 60));
 await go('method'); expect((await p.$$('.steps li')).length >= 8, 'method page lists the techniques');
 await go('progress'); console.log('progress', await text('.stat'), '| stamps', (await p.$$('.stampcell')).length, '| got', (await p.$$('.stampcell:not(.locked)')).length);
 expect(!!(await p.$('#ret')) && !!(await p.$('#sfxset')), 'retention and sound settings');
+// Settings > Design: switch to another design and back; the page redraws in it, the choice is saved and Home's pictures follow it
+{
+  const from = await p.evaluate(() => document.documentElement.dataset.skin), to = from === 'manga' ? 'paper' : 'manga';
+  expect((await p.$$('#skinset button')).length === 4, 'four designs in Settings');
+  await p.click(`#skinset button[data-v="${to}"]`); await p.waitForTimeout(700);
+  const now = await p.evaluate(() => ({ skin: document.documentElement.dataset.skin, saved: JSON.parse(localStorage.getItem('kotobaline.v1')).settings.skin, pressed: document.querySelector('#skinset [aria-pressed=true]')?.dataset.v, focus: document.activeElement?.dataset?.v }));
+  expect(now.skin === to && now.saved === to && now.pressed === to && now.focus === to, `design switch to ${to}: ${JSON.stringify(now)}`);
+  await go('home'); await p.waitForSelector('.tiles img.ic');
+  expect(await p.$eval('.tiles img.ic', (im, k) => im.getAttribute('src').startsWith(`img/${k}/`), to), 'Home pictures follow the design');
+  await go('progress'); await p.click(`#skinset button[data-v="${from}"]`); await p.waitForTimeout(700);
+  expect(await p.evaluate(() => document.documentElement.dataset.skin) === from, 'design switch back');
+  console.log('design switch:', from, '->', to, '->', from);
+}
 // every other level with content: games, every grammar point and drill, every reading and dialogue
 for (const lv of [4, 3, 2]) {
   const d = await p.evaluate(async lv => { const r = await fetch(`data/n${lv}.json`); return r.ok ? r.json() : null; }, lv);

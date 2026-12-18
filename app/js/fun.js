@@ -2,13 +2,16 @@
 // stamps for milestones, rail ranks from total XP, and the small celebrations that go with them.
 import { D, S, LEVELS, LINE, $, esc, content, todayStats, dayRec, totalXP, streak, save, onChange, hooks, dayKey, today } from './core.js';
 import { sfx } from './sfx.js';
+import { art } from './skin.js';
 
 export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
 // ------------------------------------------------------------------ stations
 // A grammar point is cleared by a drill run at 80% or better (or a long record at that rate in games).
 // Rin, the mascot (rendered by tools/render_assets.mjs): cheer for a great result, happy, or oops for a rough one.
-export const rin = mood => `<img class="rin ${mood}" src="img/rin-${mood}.png" alt="" width="148" height="148">`;
+// Designs that give Rin a voice (a speech bubble, a dialogue window, a paper note) show the line under it; Sunset Pop hides it.
+const SAY = { cheer: ['やったね！', 'We did it!'], happy: ['いいね！', 'Nice!'], oops: ['おしい！', 'So close. Again?'] };
+export const rin = mood => `<img class="rin ${mood}" src="${art('rin-' + mood)}" alt="" width="148" height="148"><p class="say" aria-hidden="true"><span class="jp">${SAY[mood][0]}</span> <span class="en">${SAY[mood][1]}</span></p>`;
 export const moodOf = f => f >= 0.8 ? 'cheer' : f >= 0.5 ? 'happy' : 'oops';
 export const pointCleared = gid => { const g = S.gram[gid]; return !!g && ((g.best || 0) >= 0.8 || (g.n >= 4 && g.c / g.n >= 0.8)); };
 export function stations(lv) {

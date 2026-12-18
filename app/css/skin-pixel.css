@@ -1,0 +1,124 @@
+/* PIXEL QUEST 16-bit adventure, layered on app.css (only under html[data-skin=pixel])
+   PICTURE Home is the same 3D island drawn at a third of the resolution with hard shadows and flat facets: a pixel overworld
+   SURFACES game windows: a notched ink border (no rounded corners anywhere), a light inner frame, bevelled buttons that click down,
+     a ▶ cursor on the answer you point at, segmented bars like hit points
+   CHARACTER Rin as a sprite who talks in a dialogue window, typed out a few letters at a time
+   COLOUR day: sky blue ground, cream windows, ink borders, the level's line colour; night: dark plum with pale borders
+   TYPE DotGothic16 for the interface; anything you study stays in Zen Kaku Gothic New so every kanji keeps its strokes
+   SOUND every effect plays on square waves (js/sfx.js) · MOTION an iris wipe between screens, in steps */
+[data-skin=pixel]{--bg:light-dark(#d8eef6,#1b1524);--card:light-dark(#fffaf0,#2a2238);--ink:light-dark(#262033,#f4efe1);--mute:light-dark(#5d5670,#bdb3cf);--edge:light-dark(#262033,#5b4f78);
+  --pk:light-dark(#262033,#f4efe1);--pw:light-dark(#ffffff,#3d3354);--soft:color-mix(in srgb,var(--line) 14%,var(--card));--lineink:color-mix(in srgb,var(--line) 78%,var(--ink));
+  --disp:"DotGothic16","Zen Kaku Gothic New",monospace;--dlg:light-dark(#262033,#120e19);
+  --px:0 -3px 0 0 var(--pk),0 3px 0 0 var(--pk),-3px 0 0 0 var(--pk),3px 0 0 0 var(--pk);
+  --sk1:light-dark(#8ecff0,#221a3c);--sk2:light-dark(#a9dbf3,#2b2150);--sk3:light-dark(#c3e7f6,#352a62);--sk4:light-dark(#def3fb,#3f3274);font-synthesis-weight:none}
+[data-skin=pixel] body{background:var(--bg) repeating-conic-gradient(color-mix(in srgb,var(--ink) 4%,transparent) 0 25%,transparent 0 50%) 0 0/16px 16px}
+[data-skin=pixel] :is(h1,h2,h3){font-weight:400;letter-spacing:0}
+[data-skin=pixel] h1{font-size:32px;text-shadow:3px 3px 0 color-mix(in srgb,var(--line) 45%,transparent)}
+[data-skin=pixel] h2{font-size:24px}
+[data-skin=pixel] :is(.tile b,.gamecard b,.methodlink b,.rankchip b,.tk-head b,.trybox b,.stnhead b,.stampset summary,.verdict,.xpline,.hud,.result .big,.today .big,.stat b,.sign-name,.btn,.tabs a,.levels button,.pill,.eyebrow,.seg button,label,.brand,.xp,.grades button,details summary,.sign-top,.sign-bar){font-family:var(--disp);font-weight:400}
+[data-skin=pixel] :is(.card .face,.opt.jp,.tilebtn.jp,.chip,.kana,.kcell,.answer .jpw,.list .jpw,.pop .jpw,.opts.twins .tw,.sent){font-family:var(--jp);font-weight:700}
+[data-skin=pixel] :is(img.ic,img.gico,img.rin,img.peek){image-rendering:pixelated}
+[data-skin=pixel] ruby rt{font-family:var(--jp)}
+
+/* frame */
+[data-skin=pixel] .top{background:var(--card);border-bottom:0;box-shadow:0 3px 0 0 var(--pk)}
+[data-skin=pixel] .seal{border-radius:0;background:var(--line);box-shadow:0 -2px 0 0 var(--pk),0 2px 0 0 var(--pk),-2px 0 0 0 var(--pk),2px 0 0 0 var(--pk),inset 0 -3px 0 0 color-mix(in srgb,var(--line) 60%,#000);font-family:var(--disp)}
+[data-skin=pixel] .levels{border-radius:0;background:var(--card);box-shadow:var(--px)}
+[data-skin=pixel] .levels button{border-radius:0}
+[data-skin=pixel] .levels button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:inset 0 -3px 0 0 color-mix(in srgb,var(--c) 60%,#000),inset 0 3px 0 0 color-mix(in srgb,var(--c) 60%,#fff)}
+[data-skin=pixel] .flame{fill:#ff8a3d}
+[data-skin=pixel] .tabs{background:var(--card);border-top:0;box-shadow:0 -3px 0 0 var(--pk)}
+[data-skin=pixel] .tabs a{border-radius:0;color:var(--ink)}
+[data-skin=pixel] .tabs a[aria-current=page]{background:var(--pk);color:var(--card)}
+@media(min-width:900px){[data-skin=pixel] .tabs{background:none;box-shadow:none}}
+
+/* windows and buttons: notched ink border, light inner frame, bevel; nothing is rounded */
+[data-skin=pixel] :is(.panel,.list,.stat div,.covbox,.steps li,.ticket,.pop,.stampcell,.cel-card,.card,.tile,.gamecard,.sign,.rankchip,.methodlink,.whybox,.note,.trybox){border:0;border-radius:0;background:var(--card);box-shadow:var(--px),inset 0 0 0 3px var(--pw),0 9px 0 -3px color-mix(in srgb,var(--pk) 22%,transparent)}
+[data-skin=pixel] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn){border:0;border-radius:0;background:var(--card);box-shadow:var(--px),inset 0 -4px 0 0 color-mix(in srgb,var(--pk) 16%,transparent),inset 0 3px 0 0 var(--pw);transition:transform .06s steps(1)}
+[data-skin=pixel] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn,.tile,.gamecard,.rankchip,.sign,.methodlink):active:not(:disabled){transform:translateY(3px)}
+[data-skin=pixel] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell):hover:not(:disabled){background:var(--soft)}
+[data-skin=pixel] .btn.go{background:var(--line);color:#fff;box-shadow:var(--px),inset 0 -4px 0 0 color-mix(in srgb,var(--line) 58%,#000),inset 0 3px 0 0 color-mix(in srgb,var(--line) 55%,#fff)}
+[data-skin=pixel] .btn.go:hover{filter:none;background:color-mix(in srgb,var(--line) 88%,#fff)}
+[data-skin=pixel] .btn:disabled{box-shadow:var(--px);opacity:.5}
+[data-skin=pixel] .iconbtn svg{fill:var(--ink)}
+[data-skin=pixel] .opt{padding-left:30px}
+[data-skin=pixel] .opt:is(:hover,:focus-visible):not(:disabled)::after{content:"▶";position:absolute;left:10px;top:50%;margin-top:-.62em;font:400 15px/1.2 var(--disp);color:var(--line);animation:pxblink .8s steps(2) infinite}
+[data-skin=pixel] .key{left:auto;right:6px;border-radius:0;border:2px solid var(--pk)}
+[data-skin=pixel] .opt.right{background:var(--ok);color:#fff;box-shadow:var(--px),inset 0 -4px 0 0 color-mix(in srgb,var(--ok) 58%,#000)}
+[data-skin=pixel] .opt.wrong{background:color-mix(in srgb,var(--bad) 22%,var(--card));box-shadow:var(--px),inset 0 0 0 3px var(--bad)}
+[data-skin=pixel] .opt .gl{color:inherit;opacity:.85}
+[data-skin=pixel] .tilebtn.sel{background:var(--line);color:#fff;transform:translateY(-3px)}
+[data-skin=pixel] .tilebtn.no,[data-skin=pixel] .chip.no{box-shadow:var(--px),inset 0 0 0 3px var(--bad)}
+[data-skin=pixel] .grades .g0{color:var(--bad)}[data-skin=pixel] .grades .g2{color:var(--ok)}
+[data-skin=pixel] .chips.slot{border:3px dashed var(--pk);border-radius:0}
+[data-skin=pixel] .seg{border-radius:0;background:var(--card);box-shadow:var(--px)}
+[data-skin=pixel] .seg button{border-radius:0}
+[data-skin=pixel] .seg button[aria-pressed=true]{background:var(--pk);color:var(--card);box-shadow:none}
+[data-skin=pixel] :is(input[type=search],input[type=text],select,textarea,.typein input){border:0;border-radius:0;background:var(--card);box-shadow:var(--px),inset 0 3px 0 0 color-mix(in srgb,var(--pk) 14%,transparent)}
+[data-skin=pixel] :is(input,.typein input,select,textarea):focus{outline:0;box-shadow:var(--px),inset 0 0 0 3px var(--line)}
+[data-skin=pixel] .mic{border-radius:0;box-shadow:var(--px),inset 0 -5px 0 0 color-mix(in srgb,var(--line) 58%,#000)}
+[data-skin=pixel] .list>*{border-bottom:3px solid color-mix(in srgb,var(--pk) 20%,transparent)}
+[data-skin=pixel] .tile .ic{flex:none;width:64px;height:64px;margin:-6px 0}
+[data-skin=pixel] .gamecard .gico{flex:none;width:96px;height:96px;margin:-8px -4px -8px -8px}
+@media(max-width:600px){[data-skin=pixel] .tile{align-items:center;text-align:center}}
+[data-skin=pixel] .tile:hover,[data-skin=pixel] .gamecard:hover{background:var(--soft)}
+[data-skin=pixel] .tiles{gap:16px}[data-skin=pixel] .grid{gap:16px}[data-skin=pixel] .opts,[data-skin=pixel] .board{gap:14px}
+[data-skin=pixel] .meter{height:16px;border-radius:0;background:color-mix(in srgb,var(--pk) 16%,var(--card));box-shadow:var(--px)}
+[data-skin=pixel] .meter i{border-radius:0;background:repeating-linear-gradient(90deg,var(--line) 0 8px,color-mix(in srgb,var(--line) 62%,#000) 8px 10px);box-shadow:inset 0 3px 0 0 rgba(255,255,255,.35);transition:width .4s steps(6)}
+[data-skin=pixel] .pill{border-radius:0;box-shadow:0 -2px 0 0 var(--pk),0 2px 0 0 var(--pk),-2px 0 0 0 var(--pk),2px 0 0 0 var(--pk)}
+[data-skin=pixel] .pill.lvl{background:var(--line);color:#fff}
+[data-skin=pixel] .rankchip svg{border-radius:0;background:var(--line);fill:#fff}
+[data-skin=pixel] .stndot{border-radius:0;border:4px solid var(--pk)}
+[data-skin=pixel] .stn::before{border-radius:0;background:repeating-linear-gradient(var(--edge) 0 6px,transparent 6px 10px)}
+[data-skin=pixel] .stn.clear::before{background:var(--line)}
+[data-skin=pixel] .pdot,[data-skin=pixel] .dot,[data-skin=pixel] .cal i{border-radius:0}
+[data-skin=pixel] td,[data-skin=pixel] th{border-bottom:3px solid color-mix(in srgb,var(--pk) 20%,transparent)}
+
+/* home: the pixel island in a game window with a banded sky */
+[data-skin=pixel] .world{border-radius:0;background:linear-gradient(var(--sk1) 0 28%,var(--sk2) 28% 52%,var(--sk3) 52% 76%,var(--sk4) 76%);box-shadow:var(--px),0 9px 0 -3px color-mix(in srgb,var(--pk) 22%,transparent)}
+[data-skin=pixel] .world::before{content:"";position:absolute;left:0;top:0;width:3px;height:3px;opacity:0;background:#fff;box-shadow:24px 18px #fff,71px 40px #fff,120px 14px #fff,166px 52px #fff,214px 22px #fff,262px 46px #fff,309px 12px #fff,356px 36px #fff,401px 20px #fff,452px 50px #fff,498px 16px #fff,545px 40px #fff,600px 24px #fff,652px 48px #fff,700px 14px #fff,750px 34px #fff,802px 22px #fff,860px 44px #fff,915px 18px #fff,968px 38px #fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light])[data-skin=pixel] .world::before{opacity:.9}}
+:root[data-theme=dark][data-skin=pixel] .world::before{opacity:.9}
+[data-skin=pixel] .route{border-radius:0;box-shadow:var(--px)}
+[data-skin=pixel] .route svg{shape-rendering:crispEdges}
+[data-skin=pixel] .world+.route+.sign,[data-skin=pixel] .sign{margin-top:18px}
+[data-skin=pixel] .sign-bar{background:var(--pk);color:var(--card)}
+[data-skin=pixel] .sign-bar rt{color:color-mix(in srgb,var(--card) 80%,transparent)}
+[data-skin=pixel] .today{position:relative;border-radius:0;background:var(--line);box-shadow:var(--px),inset 0 0 0 3px rgba(255,255,255,.4),0 9px 0 -3px color-mix(in srgb,var(--pk) 22%,transparent)}
+[data-skin=pixel] .today h2{padding-right:92px}
+[data-skin=pixel] .today .peek{position:absolute;right:12px;top:10px;width:78px;height:78px;pointer-events:none}
+[data-skin=pixel] .today .btn.go{background:var(--card);color:var(--ink);box-shadow:var(--px),inset 0 -4px 0 0 color-mix(in srgb,var(--pk) 16%,transparent)}
+[data-skin=pixel] .today .btn.ghost{background:transparent;color:#fff;box-shadow:0 -3px 0 0 #fff,0 3px 0 0 #fff,-3px 0 0 0 #fff,3px 0 0 0 #fff}
+[data-skin=pixel] .today .meter{background:rgba(0,0,0,.25)}
+[data-skin=pixel] .today .meter i{background:repeating-linear-gradient(90deg,var(--sun) 0 8px,#d79a1c 8px 10px)}
+[data-skin=pixel] .ticket::before,[data-skin=pixel] .ticket::after{border:0;border-radius:0;background:var(--bg);box-shadow:none}
+[data-skin=pixel] .tk-head{border-bottom:3px dashed var(--pk)}
+[data-skin=pixel] .hole{border-radius:0;border:3px solid var(--pk)}
+[data-skin=pixel] .quests .punched .hole{background:var(--line);border-color:var(--pk)}
+[data-skin=pixel] .rankcard{border-radius:0;box-shadow:var(--px),inset 0 0 0 3px rgba(255,255,255,.35)}
+[data-skin=pixel] .rankcard b{font-family:var(--disp);font-weight:400}
+[data-skin=pixel] .ranks li{border-radius:0}
+
+/* Rin's dialogue window on result screens: typed out, then a blinking ▼ */
+[data-skin=pixel] .rin{display:block;width:156px;height:auto;margin:0 auto;animation:pxhop .5s steps(3) both}
+[data-skin=pixel] .loading .rin{animation:pxbob 1s steps(2) infinite}
+[data-skin=pixel] .say{display:block;position:relative;max-width:440px;margin:22px auto 18px;padding:16px 20px 18px;text-align:left;background:var(--dlg);color:#fff;box-shadow:0 -3px 0 0 #fff,0 3px 0 0 #fff,-3px 0 0 0 #fff,3px 0 0 0 #fff,0 0 0 6px var(--dlg)}
+[data-skin=pixel] .say::before{content:"RIN";position:absolute;top:-16px;left:14px;padding:1px 8px;background:var(--line);color:#fff;font:400 14px/1.3 var(--disp);box-shadow:0 0 0 3px #fff}
+[data-skin=pixel] .say::after{content:"▼";position:absolute;right:14px;bottom:6px;font:400 12px/1 var(--disp);animation:pxblink .8s 1.4s steps(2) infinite both}
+[data-skin=pixel] .say .jp{display:inline-block;font:400 24px/1.3 var(--disp);clip-path:inset(0 100% 0 0);animation:pxtype .9s .35s steps(6,end) forwards}
+[data-skin=pixel] .say .en{display:block;margin-top:4px;font:400 16px/1.4 var(--disp);color:#e9e3ff;opacity:0;animation:pxshow 0s 1.3s forwards}
+[data-skin=pixel] .result .big{font-family:var(--disp);font-weight:400;color:var(--ink);text-shadow:4px 4px 0 color-mix(in srgb,var(--line) 50%,transparent)}
+@keyframes pxtype{to{clip-path:inset(0)}}
+@keyframes pxshow{to{opacity:1}}
+@keyframes pxblink{50%{opacity:0}}
+@keyframes pxhop{0%{transform:translateY(24px);opacity:0}50%{transform:translateY(-8px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes pxbob{50%{transform:translateY(-6px)}}
+
+/* celebrations */
+[data-skin=pixel] .cel-card b{font-family:var(--disp);font-weight:400}
+[data-skin=pixel] .confetti i{border-radius:0;width:8px;height:8px}
+
+/* between screens: an iris wipe in steps */
+[data-skin=pixel]::view-transition-old(root){animation:none}
+[data-skin=pixel]::view-transition-new(root){animation:pxiris .36s steps(6,end) both}
+@keyframes pxiris{from{clip-path:circle(0 at 50% 45%)}to{clip-path:circle(78% at 50% 45%)}}

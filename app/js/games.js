@@ -1,6 +1,7 @@
 import { alive, D, S, $, $$, esc, wordsAt, content, status, practice, tts, speakWord, wordHTML, tokensHTML, sample, shuffle, gloss, distractors, confusable, hasKanji, clean, addXP, save, gTitle, bump, todayStats, kata2hira } from './core.js';
 import { sfx } from './sfx.js';
 import { burst, rin } from './fun.js';
+import { art } from './skin.js';
 import { readingMatches, kanaPreview, vowelOf } from './study.js';
 
 const view = () => $('#view');
@@ -55,7 +56,7 @@ export function viewGames(arg) {
   const lv = S.settings.level;
   view().innerHTML = `<section class="band"><h1>Games · N${lv}</h1>
     <p class="mute">Games use the same words as your flashcards. A right answer on a card that's due counts as its review; a miss on a known word brings it back tomorrow.</p>
-    <div class="grid games" style="margin-top:14px">${G.map(([k, n, d]) => (k === 'particle' && lv <= 3 ? [k, 'Grammar Pop', 'Pick the missing grammar form in real sentences.'] : [k, n, d])).map(([k, n, d]) => { const b = S.items['best:' + k + ':' + lv]; return `<a class="gamecard" href="#games-${k}"><img class="gico" src="img/ic-${k}.png" alt="" width="92" height="92"><div><b>${n}</b><span class="small mute">${d}</span>${b ? `<div class="best small">Best <b>${b.v}</b></div>` : ''}</div></a>`; }).join('')}</div></section>`;
+    <div class="grid games" style="margin-top:14px">${G.map(([k, n, d]) => (k === 'particle' && lv <= 3 ? [k, 'Grammar Pop', 'Pick the missing grammar form in real sentences.'] : [k, n, d])).map(([k, n, d]) => { const b = S.items['best:' + k + ':' + lv]; return `<a class="gamecard" href="#games-${k}"><img class="gico" src="${art('ic-' + k)}" alt="" width="92" height="92" loading="lazy" decoding="async"><div><b>${n}</b><span class="small mute">${d}</span>${b ? `<div class="best small">Best <b>${b.v}</b></div>` : ''}</div></a>`; }).join('')}</div></section>`;
 }
 
 // ------------------------------------------------------------------ Word Match

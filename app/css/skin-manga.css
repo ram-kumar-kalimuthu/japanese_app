@@ -1,0 +1,130 @@
+/* MANGA ink on paper, layered on app.css (only under html[data-skin=manga])
+   PICTURE Home is an ink railway map: the black-and-white dashed line of Japanese maps, the travelled stretch in the line's
+     spot colour, speed lines that focus on the next stop, and Rin saying つぎ！ in a speech bubble
+   SURFACES every panel is a comic frame: thick ink border, a hard offset shadow, screentone for mid tones
+   COLOUR black, white and one spot colour (the level's line, as in two-colour print); night is the same page inverted
+   TYPE Dela Gothic One for titles and signs; anything you study stays in Zen Kaku Gothic New so every kanji keeps its strokes
+   MOTION a slanted panel wipe between screens; an ink burst (せいかい！ / おしい！) where you answer */
+[data-skin=manga]{--bg:light-dark(#f6f4ee,#111013);--card:light-dark(#fff,#1c1a1f);--ink:light-dark(#16141a,#f2eee6);--mute:light-dark(#57525d,#b4aeb9);--edge:var(--ink);
+  --soft:color-mix(in srgb,var(--line) 12%,var(--card));--lineink:color-mix(in srgb,var(--line) 80%,var(--ink));--mink:var(--ink);--mpaper:var(--card);
+  --disp:"Dela Gothic One","Zen Kaku Gothic New","Hiragino Sans",sans-serif;--k:3px;
+  --tone:radial-gradient(circle,color-mix(in srgb,var(--ink) 75%,transparent) 1.05px,transparent 1.4px) 0 0/6px 6px;font-synthesis-weight:none}
+[data-skin=manga] body{background:var(--bg)}
+[data-skin=manga] :is(h1,h2,h3,.tile b,.gamecard b,.methodlink b,.rankchip b,.tk-head b,.trybox b,.stnhead b,.stampset summary,.verdict,.xpline,.hud,.result .big,.today .big,.stat b){font-weight:400;letter-spacing:.01em}
+[data-skin=manga] h1{font-size:clamp(30px,5vw,46px)}
+[data-skin=manga] .eyebrow{display:inline-block;padding:2px 8px;background:var(--ink);color:var(--card);font-weight:700;transform:skewX(-8deg)}
+[data-skin=manga] ruby rt{font-family:var(--jp)}
+/* study text keeps a plain, clear Japanese face */
+[data-skin=manga] :is(.card .face,.opt.jp,.tilebtn.jp,.chip,.kana,.kcell,.answer .jpw,.list .jpw,.pop .jpw,.opts.twins .tw,.sent){font-family:var(--jp);font-weight:700}
+
+/* frame */
+[data-skin=manga] .top{background:var(--card);border-bottom:var(--k) solid var(--ink)}
+[data-skin=manga] .brand{font-family:var(--disp);font-weight:400}
+[data-skin=manga] .seal{border-radius:5px;background:var(--line);border:2.5px solid var(--ink);transform:rotate(-7deg);font-family:var(--disp);font-weight:400}
+[data-skin=manga] .levels{background:var(--card);border:2.5px solid var(--ink);border-radius:6px;padding:3px}
+[data-skin=manga] .levels button{border-radius:3px;font-family:var(--disp);font-weight:400}
+[data-skin=manga] .levels button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+[data-skin=manga] .tabs{background:var(--card);border-top:var(--k) solid var(--ink)}
+[data-skin=manga] .tabs a{color:var(--ink);border-radius:4px;font-weight:700}
+[data-skin=manga] .tabs a[aria-current=page]{background:var(--ink);color:var(--card)}
+@media(min-width:900px){[data-skin=manga] .tabs{background:none;border:0}}
+
+/* controls: ink outline, a hard shadow that the button sinks into */
+[data-skin=manga] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn,.rankchip,.methodlink,.tile,.gamecard,.sign){border:2.5px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+[data-skin=manga] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn):hover:not(:disabled){background:linear-gradient(var(--soft),var(--soft)),var(--card)}
+[data-skin=manga] :is(.btn,.opt,.tilebtn,.chip,.grades button,.kana,.kcell,.iconbtn,.tile,.gamecard,.rankchip,.sign,.methodlink):active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+[data-skin=manga] .btn{font-weight:700}
+[data-skin=manga] .btn.go{background:var(--ink);color:var(--card);border-color:var(--ink);box-shadow:3px 3px 0 var(--line)}
+[data-skin=manga] .btn.go:hover{filter:none;background:var(--line);color:#fff}
+[data-skin=manga] .btn.small{border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+[data-skin=manga] .btn:disabled{box-shadow:none;border-style:dashed}
+[data-skin=manga] .opt.right{background:var(--ok);color:#fff;border-color:var(--ink)}
+[data-skin=manga] .opt.wrong{background:var(--tone),color-mix(in srgb,var(--bad) 22%,var(--card));border-color:var(--ink)}
+[data-skin=manga] .opt .gl{color:inherit;opacity:.85}
+[data-skin=manga] .tilebtn.sel{background:var(--ink);color:var(--card);transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--line)}
+[data-skin=manga] .tilebtn.no,[data-skin=manga] .chip.no{border-color:var(--bad);box-shadow:3px 3px 0 var(--bad)}
+[data-skin=manga] .grades .g0{color:var(--bad)}[data-skin=manga] .grades .g2{color:var(--ok)}
+[data-skin=manga] .chips.slot{border:2.5px dashed var(--ink);border-radius:6px}
+[data-skin=manga] .seg{background:var(--card);border:2.5px solid var(--ink);border-radius:6px}
+[data-skin=manga] .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);box-shadow:none}
+[data-skin=manga] :is(input[type=search],input[type=text],select,textarea,.typein input){border:2.5px solid var(--ink);border-radius:5px;background:var(--card)}
+[data-skin=manga] :is(input,.typein input,select,textarea):focus{outline:0;box-shadow:3px 3px 0 var(--line)}
+[data-skin=manga] .mic{border:var(--k) solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+[data-skin=manga] .iconbtn svg{fill:var(--ink)}
+[data-skin=manga] .key{border:1.5px solid var(--ink);border-radius:3px;color:var(--ink)}
+
+/* surfaces: comic frames */
+[data-skin=manga] :is(.panel,.list,.stat div,.covbox,.steps li,.ticket,.pop,.stampcell,.cel-card,.card){border:var(--k) solid var(--ink);border-radius:5px;box-shadow:5px 5px 0 var(--ink)}
+[data-skin=manga] .card{border-radius:6px;box-shadow:7px 7px 0 var(--ink)}
+[data-skin=manga] .list>*{border-bottom:2px solid var(--ink)}
+[data-skin=manga] :is(.whybox,.note){border-left:6px solid var(--ink);border-radius:0 5px 5px 0;background:var(--tone),var(--soft)}
+[data-skin=manga] .trybox{border:2.5px dashed var(--ink);border-radius:5px}
+[data-skin=manga] .tile{border-radius:5px}
+[data-skin=manga] .tile:hover,[data-skin=manga] .gamecard:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--line)}
+[data-skin=manga] .tile .ic{width:66px;height:66px;margin:-6px 0}
+[data-skin=manga] .gamecard .gico{flex:none;width:104px;height:104px;margin:-12px -6px -12px -10px}
+@media(max-width:600px){[data-skin=manga] .tile{align-items:center;text-align:center}}
+[data-skin=manga] .meter{height:14px;border:2px solid var(--ink);border-radius:3px;background:var(--card)}
+[data-skin=manga] .meter i{border-radius:0;background:repeating-linear-gradient(-45deg,var(--line) 0 5px,color-mix(in srgb,var(--line) 55%,var(--card)) 5px 8px)}
+[data-skin=manga] .pill{border:2px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink)}
+[data-skin=manga] .pill.lvl{background:var(--line);color:#fff}
+[data-skin=manga] .rankchip svg{border-radius:4px;background:var(--ink);fill:var(--card)}
+[data-skin=manga] .stndot{border-color:var(--ink);border-width:4px}
+[data-skin=manga] .stn::before{background:var(--ink);width:5px}
+[data-skin=manga] .stn.clear::before{background:var(--line)}
+[data-skin=manga] td,[data-skin=manga] th{border-bottom:2px solid var(--ink)}
+[data-skin=manga] .cal i{border-radius:1px}
+
+/* home */
+[data-skin=manga] .route[data-style=manga]{border:var(--k) solid var(--ink);border-radius:5px;background:var(--card);box-shadow:6px 6px 0 var(--ink)}
+[data-skin=manga] .route .bubble{transform-box:fill-box;transform-origin:50% 100%;animation:mpop .45s .2s cubic-bezier(.3,1.6,.6,1) both}
+[data-skin=manga] .route .stop:focus-visible circle{stroke:var(--line)}
+[data-skin=manga] .sign{margin-top:16px}
+[data-skin=manga] .sign-name{font-weight:400}
+[data-skin=manga] .sign-bar{background:var(--ink);color:var(--card);font-family:var(--jp);font-weight:700}
+[data-skin=manga] .sign-bar rt{color:color-mix(in srgb,var(--card) 80%,transparent)}
+[data-skin=manga] .today{position:relative;background:repeating-conic-gradient(from 2deg at 86% 18%,#0000 0 3.4deg,color-mix(in srgb,var(--card) 16%,transparent) 3.4deg 4.6deg),var(--ink);color:var(--card);border-radius:5px;box-shadow:6px 6px 0 var(--line)}
+[data-skin=manga] .today h2{color:var(--card);padding-right:90px}
+[data-skin=manga] .today .peek{position:absolute;right:8px;top:4px;width:92px;height:92px;pointer-events:none}
+[data-skin=manga] .today .btn.go{background:var(--card);color:var(--ink);border-color:var(--card);box-shadow:3px 3px 0 var(--line)}
+[data-skin=manga] .today .btn.ghost{background:transparent;color:var(--card);border-color:var(--card);box-shadow:none}
+[data-skin=manga] .today .meter{border-color:var(--card);background:transparent}
+[data-skin=manga] .today .meter i{background:var(--sun)}
+[data-skin=manga] .ticket::before,[data-skin=manga] .ticket::after{border:var(--k) solid var(--ink);background:var(--bg)}
+[data-skin=manga] .tk-head{border-bottom:2.5px dashed var(--ink)}
+[data-skin=manga] .hole{border:2.5px solid var(--ink)}
+[data-skin=manga] .quests .punched .hole{background:radial-gradient(circle at 64% 36%,var(--card) 0 4px,var(--ink) 4.6px)}
+[data-skin=manga] .rankcard{background:var(--tone),var(--line);border:var(--k) solid var(--ink);border-radius:5px;box-shadow:5px 5px 0 var(--ink)}
+[data-skin=manga] .rankcard b{font-weight:400}
+[data-skin=manga] .ranks li{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:3px}
+[data-skin=manga] .ranks li.on{background:var(--ink);color:var(--card)}
+
+/* Rin and the result screens */
+[data-skin=manga] .rin{display:block;width:clamp(120px,28vw,150px);height:auto;margin:0 auto;animation:mpop .4s cubic-bezier(.3,1.6,.6,1) both}
+[data-skin=manga] .loading .rin{animation:mbob 1.1s ease-in-out infinite}
+[data-skin=manga] .say{display:block;position:relative;width:max-content;max-width:min(92%,360px);margin:14px auto 16px;padding:10px 26px 12px;background:var(--card);color:var(--ink);border:var(--k) solid var(--ink);border-radius:50%;text-align:center;line-height:1.2;animation:mpop .4s .15s cubic-bezier(.3,1.6,.6,1) both}
+[data-skin=manga] .say::before{content:"";position:absolute;left:calc(50% - 10px);top:-17px;width:18px;height:18px;background:var(--card);border-left:var(--k) solid var(--ink);border-top:var(--k) solid var(--ink);transform:skewX(-18deg) rotate(45deg)}
+[data-skin=manga] .say .jp{display:block;font-family:var(--disp);font-size:24px;font-weight:400}
+[data-skin=manga] .say .en{display:block;font-size:13px;color:var(--mute)}
+[data-skin=manga] .result .big{color:var(--ink);font-weight:400;text-shadow:3px 3px 0 var(--line)}
+[data-skin=manga] .result h1{transform:skewX(-5deg)}
+@keyframes mpop{0%{transform:scale(.4) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes mbob{50%{transform:translateY(-6px) rotate(-4deg)}}
+
+/* the answer burst (made by js/skin.js) */
+[data-skin=manga] .burst{position:fixed;z-index:70;width:156px;height:92px;margin:-46px 0 0 -78px;display:grid;place-items:center;isolation:isolate;font:400 21px/1 var(--disp);color:var(--ink);pointer-events:none;animation:mburst .85s cubic-bezier(.2,1.4,.4,1) forwards}
+[data-skin=manga] .burst::before,[data-skin=manga] .burst::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(50.0% 4.0%,58.0% 19.8%,73.4% 1.3%,72.4% 25.8%,90.7% 17.6%,82.4% 36.5%,98.7% 38.9%,86.0% 50.0%,96.8% 60.7%,82.4% 63.5%,86.0% 78.7%,72.4% 74.2%,73.4% 98.7%,58.0% 80.2%,50.0% 102.0%,42.0% 80.2%,28.3% 95.0%,27.6% 74.2%,12.5% 79.9%,17.6% 63.5%,5.2% 60.2%,14.0% 50.0%,-2.6% 38.0%,17.6% 36.5%,9.3% 17.6%,27.6% 25.8%,28.3% 5.0%,42.0% 19.8%)}
+[data-skin=manga] .burst::before{background:var(--ink)}
+[data-skin=manga] .burst::after{inset:6px 9px;background:var(--card)}
+[data-skin=manga] .burst.ok::after{background:var(--sun)}
+[data-skin=manga] .burst.ok{color:#16141a}
+@keyframes mburst{0%{transform:scale(.3) rotate(-16deg);opacity:0}22%{transform:scale(1.1) rotate(-5deg);opacity:1}70%{transform:scale(1) rotate(-5deg);opacity:1}100%{transform:translateY(-12px) scale(.96) rotate(-5deg);opacity:0}}
+
+/* celebrations */
+[data-skin=manga] .cel-card{border-color:var(--ink)}
+[data-skin=manga] .cel-card b{font-family:var(--disp);font-weight:400}
+
+/* between screens: the new page slides over the old one behind a slanted panel edge */
+[data-skin=manga]::view-transition-old(root){animation:none}
+[data-skin=manga]::view-transition-new(root){animation:mwipe .3s cubic-bezier(.7,0,.25,1) both}
+@keyframes mwipe{from{clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%)}to{clip-path:polygon(0 0,122% 0,100% 100%,-22% 100%)}}

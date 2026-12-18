@@ -4,12 +4,12 @@
    COLOUR the current line colour as the one dominant field, sun yellow for streaks, stars and the punch; the palette, clay surfaces and 3D Home are in look.css
    TYPE Zen Maru Gothic (rounded, signage-like) for titles, signs and Japanese display + Zen Kaku Gothic New for text
    LAYOUT top bar with level switch and sound; content to 1100px; phones get a bottom tab bar, a two-row route and single-column study screens */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#1b1b1f,#f1efe9);--mute:light-dark(#5d5f66,#a9abb2);--edge:light-dark(#e3e3e6,#2c3038);--card:light-dark(#ffffff,#1b1e24);--sun:#ffc93c;--ok:#1f9a5c;--bad:#d93a2b;--line:#e8452c;--soft:color-mix(in srgb,var(--line) 11%,var(--bg));--lineink:color-mix(in srgb,var(--line) 78%,var(--ink));--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;--disp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#1b1b1f,#f1efe9);--mute:light-dark(#5d5f66,#a9abb2);--edge:light-dark(#e3e3e6,#2c3038);--card:light-dark(#ffffff,#1b1e24);--sun:#ffc93c;--ok:#1f9a5c;--bad:#d93a2b;--l5:#ec4a33;--l4:#13945f;--l3:#2f74e6;--l2:#8f4fe0;--line:var(--l5);--soft:color-mix(in srgb,var(--line) 11%,var(--bg));--lineink:color-mix(in srgb,var(--line) 78%,var(--ink));--jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;--disp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-:root[data-lv="4"]{--line:#1f9a5c}
-:root[data-lv="3"]{--line:#2667d8}
-:root[data-lv="2"]{--line:#8b46d1}
+:root[data-lv="4"]{--line:var(--l4)}
+:root[data-lv="3"]{--line:var(--l3)}
+:root[data-lv="2"]{--line:var(--l2)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -53,7 +53,7 @@ main{max-width:1100px;margin:0 auto;padding:0 max(3vw,16px) 96px;outline:0}
 .mute{color:var(--mute)}
 .small{font-size:14px}
 .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700;background:var(--soft);color:var(--lineink);white-space:nowrap}
-.pill.n5{--line:#e8452c}.pill.n4{--line:#1f9a5c}.pill.n3{--line:#2667d8}.pill.n2{--line:#8b46d1}
+.pill.n5{--line:var(--l5)}.pill.n4{--line:var(--l4)}.pill.n3{--line:var(--l3)}.pill.n2{--line:var(--l2)}
 .pill.lvl{background:color-mix(in srgb,var(--line) 14%,var(--bg));color:color-mix(in srgb,var(--line) 80%,var(--ink))}
 .panel{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:18px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
@@ -362,3 +362,24 @@ td,th{padding:8px;border-bottom:1px solid var(--edge);text-align:left}
 .confetti i{position:absolute;top:-16px;width:9px;height:13px;border-radius:2px;animation:fall 1.6s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes fall{100%{transform:translate(var(--dx),105vh) rotate(var(--rot))}}
 @media(max-width:600px){.rankchip{flex:1 1 100%}.sign-bar{font-size:15px}.ticket{padding:0 14px 14px}}
+
+/* every design: Home's 3D picture fades in once its first frame is drawn; Rin's line is shown only by designs that give Rin a voice */
+.world{position:relative;height:clamp(250px,36vw,400px);overflow:hidden;isolation:isolate}
+.world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .5s ease-out}
+.world canvas.on{opacity:1}
+.world canvas.px{image-rendering:pixelated}
+.say{display:none}
+/* screen changes (view transitions): the bars stay put, the page underneath changes; each design sets its own motion */
+.top{view-transition-name:kl-top}
+.tabs{view-transition-name:kl-tabs}
+::view-transition-group(root){animation-duration:.26s}
+/* Settings > Design: one button per design, each with a small swatch of it (drawn the same in every design) */
+.span2{grid-column:1/-1}
+.seg.skins{display:grid;grid-template-columns:repeat(4,max-content)}
+.seg.skins button{display:inline-flex;align-items:center;gap:8px;text-align:left}
+@media(max-width:560px){.seg.skins{grid-template-columns:1fr 1fr;align-self:stretch}}
+.sw{flex:none;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.15)}
+.sw.clay{background:linear-gradient(135deg,#ffc4a6 0 50%,#ec4a33 50%)}
+.sw.manga{background:radial-gradient(circle,#16141a 1.2px,#fff 1.5px) 0 0/5px 5px;border:2px solid #16141a}
+.sw.pixel{background:conic-gradient(#3d8f4a 25%,#f4ecd0 0 50%,#3d8f4a 0 75%,#f4ecd0 0) 0 0/8px 8px;border:2px solid #24301f;border-radius:0}
+.sw.paper{background:linear-gradient(160deg,#fffdf8 0 55%,#e9b949 55% 70%,#5fa37f 70%);box-shadow:1px 2px 3px rgba(60,40,20,.3)}

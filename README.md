@@ -2,9 +2,20 @@
 
 A browser app: kana, spaced-repetition flashcards (FSRS-6), seven games, grammar lessons with drills and
 spaced grammar review, graded reading, listening dialogues and speaking practice, on a rail-journey theme
-(stations, a daily ticket, eki stamps). Home shows the level's grammar stations as a 3D toy railway island,
-and Rin, a little train car with a face, reacts on result screens. No framework, no build step for the app
-itself: `app/` is static files (ES modules + JSON) that any static host can serve.
+(stations, a daily ticket, eki stamps). Home shows the level's grammar stations as a railway map, and Rin,
+a little train car with a face, reacts on result screens. No framework, no build step for the app itself:
+`app/` is static files (ES modules + JSON) that any static host can serve.
+
+Four designs, switched in Settings > Design; the screens, lessons and progress are the same in all of them:
+
+| Design | Look | Home's map |
+|---|---|---|
+| Sunset Pop (default) | warm clay buttons, rounded type | 3D toy railway island |
+| Manga | ink outlines, screentone, speech bubbles, an answer burst | ink line map |
+| Pixel Quest | retro game windows and pixel type, square-wave sounds | the 3D island drawn at a third of the resolution |
+| Paper Craft | cut paper, washi tape, textbook handwriting | layered paper landscape |
+
+Study text (cards, questions, sentences) stays in a plain textbook font in every design.
 
 Which learning techniques it uses, and the research behind each one: [docs/LEARNING.md](docs/LEARNING.md).
 
@@ -42,11 +53,18 @@ There is one table per kind of thing, and every module reads from it:
 python3 -I tools/build.py          # sources/ + content/ -> app/data/*.json and build-report.txt; exits 1 on any error
 python3 -m http.server -d app 8000 # then open http://localhost:8000
 node tests/smoke.mjs               # optional: headless play-through of every module (needs Playwright)
-node tools/render_assets.mjs       # optional: re-render the 3D icons and Rin into app/img (needs Playwright)
+node tools/render_assets.mjs       # optional: re-render the 3D icons and Rin into app/img as WebP (needs Playwright)
+FORMAT=png OUT=/tmp/art node tools/render_assets.mjs && python3 tools/skin_art.py /tmp/art
+                                   # optional: remake the Manga, Pixel Quest and Paper Craft pictures in app/img/<design>/
 ```
+Each design is a stylesheet scoped by `html[data-skin]`: `app/css/look.css` (Sunset Pop) and
+`app/css/skin-manga.css`, `skin-pixel.css`, `skin-paper.css`; `app/js/skin.js` lists them. `look.css` is scoped
+with `tools/scope_css.py`, which wraps selectors in `:where()` so their specificity does not change. A new kind
+of element needs a look in each design; until it has one it shows the plain base style from `app/css/app.css`.
 Home's 3D map loads three.js r170 from cdn.jsdelivr.net, pinned in `app/index.html`'s import map. Without
 WebGL 2, or when the download fails, Home shows a flat SVG map of the same line instead. The smoke test
-takes `WEBGL=1` (software WebGL) and `THREE=<local three.module.min.js>` to cover the 3D path offline.
+takes `WEBGL=1` (software WebGL) and `THREE=<local three.module.min.js>` to cover the 3D path offline, and
+`SKIN=clay|manga|pixel|paper` to run in one design (it also switches designs once in Settings).
 The source word and kanji lists are vendored in `sources/` so a build is reproducible offline.
 `tools/fetch_sources.py` refreshes them from upstream.
 
