@@ -80,6 +80,7 @@
 [data-skin=paper] .sign{overflow:visible;margin-top:20px}
 [data-skin=paper] .sign::before{--tape:var(--line);left:18px;rotate:-6deg;width:70px}
 [data-skin=paper] .sign::after{content:"";position:absolute;top:0;right:0;width:24px;height:24px;border-radius:0 3px 0 0;background:linear-gradient(225deg,var(--bg) 50%,light-dark(#e9e3d6,#1d2b2a) 50%);box-shadow:-2px 2px 3px -1px rgba(60,45,25,.25)}
+[data-skin=paper] .sign-top{padding-right:36px}
 [data-skin=paper] .sign-bar{border-radius:0 0 3px 3px;background:var(--grain) var(--line)}
 [data-skin=paper] .today{border-radius:3px;background:var(--grain) var(--line);box-shadow:var(--lift)}
 [data-skin=paper] .today h2{padding-right:92px}
